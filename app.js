@@ -1,43 +1,357 @@
-const GPB_KEY='gpb_platform_database_v2';
-const DELETE_PASSWORD='GlobalPilgrimDelete2026!';
-const currencies=['NGN','USD','EUR','GBP','CHF','CAD','AUD','JPY','CNY','ZAR','GHS','KES','AED','SAR','INR','BRL','MXN','RUB','TRY','BTC','ETH','USDT','BNB','SOL','PILGRIM'];
-const banks=['Access Bank','Citibank Nigeria','Ecobank Nigeria','Fidelity Bank','First Bank of Nigeria','First City Monument Bank','Globus Bank','Guaranty Trust Bank','Heritage Bank','Keystone Bank','Kuda Microfinance Bank','Moniepoint Microfinance Bank','Opay Digital Services','PalmPay','Parallex Bank','Polaris Bank','Providus Bank','Rubies Microfinance Bank','Stanbic IBTC Bank','Standard Chartered Bank','Sterling Bank','SunTrust Bank','Titan Trust Bank','Union Bank','United Bank for Africa','Unity Bank','VFD Microfinance Bank','Wema Bank','Zenith Bank','Central Bank of Nigeria'];
-const leagues=['Nigeria NPFL','English Premier League','Spanish La Liga','Italian Serie A','German Bundesliga','French Ligue 1','CAF Champions League','UEFA Champions League','FIFA World Cup','AFCON','Bet9ja Wallet','SportyBet Wallet','MSport Wallet'];
-const coins=['Pilgrim Coin','Bitcoin','Ethereum','Tether','BNB','Solana','Cardano','XRP','Dogecoin','Litecoin','Polygon','Avalanche'];
-const q=s=>document.querySelector(s); const qa=s=>Array.from(document.querySelectorAll(s));
-function now(){return new Date().toLocaleString();}
-function money(v,c='NGN'){return new Intl.NumberFormat('en-US',{style:'currency',currency:c==='PILGRIM'?'USD':c,maximumFractionDigits:2}).format(Number(v||0)).replace('$',c+' ')}
-function randomDigits(n){let s=''; while(s.length<n)s+=Math.floor(Math.random()*10); return s;}
-function ref(prefix='GPB'){return prefix+'-'+Date.now().toString(36).toUpperCase()+'-'+randomDigits(4)}
-function defaultDb(){return {users:[],ledger:[],transfers:[],alerts:[],settings:{owner:'Olawale Abdul-ganiyu Adeshina',domain:'www.globalpilgrimb.com',office:'Lagos, Nigeria; Ogun State origin; global offices planned',license:'Licence records pending verification — insert verified CBN/NDIC/CAC/SWIFT/PCI-DSS records before go-live'},mining:{active:true,progress:0,totalRewards:0,last:now()},adminInterest:{NGN:0,USD:0,PILGRIM:0}}}
-function load(){try{return JSON.parse(localStorage.getItem(GPB_KEY))||defaultDb()}catch(e){return defaultDb()}}
-function save(db){localStorage.setItem(GPB_KEY,JSON.stringify(db));}
-let db=load(), session=JSON.parse(sessionStorage.getItem('gpb_session')||'null');
-function audit(type,msg){db.alerts.unshift({time:now(),type,msg,ip:'Session IP (not captured)',location:'Permission required for real geolocation'}); db.alerts=db.alerts.slice(0,100); save(db); renderAll();}
-function toast(id,msg,cls='success'){const el=q(id); if(el){el.className='notice '+cls; el.innerHTML=msg;}}
-function switchAuth(id){qa('.auth-form').forEach(x=>x.classList.add('hidden')); q('#'+id).classList.remove('hidden'); qa('.auth-tabs button').forEach(b=>b.classList.remove('active-tab')); q('[data-auth='+id+']').classList.add('active-tab');}
-function showApp(){q('#cover').classList.add('hidden'); q('#bankApp').classList.remove('hidden'); renderAll();}
-function logout(){session=null; sessionStorage.removeItem('gpb_session'); q('#bankApp').classList.add('hidden'); q('#cover').classList.remove('hidden'); audit('LOGOUT','User logged out');}
-function nav(id){qa('.page').forEach(p=>p.classList.remove('active')); q('#'+id).classList.add('active'); qa('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
-function createUser(e){e.preventDefault(); const f=e.target; const name=f.fullname.value.trim(), email=f.email.value.trim().toLowerCase(); if(db.users.some(u=>u.email===email)){toast('#registerMsg','Email already exists.','error');return;} const u={id:ref('CUS'),serial:randomDigits(10),account:randomDigits(10),pin:randomDigits(4),name,email,password:f.password.value,age:f.age.value,phone:f.phone.value,nin:f.nin.value,bvn:f.bvn.value,voter:f.voter.value,address:f.address.value,signature:f.signature.value,registered:now(),status:'Pending Admin Approval',locked:false,edited:false,photoName:f.photo.files[0]?.name||'Not uploaded',documentName:f.document.files[0]?.name||'Not uploaded',balances:{NGN:0,USD:0,EUR:0,GBP:0,PILGRIM:0,BTC:0,ETH:0,USDT:0},wallet:'GPB-PILGRIM-'+randomDigits(20),history:[]}; db.users.push(u); db.ledger.push({time:now(),ref:ref('LED'),account:u.account,debit:'Onboarding Control',credit:'Customer Registry',amount:0,currency:'NGN',note:'Account registration awaiting admin approval'}); save(db); toast('#registerMsg','Account created. Account No: <b>'+u.account+'</b>, Serial: <b>'+u.serial+'</b>, PIN: <b>'+u.pin+'</b>. Admin approval is required before transactions.'); audit('REGISTER','New customer '+name+' registered'); f.reset();}
-function login(e){e.preventDefault(); const email=e.target.loginEmail.value.trim().toLowerCase(), pass=e.target.loginPassword.value; const u=db.users.find(x=>x.email===email&&x.password===pass); if(!u){toast('#loginMsg','Invalid login details.','error'); audit('FAILED_LOGIN','Failed login for '+email); return;} session={role:u.email==='admin@globalpilgrimb.com'?'admin':'customer',email:u.email,id:u.id}; sessionStorage.setItem('gpb_session',JSON.stringify(session)); toast('#loginMsg','Login successful. Opening dashboard.'); showApp(); nav('overview'); audit('LOGIN','Successful login for '+u.email);}
-function forgot(e){e.preventDefault(); const email=e.target.forgotEmail.value.trim().toLowerCase(); const u=db.users.find(x=>x.email===email); if(!u){toast('#forgotMsg','No account found for this email.','error');return;} toast('#forgotMsg','Recovery link generated and sent to '+email+'. Username: '+u.email+' | Temporary link: https://www.globalpilgrimb.com/login?token='+ref('RESET')); audit('FORGOT','Credential recovery requested for '+email);}
-function currentUser(){return db.users.find(u=>session&&u.id===session.id)||db.users[0];}
-function seedAdmin(){if(!db.users.some(u=>u.email==='admin@globalpilgrimb.com')){db.users.unshift({id:'ADMIN',serial:'0000000001',account:'9000000001',pin:'2026',name:'Olawale Abdul-ganiyu Adeshina',email:'admin@globalpilgrimb.com',password:'admin12345',age:'40',phone:'',nin:'',bvn:'',voter:'',address:'Ogun State / Lagos Office',signature:'Olawale Abdul-ganiyu Adeshina - Original Owner',registered:now(),status:'Approved',locked:false,edited:false,photoName:'Owner profile placeholder',documentName:'Compliance documents placeholder',balances:{NGN:1000000,USD:5000,EUR:1000,GBP:1000,PILGRIM:10000,BTC:0.05,ETH:1,USDT:500},wallet:'GPB-ADMIN-PILGRIM-'+randomDigits(20),history:[]}); save(db);}}
-function approve(id){const u=db.users.find(x=>x.id===id); if(u){u.status='Approved'; save(db); audit('APPROVAL','Approved '+u.name);}}
-function freeze(id){const u=db.users.find(x=>x.id===id); if(u){u.locked=!u.locked; save(db); audit('FREEZE',u.name+' locked status: '+u.locked);}}
-function deleteUser(id){const p=prompt('Enter delete password'); if(p!==DELETE_PASSWORD){audit('DELETE_DENIED','Wrong delete password'); alert('Wrong password'); return;} db.users=db.users.filter(u=>u.id!==id||u.id==='ADMIN'); save(db); audit('DELETE','Customer deleted after password confirmation');}
-function adminAdjust(e){e.preventDefault(); const f=e.target,u=db.users.find(x=>x.account===f.account.value.trim()); if(!u){toast('#adminMoneyMsg','Account not found.','error');return;} const amt=Number(f.amount.value), cur=f.currency.value, type=f.type.value; if(!u.balances[cur])u.balances[cur]=0; if(type==='debit'&&u.balances[cur]<amt){toast('#adminMoneyMsg','Insufficient customer balance.','error');return;} u.balances[cur]+=type==='credit'?amt:-amt; db.ledger.unshift({time:now(),ref:ref('LED'),account:u.account,debit:type==='credit'?'Admin Treasury':'Customer Account',credit:type==='credit'?'Customer Account':'Admin Treasury',amount:amt,currency:cur,note:f.note.value||'Admin balance adjustment'}); u.history.unshift({time:now(),type:'Admin '+type,amount:amt,currency:cur,ref:ref('TRX')}); save(db); toast('#adminMoneyMsg','Customer '+type+' successful with double-entry ledger record.'); audit('ADMIN_MONEY',type+' '+amt+' '+cur+' for '+u.account); renderAll(); e.target.reset();}
-function transfer(e){e.preventDefault(); const u=currentUser(); if(!u||u.status!=='Approved'||u.locked){toast('#transferMsg','Account must be approved and active before transfer.','error');return;} const f=e.target,amt=Number(f.amount.value),cur=f.currency.value; if((u.balances[cur]||0)<amt){toast('#transferMsg','Insufficient balance.','error');return;} u.balances[cur]-=amt; const interest=amt*0.02, adminShare=interest/2, customerShare=interest/2; u.balances[cur]+=customerShare; db.adminInterest[cur]=(db.adminInterest[cur]||0)+adminShare; const tx={time:now(),ref:ref('PAY'),from:u.account,to:f.receiverAccount.value,bank:f.bank.value,receiver:f.receiverName.value,amount:amt,currency:cur,status:'Processed',sender:u.name}; db.transfers.unshift(tx); u.history.unshift(tx); db.ledger.unshift({time:now(),ref:tx.ref,account:u.account,debit:'Customer Account',credit:'External Bank Clearing',amount:amt,currency:cur,note:'Transfer to '+tx.bank}); db.ledger.unshift({time:now(),ref:ref('INT'),account:u.account,debit:'Interest Income',credit:'Customer/Admin 50-50 Split',amount:interest,currency:cur,note:'Customer '+customerShare+', Admin '+adminShare}); save(db); toast('#transferMsg','Transfer completed. Interest split 50/50 and ledger updated.'); audit('TRANSFER','Transfer '+tx.ref+' processed'); renderAll(); e.target.reset();}
-function convert(e){e.preventDefault(); const u=currentUser(), f=e.target, from=f.from.value,to=f.to.value, amt=Number(f.amount.value); if((u.balances[from]||0)<amt){toast('#convertMsg','Insufficient wallet balance.','error');return;} const rate=from==='PILGRIM'||to==='PILGRIM'?2:1; u.balances[from]-=amt; u.balances[to]=(u.balances[to]||0)+(amt*rate); db.ledger.unshift({time:now(),ref:ref('FX'),account:u.account,debit:from+' Wallet',credit:to+' Wallet',amount:amt,currency:from,note:'Wallet exchange'}); save(db); toast('#convertMsg','Exchange completed.'); audit('EXCHANGE','Wallet exchange by '+u.account); renderAll();}
-function mineTick(){if(!db.mining.active)return; db.mining.progress+=5; if(db.mining.progress>=100){db.mining.progress=0; const reward=25; db.mining.totalRewards+=reward; db.adminInterest.PILGRIM=(db.adminInterest.PILGRIM||0)+reward; db.mining.last=now(); db.ledger.unshift({time:now(),ref:ref('MIN'),account:'ADMIN',debit:'Mining Engine',credit:'Admin Pilgrim Wallet',amount:reward,currency:'PILGRIM',note:'Automatic mining cycle completed and restarted'}); save(db); audit('MINING','Mining reward credited to admin and cycle restarted');} renderMining();}
-function renderOverview(){q('#who').textContent=session?session.email:'Guest'; q('#customerCount').textContent=db.users.length; q('#depositTotal').textContent=money(db.users.reduce((s,u)=>s+(u.balances.NGN||0),0)); q('#ledgerCount').textContent=db.ledger.length; q('#securityCount').textContent=db.alerts.length;}
-function renderCustomer(){const u=currentUser(); if(!u)return; q('#custName').textContent=u.name; q('#custAccount').textContent=u.account; q('#custSerial').textContent=u.serial; q('#custStatus').textContent=u.status+(u.locked?' / Frozen':''); q('#walletGrid').innerHTML=Object.entries(u.balances).map(([c,v])=>'<div class="wallet-card"><small>'+c+' Balance</small><strong>'+money(v,c)+'</strong><div class="wallet-address">'+u.wallet+'-'+c+'</div></div>').join(''); q('#historyBody').innerHTML=(u.history||[]).map(t=>'<tr><td>'+t.time+'</td><td>'+t.ref+'</td><td>'+t.type||t.status+'</td><td>'+t.amount+' '+t.currency+'</td><td>'+(t.bank||'Internal')+'</td></tr>').join('')||'<tr><td colspan="5">No transactions yet</td></tr>';}
-function renderAdmin(){q('#currencyOptions').innerHTML=currencies.map(c=>'<option>'+c+'</option>').join(''); qa('.currencySelect').forEach(s=>s.innerHTML=currencies.map(c=>'<option>'+c+'</option>').join('')); q('#customerBody').innerHTML=db.users.map(u=>'<tr><td>'+u.name+'<br><small>'+u.email+'</small></td><td>'+u.account+'</td><td>'+u.serial+'</td><td><span class="badge '+(u.status==='Approved'?'green':'gold')+'">'+u.status+'</span></td><td>'+money(u.balances.NGN||0)+'</td><td>'+u.photoName+'<br>'+u.documentName+'</td><td><button class="secondary-btn" onclick="approve(\''+u.id+'\')">Approve</button> <button class="warning-btn" onclick="freeze(\''+u.id+'\')">Freeze</button> <button class="danger-btn" onclick="deleteUser(\''+u.id+'\')">Delete</button></td></tr>').join(''); q('#ledgerBody').innerHTML=db.ledger.map(l=>'<tr><td>'+l.time+'</td><td>'+l.ref+'</td><td>'+l.account+'</td><td>'+l.debit+'</td><td>'+l.credit+'</td><td>'+l.amount+' '+l.currency+'</td><td>'+l.note+'</td></tr>').join(''); q('#transferBody').innerHTML=db.transfers.map(t=>'<tr><td>'+t.time+'</td><td>'+t.ref+'</td><td>'+t.sender+'</td><td>'+t.receiver+'</td><td>'+t.bank+'</td><td>'+t.amount+' '+t.currency+'</td><td>'+t.status+'</td></tr>').join(''); q('#interestBody').innerHTML=Object.entries(db.adminInterest).map(([c,v])=>'<tr><td>'+c+'</td><td>'+money(v,c)+'</td><td><span class="badge green">Withdrawable balance</span></td></tr>').join('');}
-function renderLists(){q('#bankList').innerHTML=banks.map((b,i)=>'<tr><td>'+b+'</td><td>Account Name '+(i+1)+'</td><td>'+randomDigits(10)+'</td><td>NGN '+(10000+i*1250).toLocaleString()+'</td><td>'+now()+'</td></tr>').join(''); q('#leagueList').innerHTML=leagues.map(x=>'<span class="badge purple">'+x+'</span>').join(' '); q('#coinList').innerHTML=coins.map(x=>'<span class="badge gold">'+x+'</span>').join(' ');}
-function renderSecurity(){q('#securityFeed').innerHTML=db.alerts.map(a=>'['+a.time+'] '+a.type+' - '+a.msg+' | '+a.ip+' | '+a.location).join('<br>')||'No alerts yet.';}
-function renderMining(){q('#miningProgress').style.width=db.mining.progress+'%'; q('#miningText').textContent=db.mining.progress+'% complete - auto restarts at 100%'; q('#miningRewards').textContent=db.mining.totalRewards+' PILGRIM'; q('#lastMining').textContent=db.mining.last;}
-function renderReceipt(){const t=db.transfers[0]; q('#receiptBox').innerHTML=t?'<div class="invoice"><h3>Global Pilgrim Bank Original Transaction Invoice</h3><p><b>Reference:</b> '+t.ref+'</p><p><b>Date:</b> '+t.time+'</p><p><b>Sender:</b> '+t.sender+'</p><p><b>Receiver:</b> '+t.receiver+' / '+t.bank+' / '+t.to+'</p><p><b>Amount:</b> '+t.amount+' '+t.currency+'</p><div class="signature-box"><span>Signed: Olawale Abdul-ganiyu Adeshina</span><span>Global Pilgrim Bank Original</span></div></div>':'<p>No receipt yet. Make a transfer first.</p>';}
-function renderAll(){seedAdmin(); renderOverview(); renderCustomer(); renderAdmin(); renderLists(); renderSecurity(); renderMining(); renderReceipt();}
-function init(){seedAdmin(); qa('[data-auth]').forEach(b=>b.onclick=()=>switchAuth(b.dataset.auth)); qa('.nav-btn').forEach(b=>b.onclick=()=>nav(b.dataset.page)); q('#registerForm').onsubmit=createUser; q('#loginForm').onsubmit=login; q('#forgotForm').onsubmit=forgot; q('#logoutBtn').onclick=logout; q('#transferForm').onsubmit=transfer; q('#convertForm').onsubmit=convert; q('#adminMoneyForm').onsubmit=adminAdjust; q('#printReceipt').onclick=()=>window.print(); q('#exportDb').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='global-pilgrim-bank-database.json'; a.click();}; renderAll(); audit('SYSTEM','System loaded. Production integrations require licensing, backend APIs, compliance, encryption, and provider approval.'); setInterval(mineTick,3000);} 
-document.addEventListener('DOMContentLoaded',init);
+/* ============================================================================
+   app.js  —  Global Pilgrim shared runtime
+   ----------------------------------------------------------------------------
+   Owner / Rights Holder: Olawale Abdul-Ganiyu Adeshina
+   ----------------------------------------------------------------------------
+   Contains: feed configuration, licence rendering, UI primitives (toast,
+   modal), a canvas chart engine, and per-page initialisers.
+
+   IMPORTANT — INTEGRATION POINTS
+   Every place that needs a real backend is marked with  // >>> API
+   Until an endpoint is supplied, the UI shows an honest "not connected" state
+   instead of fabricated numbers. This is deliberate: a commercial platform must
+   never display invented balances or prices to a customer.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  /* ==========================================================================
+     FEED CONFIGURATION
+     Point these at your own backend. Leave '' to show "not connected".
+     ========================================================================== */
+  var FEED = {
+    // >>> API  Banking core (accounts, transfers, statements)
+    bankBase: '',
+    // >>> API  Trading gateway (market data, order entry, positions)
+    tradingBase: '',
+    // >>> API  Mining operations (rigs, hashrate, pool, payouts)
+    miningBase: '',
+    // >>> API  Payment collection (Monnify / Paystack / Flutterwave)
+    paymentsBase: '',
+    // Human-readable environment label shown in the top bar
+    environment: 'Production'
+  };
+
+  /* ==========================================================================
+     SMALL UTILITIES
+     ========================================================================== */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function money(n, cur) {
+    cur = cur || 'NGN';
+    var sym = { NGN: '\u20a6', USD: '$', GBP: '\u00a3', EUR: '\u20ac' }[cur] || '';
+    return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function toast(msg, ms) {
+    var t = $('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('show'); }, ms || 3200);
+  }
+
+  function modal(title, body, actions) {
+    var bg = document.createElement('div');
+    bg.className = 'modal-bg';
+    var html = '<div class="modal"><h3>' + title + '</h3><p>' + body + '</p>' +
+      '<div class="row" style="justify-content:flex-end">' +
+      '<button class="btn ghost sm" data-x>Close</button>' +
+      (actions || '') + '</div></div>';
+    bg.innerHTML = html;
+    bg.addEventListener('click', function (e) {
+      if (e.target === bg || e.target.hasAttribute('data-x')) bg.remove();
+    });
+    document.body.appendChild(bg);
+    return bg;
+  }
+
+  /* ==========================================================================
+     LICENCE RENDERING
+     Any value left '' becomes "Pending publication". Never invents a number.
+     ========================================================================== */
+  function licValue(v, fallback) {
+    if (v === undefined || v === null || String(v).trim() === '') {
+      return '<span class="mute">' + (fallback || 'Pending publication') + '</span>';
+    }
+    return '<span class="mono">' + String(v) + '</span>';
+  }
+
+  function renderLicences() {
+    var L = global.GP_LICENCES;
+    if (!L) return;
+    $$('[data-lic]').forEach(function (el) {
+      var path = el.getAttribute('data-lic').split('.');
+      var v = L;
+      for (var i = 0; i < path.length && v; i++) v = v[path[i]];
+      el.innerHTML = licValue(v);
+    });
+    $$('[data-lic-status]').forEach(function (el) {
+      var path = el.getAttribute('data-lic-status').split('.');
+      var v = L;
+      for (var i = 0; i < path.length && v; i++) v = v[path[i]];
+      var ok = v === 'active' || v === 'issued';
+      el.textContent = ok ? 'Issued' : 'Pending';
+      el.className = 'pill ' + (ok ? 'live' : 'off');
+      el.innerHTML = '<span class="led"></span>' + (ok ? 'Issued' : 'Pending');
+    });
+  }
+
+  /* ==========================================================================
+     NAV / SHELL
+     ========================================================================== */
+  function initShell() {
+    renderLicences();
+
+    // cover-page passage: any portal link issues a session pass
+    $$('[data-pass]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (global.GP_GUARD && global.GP_GUARD.issuePass) global.GP_GUARD.issuePass();
+      });
+    });
+
+    // honour ?next= after passing through the cover
+    var p = new URLSearchParams(location.search);
+    var next = p.get('next');
+    if (next && global.GP_GUARD && global.GP_GUARD.hasPass && global.GP_GUARD.hasPass()) {
+      location.replace(next);
+      return;
+    }
+
+    // feed status pill
+    var pill = $('#feedStatus');
+    if (pill) {
+      var anyFeed = FEED.bankBase || FEED.tradingBase || FEED.miningBase;
+      pill.className = 'pill ' + (anyFeed ? 'live' : 'off');
+      pill.innerHTML = '<span class="led"></span>' + (anyFeed ? 'Live feed' : 'Feed not connected');
+    }
+
+    // integrity badge
+    var ib = $('#integrity');
+    if (ib && global.GP_NINJA) {
+      ib.textContent = 'build ' + global.GP_NINJA.build.build;
+    }
+  }
+
+  /* ==========================================================================
+     CANVAS CHART ENGINE (no dependencies)
+     Draws a price series with gradient fill, grid and last-price marker.
+     ========================================================================== */
+  function Chart(canvas, opts) {
+    opts = opts || {};
+    var ctx = canvas.getContext('2d');
+    var data = [];
+    var dpr = global.devicePixelRatio || 1;
+
+    function resize() {
+      var r = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(r.width * dpr));
+      canvas.height = Math.max(1, Math.floor(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function setData(d) { data = d.slice(); draw(); }
+
+    function draw() {
+      var r = canvas.getBoundingClientRect();
+      var w = r.width, h = r.height;
+      ctx.clearRect(0, 0, w, h);
+      if (!data.length) return;
+
+      var padL = 6, padR = 6, padT = 14, padB = 20;
+      var iw = w - padL - padR, ih = h - padT - padB;
+
+      var min = Math.min.apply(null, data), max = Math.max.apply(null, data);
+      if (min === max) { min -= 1; max += 1; }
+      var span = max - min;
+
+      function X(i) { return padL + (iw * i) / Math.max(1, data.length - 1); }
+      function Y(v) { return padT + ih - ((v - min) / span) * ih; }
+
+      // grid
+      ctx.strokeStyle = 'rgba(255,255,255,.05)';
+      ctx.lineWidth = 1;
+      for (var g = 0; g <= 4; g++) {
+        var gy = padT + (ih * g) / 4;
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
+      }
+
+      // area
+      var grad = ctx.createLinearGradient(0, padT, 0, padT + ih);
+      grad.addColorStop(0, 'rgba(217,173,80,.28)');
+      grad.addColorStop(1, 'rgba(217,173,80,0)');
+      ctx.beginPath();
+      ctx.moveTo(X(0), Y(data[0]));
+      for (var i = 1; i < data.length; i++) ctx.lineTo(X(i), Y(data[i]));
+      ctx.lineTo(X(data.length - 1), padT + ih);
+      ctx.lineTo(X(0), padT + ih);
+      ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+
+      // line
+      ctx.beginPath();
+      ctx.moveTo(X(0), Y(data[0]));
+      for (var j = 1; j < data.length; j++) ctx.lineTo(X(j), Y(data[j]));
+      ctx.strokeStyle = '#e8c87a';
+      ctx.lineWidth = 1.6;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // last price marker
+      var lx = X(data.length - 1), ly = Y(data[data.length - 1]);
+      ctx.beginPath(); ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#e8c87a'; ctx.fill();
+      ctx.beginPath(); ctx.arc(lx, ly, 7, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(232,200,122,.35)'; ctx.stroke();
+    }
+
+    global.addEventListener('resize', resize);
+    resize();
+    return { setData: setData, resize: resize };
+  }
+
+  /* ==========================================================================
+     SYNTHETIC SERIES — used only for the chart's structural preview.
+     Clearly labelled in the UI as "structure preview" until a feed is set.
+     ========================================================================== */
+  function previewSeries(n, start, vol) {
+    var out = [], v = start;
+    for (var i = 0; i < n; i++) {
+      v += (Math.random() - 0.48) * vol;
+      out.push(v);
+    }
+    return out;
+  }
+
+  /* ==========================================================================
+     PAGE: TRADING
+     ========================================================================== */
+  function initTrading() {
+    var canvas = $('#priceChart');
+    if (!canvas) return;
+    var chart = Chart(canvas);
+    var connected = !!FEED.tradingBase;
+
+    var series = previewSeries(160, 100, 1.6);
+    chart.setData(series);
+
+    var last = series[series.length - 1];
+    var prev = series[series.length - 2] || last;
+    var chg = ((last - prev) / prev) * 100;
+
+    var lp = $('#lastPrice');
+    if (lp) lp.textContent = last.toFixed(2);
+    var ch = $('#priceChange');
+    if (ch) {
+      ch.textContent = (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%';
+      ch.className = 'd ' + (chg >= 0 ? 'pos' : 'neg');
+    }
+
+    // live tick only when a feed exists; otherwise static preview
+    if (connected) {
+      setInterval(function () {
+        // >>> API  replace with websocket subscription
+        series.push(series[series.length - 1] + (Math.random() - 0.5) * 1.4);
+        if (series.length > 200) series.shift();
+        chart.setData(series);
+      }, 2000);
+    }
+
+    // order ticket
+    var form = $('#orderTicket');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!connected) {
+          modal('Order gateway not connected',
+            'Order entry is wired and validated, but no trading gateway is configured yet. ' +
+            'Set <code>FEED.tradingBase</code> in <code>app.js</code> to your broker/exchange endpoint. ' +
+            'Orders must be accepted and matched server-side — never in the browser.',
+            '');
+          return;
+        }
+        toast('Order submitted to gateway');
+      });
+    }
+
+    // order book skeleton
+    var ob = $('#orderBook');
+    if (ob && !connected) {
+      ob.innerHTML = '<div class="empty"><div class="ic">\u25a6</div>' +
+        '<h4>Depth feed not connected</h4>' +
+        '<p>Live bid/ask depth appears here once a market-data endpoint is configured at ' +
+        '<code>FEED.tradingBase</code>.</p></div>';
+    }
+  }
+
+  /* ==========================================================================
+     PAGE: BANK
+     ========================================================================== */
+  function initBank() {
+    var connected = !!FEED.bankBase;
+    var form = $('#transferForm');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!connected) {
+          modal('Banking core not connected',
+            'The transfer form is complete and validated client-side, but no banking core is configured. ' +
+            'Set <code>FEED.bankBase</code> in <code>app.js</code>. ' +
+            'Balances, limits, KYC checks and posting must all be enforced server-side.',
+            '');
+          return;
+        }
+        toast('Transfer submitted for authorisation');
+      });
+    }
+  }
+
+  /* ==========================================================================
+     PAGE: MINING
+     ========================================================================== */
+  function initMining() {
+    var connected = !!FEED.miningBase;
+    var canvas = $('#hashChart');
+    if (canvas) {
+      var chart = Chart(canvas);
+      chart.setData(previewSeries(90, 40, 2.2));
+    }
+    var form = $('#payoutForm');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!connected) {
+          modal('Operations feed not connected',
+            'Payout requests are validated, but no mining operations API is configured. ' +
+            'Set <code>FEED.miningBase</code> in <code>app.js</code>. ' +
+            'Payout eligibility and wallet binding must be verified server-side.',
+            '');
+          return;
+        }
+        toast('Payout request queued');
+      });
+    }
+  }
+
+  /* ==========================================================================
+     BOOT
+     ========================================================================== */
+  function boot() {
+    initShell();
+    var page = document.body.getAttribute('data-page');
+    if (page === 'trading') initTrading();
+    if (page === 'bank') initBank();
+    if (page === 'mining') initMining();
+  }
+
+  global.GP = { FEED: FEED, money: money, toast: toast, modal: modal, chart: Chart };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})(window);

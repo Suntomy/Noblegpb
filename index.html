@@ -2,531 +2,152 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b14">
-<meta name="description" content="Global Pilgrim Trader — a professional multi-asset trading terminal with FX, metals, indices and crypto markets, risk controls and portfolio analytics.">
-<title>Global Pilgrim Trader — Multi-Asset Trading Terminal</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<meta name="description" content="Global Pilgrim — banking, trading and mining operations. A Global Pilgrim Group platform in association with Adegan Global Enterprise.">
+<title>Global Pilgrim — Bank · Trading · Mining</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23071426' stroke='%23d9ad50' stroke-width='1.5'/%3E%3Cpath d='M16 6a10 10 0 100 20 10 10 0 000-20zm0 2c1.6 0 3 3.6 3 8s-1.4 8-3 8-3-3.6-3-8 1.4-8 3-8z' fill='%23d9ad50'/%3E%3C/svg%3E">
 </head>
 <body>
 
-<!-- ══════════════ NAVIGATION ══════════════ -->
-<nav class="navbar" id="navbar">
-  <div class="nav-container">
-    <a href="#home" class="logo">
-      <i class="fas fa-compass"></i>
-      <span>Global Pilgrim<small>Trader</small></span>
+<div class="cover">
+
+  <!-- ── top bar ─────────────────────────────────────────────── -->
+  <header class="cover-top">
+    <div class="grp">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8c87a"/><stop offset="1" stop-color="#b8903a"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="url(#g1)" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="url(#g1)" stroke-width=".6" opacity=".5"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z"
+              fill="none" stroke="url(#g1)" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="url(#g1)" stroke-width="1.1" fill="none"/>
+        <path d="M50 20v60" stroke="url(#g1)" stroke-width=".8" opacity=".7"/>
+      </svg>
+      <div>
+        <div class="wordmark">GLOBAL PILGRIM</div>
+        <div class="sub">Bank · Trading · Mining</div>
+      </div>
+    </div>
+    <nav>
+      <a href="regulatory.html">Regulatory</a>
+      <a href="bank.html" data-pass>Banking</a>
+      <a href="trading.html" data-pass>Trading</a>
+      <a href="mining.html" data-pass>Mining</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="login.html">Sign in</a>
+      <a href="account.html">Account</a>
+    </nav>
+  </header>
+
+  <!-- ── hero ────────────────────────────────────────────────── -->
+  <section class="cover-hero">
+    <svg class="crest" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f0d79a"/>
+          <stop offset=".5" stop-color="#d9ad50"/>
+          <stop offset="1" stop-color="#a87f2e"/>
+        </linearGradient>
+      </defs>
+      <!-- laurel left -->
+      <path d="M34 96c-9-10-13-24-11-38" fill="none" stroke="url(#crestGold)" stroke-width="1.4"/>
+      <g fill="url(#crestGold)" opacity=".9">
+        <ellipse cx="30" cy="72" rx="5" ry="2.6" transform="rotate(-40 30 72)"/>
+        <ellipse cx="27" cy="82" rx="5" ry="2.6" transform="rotate(-25 27 82)"/>
+        <ellipse cx="30" cy="90" rx="5" ry="2.6" transform="rotate(-8 30 90)"/>
+        <ellipse cx="35" cy="96" rx="5" ry="2.6" transform="rotate(12 35 96)"/>
+      </g>
+      <!-- laurel right -->
+      <path d="M86 96c9-10 13-24 11-38" fill="none" stroke="url(#crestGold)" stroke-width="1.4"/>
+      <g fill="url(#crestGold)" opacity=".9">
+        <ellipse cx="90" cy="72" rx="5" ry="2.6" transform="rotate(40 90 72)"/>
+        <ellipse cx="93" cy="82" rx="5" ry="2.6" transform="rotate(25 93 82)"/>
+        <ellipse cx="90" cy="90" rx="5" ry="2.6" transform="rotate(8 90 90)"/>
+        <ellipse cx="85" cy="96" rx="5" ry="2.6" transform="rotate(-12 85 96)"/>
+      </g>
+      <!-- globe -->
+      <circle cx="60" cy="52" r="26" fill="none" stroke="url(#crestGold)" stroke-width="1.8"/>
+      <path d="M60 26a26 26 0 000 52 26 26 0 000-52zm0 2.6c4.4 0 8 10.4 8 23.4s-3.6 23.4-8 23.4-8-10.4-8-23.4 3.6-23.4 8-23.4z"
+            fill="none" stroke="url(#crestGold)" stroke-width="1.1"/>
+      <path d="M34 45h52M34 59h52" stroke="url(#crestGold)" stroke-width="1.1" fill="none"/>
+      <path d="M60 26v52" stroke="url(#crestGold)" stroke-width=".8" opacity=".65"/>
+      <!-- base -->
+      <path d="M52 84h16l-2 6H54z" fill="url(#crestGold)" opacity=".85"/>
+      <circle cx="60" cy="94" r="1.8" fill="url(#crestGold)"/>
+    </svg>
+
+    <div class="eyebrow">Est. Nigeria · International Operations</div>
+    <h1 class="group">Global <strong>Pilgrim</strong></h1>
+    <div class="rule"></div>
+    <p class="tagline">
+      Three institutions, one standard of trust. Banking, capital markets and
+      resource extraction operating under a single governance framework,
+      built for cross-border commerce.
+    </p>
+    <div class="partner">In association with <b>Adegan Global Enterprise</b></div>
+  </section>
+
+  <!-- ── three portals ───────────────────────────────────────── -->
+  <section class="portals">
+
+    <a class="portal" href="bank.html" data-pass>
+      <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#d9ad50" stroke-width="1"/>
+        <path d="M20 10l9 5v3H11v-3z" fill="#d9ad50" opacity=".85"/>
+        <path d="M13 20h2v8h-2zM19 20h2v8h-2zM25 20h2v8h-2z" fill="#d9ad50" opacity=".85"/>
+        <path d="M10 30h20v2H10z" fill="#d9ad50" opacity=".85"/>
+      </svg>
+      <div class="idx">DIVISION 01</div>
+      <h2>Global Pilgrim Bank</h2>
+      <p>Deposit accounts, corporate treasury, domestic and cross-border settlement, cards and trade finance.</p>
+      <div class="go">Enter banking <span class="arw">→</span></div>
     </a>
 
-    <ul class="nav-menu" id="navMenu">
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#markets">Markets</a></li>
-      <li><a href="#platform">Platform</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <a class="portal" href="trading.html" data-pass>
+      <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#d9ad50" stroke-width="1"/>
+        <path d="M11 26l6-7 4 4 8-10" fill="none" stroke="#d9ad50" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="29" cy="13" r="1.8" fill="#d9ad50"/>
+      </svg>
+      <div class="idx">DIVISION 02</div>
+      <h2>Global Pilgrim Trading</h2>
+      <p>Institutional terminal for equities, FX, commodities and digital assets, with risk and custody controls.</p>
+      <div class="go">Enter terminal <span class="arw">→</span></div>
+    </a>
 
-    <div class="nav-buttons">
-      <button class="btn-login" onclick="showLogin()">Sign in</button>
-      <button class="btn-register" onclick="showRegister()">Open account</button>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
-    </div>
-  </div>
-</nav>
+    <a class="portal" href="mining.html" data-pass>
+      <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#d9ad50" stroke-width="1"/>
+        <path d="M13 27l7-14 7 14z" fill="none" stroke="#d9ad50" stroke-width="1.4"/>
+        <path d="M16.5 21h7" stroke="#d9ad50" stroke-width="1.2"/>
+      </svg>
+      <div class="idx">DIVISION 03</div>
+      <h2>Global Pilgrim Mining</h2>
+      <p>Licensed mineral extraction, site operations telemetry, offtake settlement and production reporting.</p>
+      <div class="go">Enter operations <span class="arw">→</span></div>
+    </a>
 
-<!-- ══════════════ HERO ══════════════ -->
-<section id="home" class="hero">
-  <div class="hero-content">
-    <span class="eyebrow">Multi-asset execution</span>
-    <h1>Trade the world's markets<br>with <em>institutional clarity</em>.</h1>
-    <p>
-      One terminal for foreign exchange, metals, indices and digital assets.
-      Transparent pricing, disciplined risk controls and a portfolio view that
-      tells you the truth about your exposure.
-    </p>
+  </section>
 
-    <div class="hero-buttons">
-      <button class="btn-primary" onclick="showRegister()">
-        <i class="fas fa-arrow-right"></i> Open an account
-      </button>
-      <button class="btn-secondary" onclick="location.href='trading-live.html'">
-        <i class="fas fa-play"></i> Explore the terminal
-      </button>
-    </div>
+  <!-- ── footer ──────────────────────────────────────────────── -->
+  <footer class="cover-foot">
+    <div><span class="dot"></span>Regulatory status: see <a href="regulatory.html" style="color:#d9ad50">Regulatory &amp; Licensing</a></div>
+    <div>© <span id="yr">2026</span> Global Pilgrim Group · Owner: Olawale Abdul-Ganiyu Adeshina</div>
+  </footer>
 
-    <div class="hero-stats">
-      <div class="stat-item">
-        <h3>60+</h3>
-        <p>Instruments</p>
-      </div>
-      <div class="stat-item">
-        <h3>0.0</h3>
-        <p>Pips spread from</p>
-      </div>
-      <div class="stat-item">
-        <h3>24/5</h3>
-        <p>Market access</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-visual">
-    <div class="hv-head">
-      <div class="hv-symbol">
-        <span>XAU</span>
-        <div>
-          XAU/USD
-          <div style="font-size:.68rem;font-weight:500;color:var(--ink-4);letter-spacing:.1em">GOLD SPOT</div>
-        </div>
-      </div>
-      <div class="hv-price">
-        <strong id="hvPrice">2,384.60</strong>
-        <small class="up" id="hvChange">+0.84%</small>
-      </div>
-    </div>
-
-    <div class="hv-chart">
-      <canvas id="heroChart"></canvas>
-    </div>
-
-    <div class="hv-grid">
-      <div class="hv-cell"><span>Bid</span><b id="hvBid">2,384.42</b></div>
-      <div class="hv-cell"><span>Ask</span><b id="hvAsk">2,384.78</b></div>
-      <div class="hv-cell"><span>Spread</span><b>0.36</b></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════ TICKER ══════════════ -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tickerTrack"></div>
 </div>
 
-<!-- ══════════════ TRUST BAR ══════════════ -->
-<div class="trust-bar">
-  <p>Built for serious traders</p>
-  <div class="trust-logos">
-    <span>MetaTrader 4</span>
-    <span>MetaTrader 5</span>
-    <span>FIX 4.4</span>
-    <span>REST API</span>
-    <span>WebSocket</span>
-  </div>
-</div>
-
-<!-- ══════════════ FEATURES ══════════════ -->
-<section class="section features" id="platform">
-  <div class="section-title">
-    <span class="eyebrow">The platform</span>
-    <h2>Everything you need to trade with discipline.</h2>
-    <p class="lede">
-      No gimmicks, no inflated promises. A terminal that shows you the market as it is,
-      with the tools to act on it and the records to review afterwards.
-    </p>
-  </div>
-
-  <div class="features-grid">
-    <div class="feature-card">
-      <i class="fas fa-chart-line"></i>
-      <h3>Live market data</h3>
-      <p>Streaming bid and ask across FX majors, metals, indices and crypto, with configurable depth and timeframes.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-shield-halved"></i>
-      <h3>Risk-first execution</h3>
-      <p>Position sizing, stop-loss and take-profit are part of the ticket, not an afterthought. Every fill is recorded.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-layer-group"></i>
-      <h3>Portfolio analytics</h3>
-      <p>Exposure by instrument and direction, realised and unrealised P&L, and a full ledger you can export.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-plug"></i>
-      <h3>Terminal connectivity</h3>
-      <p>Bridge to MetaTrader 4 and 5, or integrate directly over FIX and REST for automated strategies.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-user-shield"></i>
-      <h3>Account security</h3>
-      <p>Session control, device visibility and an auditable activity trail on every account action.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-mobile-screen"></i>
-      <h3>Works everywhere</h3>
-      <p>A responsive terminal that behaves the same on a trading desk, a laptop and a phone.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════ MARKETS ══════════════ -->
-<section class="section section--tight" id="markets">
-  <div class="section-title">
-    <span class="eyebrow">Markets</span>
-    <h2>Sixty instruments. One order ticket.</h2>
-    <p class="lede">Indicative pricing shown below. Live quotes stream once you are signed in.</p>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Instrument</th>
-          <th>Class</th>
-          <th>Bid</th>
-          <th>Ask</th>
-          <th>Change</th>
-          <th>Session</th>
-        </tr>
-      </thead>
-      <tbody id="marketsBody">
-        <tr><td><span class="sym">EUR/USD</span></td><td>Forex</td><td>1.0864</td><td>1.0866</td><td><span class="pill pill--up">+0.21%</span></td><td><span class="pill pill--up">Open</span></td></tr>
-        <tr><td><span class="sym">GBP/USD</span></td><td>Forex</td><td>1.2712</td><td>1.2715</td><td><span class="pill pill--down">−0.14%</span></td><td><span class="pill pill--up">Open</span></td></tr>
-        <tr><td><span class="sym">USD/JPY</span></td><td>Forex</td><td>157.42</td><td>157.45</td><td><span class="pill pill--up">+0.38%</span></td><td><span class="pill pill--up">Open</span></td></tr>
-        <tr><td><span class="sym">XAU/USD</span></td><td>Metals</td><td>2,384.42</td><td>2,384.78</td><td><span class="pill pill--up">+0.84%</span></td><td><span class="pill pill--up">Open</span></td></tr>
-        <tr><td><span class="sym">XAG/USD</span></td><td>Metals</td><td>29.14</td><td>29.19</td><td><span class="pill pill--down">−0.42%</span></td><td><span class="pill pill--up">Open</span></td></tr>
-        <tr><td><span class="sym">US30</span></td><td>Index</td><td>39,842</td><td>39,848</td><td><span class="pill pill--up">+0.16%</span></td><td><span class="pill pill--up">Open</span></td></tr>
-        <tr><td><span class="sym">NAS100</span></td><td>Index</td><td>18,244</td><td>18,247</td><td><span class="pill pill--up">+0.52%</span></td><td><span class="pill pill--up">Open</span></td></tr>
-        <tr><td><span class="sym">BTC/USD</span></td><td>Crypto</td><td>67,412</td><td>67,438</td><td><span class="pill pill--down">−1.08%</span></td><td><span class="pill pill--up">24/7</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ══════════════ ABOUT ══════════════ -->
-<section class="section" id="about">
-  <div class="grid-2" style="align-items:center;gap:48px">
-    <div>
-      <span class="eyebrow">About</span>
-      <h2 style="margin:16px 0 20px">Built by traders who got tired of noise.</h2>
-      <p class="lede" style="margin-bottom:18px">
-        Global Pilgrim Trader is a trading technology platform. We build the terminal,
-        the connectivity and the reporting layer. We do not promise returns, and we do
-        not present illustrative results as if they were achieved.
-      </p>
-      <p class="lede">
-        The platform is operated by Global Pilgrim Group, owned by
-        <strong style="color:var(--ink)">Olawale Abdul-Ganiyu Adeshina</strong>,
-        in association with Adegan Global Enterprise.
-      </p>
-    </div>
-
-    <div class="card" style="margin:0">
-      <div class="card-head">
-        <div>
-          <h3>Operating principles</h3>
-          <div class="sub">What we hold ourselves to</div>
-        </div>
-        <span class="badge">2026</span>
-      </div>
-      <div class="card-body" style="display:flex;flex-direction:column;gap:18px">
-        <div class="flex gap-12">
-          <i class="fas fa-check" style="color:var(--up);margin-top:4px"></i>
-          <div><strong style="font-size:.9rem">Show the real number</strong>
-          <div class="muted" style="font-size:.84rem">Balances and P&L reflect the ledger, not a projection.</div></div>
-        </div>
-        <div class="flex gap-12">
-          <i class="fas fa-check" style="color:var(--up);margin-top:4px"></i>
-          <div><strong style="font-size:.9rem">Label every account</strong>
-          <div class="muted" style="font-size:.84rem">Each account is marked by type, everywhere it appears.</div></div>
-        </div>
-        <div class="flex gap-12">
-          <i class="fas fa-check" style="color:var(--up);margin-top:4px"></i>
-          <div><strong style="font-size:.9rem">Keep records</strong>
-          <div class="muted" style="font-size:.84rem">Every order, fill and adjustment is written down.</div></div>
-        </div>
-        <div class="flex gap-12">
-          <i class="fas fa-check" style="color:var(--up);margin-top:4px"></i>
-          <div><strong style="font-size:.9rem">No hidden leverage promises</strong>
-          <div class="muted" style="font-size:.84rem">Margin terms are stated before you trade, not after.</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════ CTA ══════════════ -->
-<section class="section section--tight" id="contact">
-  <div class="card" style="margin:0;background:linear-gradient(135deg,rgba(212,175,95,.13),rgba(13,28,51,.85));border-color:var(--line)">
-    <div class="card-body" style="padding:48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
-      <div>
-        <h2 style="font-size:1.9rem;margin-bottom:10px">Open your account today.</h2>
-        <p class="lede" style="font-size:.96rem">Create a profile in under a minute. Verification is required before any funded activity.</p>
-      </div>
-      <div class="flex gap-12" style="flex-wrap:wrap">
-        <button class="btn-primary" onclick="showRegister()"><i class="fas fa-user-plus"></i> Create profile</button>
-        <button class="btn-secondary" onclick="showLogin()">Sign in</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════ FOOTER ══════════════ -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="#home" class="logo">
-        <i class="fas fa-compass"></i>
-        <span>Global Pilgrim<small>Trader</small></span>
-      </a>
-      <p>
-        A multi-asset trading terminal for foreign exchange, metals, indices and
-        digital assets. Trading involves substantial risk of loss.
-      </p>
-    </div>
-    <div>
-      <h4>Platform</h4>
-      <ul>
-        <li><a href="#markets">Markets</a></li>
-        <li><a href="#platform">Terminal</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#" onclick="showRegister();return false">Open account</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Support</h4>
-      <ul>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#" onclick="showLogin();return false">Client area</a></li>
-        <li><a href="#">Risk disclosure</a></li>
-        <li><a href="#">Terms of service</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#about">Global Pilgrim Group</a></li>
-        <li><a href="#about">Adegan Global Enterprise</a></li>
-        <li><a href="#">Licensing</a></li>
-        <li><a href="#">Privacy</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.</span>
-    <span>Balances are ledger entries. External settlement requires an active bank or provider connection.</span>
-  </div>
-</footer>
-
-<!-- ══════════════ LOGIN MODAL ══════════════ -->
-<div id="loginModal" class="modal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal('loginModal')" aria-label="Close">&times;</button>
-    <h2>Welcome back</h2>
-    <p class="modal-sub">Sign in to your Global Pilgrim Trader account.</p>
-
-    <form id="loginForm" onsubmit="handleLogin(event)">
-      <div class="form-group">
-        <label for="loginEmail">Email address</label>
-        <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email">
-      </div>
-      <div class="form-group">
-        <label for="loginPassword">Password</label>
-        <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
-      </div>
-      <button type="submit" class="btn-submit">Sign in</button>
-      <div class="form-footer">
-        <a href="#" onclick="showForgotPassword();return false">Forgot your password?</a>
-      </div>
-      <div class="form-footer">
-        No account yet? <a href="#" onclick="closeModal('loginModal');showRegister();return false">Create one</a>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- ══════════════ REGISTER MODAL ══════════════ -->
-<div id="registerModal" class="modal">
-  <div class="modal-content modal-content--wide">
-    <button class="close" onclick="closeModal('registerModal')" aria-label="Close">&times;</button>
-    <h2>Create your account</h2>
-    <p class="modal-sub">Your profile is reviewed before funded trading is enabled.</p>
-
-    <form id="registerForm" onsubmit="handleRegister(event)">
-      <div class="form-group">
-        <label for="regName">Full name</label>
-        <input type="text" id="regName" placeholder="As it appears on your ID" required autocomplete="name">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="regEmail">Email</label>
-          <input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email">
-        </div>
-        <div class="form-group">
-          <label for="regPhone">Phone</label>
-          <input type="tel" id="regPhone" placeholder="+234 800 000 0000" required autocomplete="tel">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" placeholder="Minimum 8 characters" required minlength="8" autocomplete="new-password">
-        </div>
-        <div class="form-group">
-          <label for="regConfirmPassword">Confirm password</label>
-          <input type="password" id="regConfirmPassword" placeholder="Repeat password" required minlength="8" autocomplete="new-password">
-        </div>
-      </div>
-      <label class="checkbox-row" style="margin-bottom:20px">
-        <input type="checkbox" id="regConsent" required>
-        <span>I understand that trading carries risk of loss.</span>
-      </label>
-      <button type="submit" class="btn-submit">Create account</button>
-      <div class="form-footer">
-        Already registered? <a href="#" onclick="closeModal('registerModal');showLogin();return false">Sign in</a>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- ══════════════ SCRIPTS ══════════════ -->
-<script src="backend.js"></script>
-<script src="frontend.js"></script>
-<script>
-/* ---------- hero chart (decorative, clearly synthetic) ---------- */
-(function () {
-  var cv = document.getElementById('heroChart');
-  if (!cv) return;
-  var ctx = cv.getContext('2d');
-  var pts = [];
-  var n = 96, base = 2384, seed = 7;
-  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  for (var i = 0; i < n; i++) {
-    base += (rnd() - 0.44) * 3.2;
-    pts.push(base);
-  }
-
-  function draw() {
-    var dpr = window.devicePixelRatio || 1;
-    var w = cv.clientWidth, h = cv.clientHeight;
-    if (!w || !h) return;
-    cv.width = w * dpr; cv.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts);
-    var pad = (max - min) * 0.18 || 1;
-    min -= pad; max += pad;
-    var X = function (i) { return (i / (pts.length - 1)) * w; };
-    var Y = function (v) { return h - ((v - min) / (max - min)) * h; };
-
-    // grid
-    ctx.strokeStyle = 'rgba(255,255,255,.05)';
-    ctx.lineWidth = 1;
-    for (var g = 1; g < 4; g++) {
-      var y = (h / 4) * g;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    }
-
-    // area
-    var grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, 'rgba(212,175,95,.30)');
-    grad.addColorStop(1, 'rgba(212,175,95,0)');
-    ctx.beginPath();
-    ctx.moveTo(0, h);
-    for (var i = 0; i < pts.length; i++) ctx.lineTo(X(i), Y(pts[i]));
-    ctx.lineTo(w, h);
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    // line
-    ctx.beginPath();
-    for (var j = 0; j < pts.length; j++) {
-      var px = X(j), py = Y(pts[j]);
-      j ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-    }
-    ctx.strokeStyle = '#e3c47c';
-    ctx.lineWidth = 1.8;
-    ctx.lineJoin = 'round';
-    ctx.stroke();
-
-    // last marker
-    var lx = X(pts.length - 1), ly = Y(pts[pts.length - 1]);
-    ctx.beginPath(); ctx.arc(lx, ly, 3.4, 0, Math.PI * 2);
-    ctx.fillStyle = '#f0d9a0'; ctx.fill();
-    ctx.beginPath(); ctx.arc(lx, ly, 7, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(240,217,160,.18)'; ctx.fill();
-  }
-
-  draw();
-  window.addEventListener('resize', draw);
-
-  /* gentle live drift on the displayed price */
-  var priceEl = document.getElementById('hvPrice');
-  var changeEl = document.getElementById('hvChange');
-  var last = 2384.60;
-  setInterval(function () {
-    last += (Math.random() - 0.5) * 1.4;
-    if (priceEl) priceEl.textContent = last.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    var pct = ((last - 2364.7) / 2364.7) * 100;
-    if (changeEl) {
-      changeEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
-      changeEl.className = pct >= 0 ? 'up' : 'down';
-    }
-    var bid = document.getElementById('hvBid'), ask = document.getElementById('hvAsk');
-    if (bid) bid.textContent = (last - 0.18).toFixed(2);
-    if (ask) ask.textContent = (last + 0.18).toFixed(2);
-  }, 2600);
-})();
-
-/* ---------- ticker ---------- */
-(function () {
-  var track = document.getElementById('tickerTrack');
-  if (!track) return;
-  var data = [
-    ['EUR/USD', '1.0864', '+0.21%', 1], ['GBP/USD', '1.2712', '−0.14%', 0],
-    ['USD/JPY', '157.42', '+0.38%', 1], ['XAU/USD', '2,384.42', '+0.84%', 1],
-    ['XAG/USD', '29.14', '−0.42%', 0], ['US30', '39,842', '+0.16%', 1],
-    ['NAS100', '18,244', '+0.52%', 1], ['BTC/USD', '67,412', '−1.08%', 0],
-    ['ETH/USD', '3,512', '+0.67%', 1], ['WTI', '78.42', '−0.31%', 0]
-  ];
-  var html = '';
-  for (var pass = 0; pass < 2; pass++) {
-    data.forEach(function (d) {
-      html += '<div class="tick"><b>' + d[0] + '</b><span>' + d[1] +
-              '</span><span class="' + (d[3] ? 'up' : 'down') + '">' + d[2] + '</span></div>';
-    });
-  }
-  track.innerHTML = html;
-})();
-
-/* ---------- nav behaviour ---------- */
-(function () {
-  var nav = document.getElementById('navbar');
-  var toggle = document.getElementById('navToggle');
-  var menu = document.getElementById('navMenu');
-
-  window.addEventListener('scroll', function () {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
-
-  if (toggle) {
-    toggle.addEventListener('click', function () { menu.classList.toggle('open'); });
-  }
-  if (menu) {
-    menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') menu.classList.remove('open');
-    });
-  }
-
-  // active section highlight
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-menu a'));
-  var targets = links.map(function (a) {
-    return document.querySelector(a.getAttribute('href'));
-  }).filter(Boolean);
-
-  window.addEventListener('scroll', function () {
-    var y = window.scrollY + 120, idx = 0;
-    targets.forEach(function (t, i) { if (t.offsetTop <= y) idx = i; });
-    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
-  }, { passive: true });
-})();
-</script>
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
