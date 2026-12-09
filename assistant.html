@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim — Pilgrim Assistant</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .chat-shell{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+  .chat{
+    display:flex;flex-direction:column;height:min(72vh,660px);
+    background:linear-gradient(170deg,rgba(16,40,68,.5),rgba(7,20,38,.72));
+    border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;
+  }
+  .chat-head{padding:15px 20px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:12px}
+  .chat-head .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(217,173,80,.3),rgba(217,173,80,.08));
+    border:1px solid rgba(217,173,80,.4);color:var(--gold-400);font-size:13px;font-weight:600}
+  .chat-body{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+  .msg{max-width:82%;font-size:13.5px;line-height:1.75}
+  .msg.bot{align-self:flex-start}
+  .msg.me{align-self:flex-end;text-align:right}
+  .msg .bub{
+    padding:13px 16px;border-radius:12px;display:inline-block;text-align:left;
+  }
+  .msg.bot .bub{background:rgba(255,255,255,.055);border:1px solid var(--line-soft);border-bottom-left-radius:4px}
+  .msg.me .bub{background:rgba(217,173,80,.16);border:1px solid rgba(217,173,80,.3);border-bottom-right-radius:4px;color:#f0e2c4}
+  .msg .bub b{color:var(--gold-400)}
+  .msg .bub ul{margin:8px 0 0;padding-left:18px}
+  .msg .bub li{margin-bottom:5px}
+  .msg .bub code{font-family:var(--mono);font-size:11.5px;background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-400)}
+  .chat-foot{padding:14px 16px;border-top:1px solid var(--line-soft);display:flex;gap:10px}
+  .chat-foot input{flex:1}
+  .sugg{display:grid;gap:8px}
+  .sugg button{
+    text-align:left;padding:11px 14px;border-radius:8px;font-size:12px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line-soft);
+    color:var(--ink-dim);cursor:pointer;transition:.18s;line-height:1.5;
+  }
+  .sugg button:hover{border-color:rgba(217,173,80,.4);color:var(--gold-400)}
+  .typing span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-500);margin-right:3px;animation:bl 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  @media(max-width:900px){.chat-shell{grid-template-columns:1fr}.chat{height:70vh}}
+</style>
+</head>
+<body data-page="assistant">
+
+<div class="shell">
+  <div class="topbar">
+    <div class="brandline">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div><div class="nm">GLOBAL PILGRIM</div><div class="dv">Assistant</div></div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Cover</a>
+      <a href="bank.html">Banking</a>
+      <a href="trading.html">Trading</a>
+      <a href="mining.html">Mining</a>
+      <a href="regulatory.html">Regulatory</a>
+    </nav>
+    <div class="right">
+      <a class="btn ghost sm" href="account.html" data-auth-link data-auth-name>Account</a>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Pilgrim Assistant</h1>
+        <p>Answers about the platform, licensing, security and how each division works. It reads from the platform's own documentation — it does not invent figures.</p>
+      </div>
+
+      <div class="chat-shell">
+        <div class="chat">
+          <div class="chat-head">
+            <div class="av">PA</div>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:600">Pilgrim Assistant</div>
+              <div class="tiny">Platform knowledge · offline</div>
+            </div>
+            <span class="pill live"><span class="led"></span>Ready</span>
+          </div>
+          <div class="chat-body" id="body"></div>
+          <form class="chat-foot" id="chatForm">
+            <input id="q" placeholder="Ask about licensing, security, transfers, mining…" autocomplete="off">
+            <button class="btn gold sm" type="submit">Send</button>
+          </form>
+        </div>
+
+        <aside class="card">
+          <div class="card-h"><h3>Try asking</h3></div>
+          <div class="sugg" id="sugg"></div>
+          <p class="tiny" style="margin-top:18px;line-height:1.7">
+            The assistant answers from published platform information only. It cannot quote balances, prices or licence numbers.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="legal" style="margin-top:0;border-top:0;padding-top:0">
+        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+
+  var body = document.getElementById('body');
+
+  /* knowledge base — answers grounded in the platform's own published content */
+  var KB = [
+    { k:['licen','regulat','cbn','sec','permit','authoris','authoriz','legal'],
+      a:'<b>Licensing.</b> Each division is separately regulated:<ul><li><b>Banking</b> — Central Bank of Nigeria under BOFIA 2020; deposits NDIC-insured only once licensed.</li><li><b>Trading</b> — Securities and Exchange Commission under the Investments and Securities Act, plus exchange membership.</li><li><b>Mining</b> — titles from the Mining Cadastre Office under the Minerals and Mining Act; production-linked investment products are also SEC-regulated.</li></ul>Current status for every division is on the <b>Regulatory</b> page, which is the authoritative statement.' },
+
+    { k:['balance','how much','money in','account balance','funds'],
+      a:'<b>Balances.</b> No balance is stored in your browser. Balances are issued by the banking core and read from it at request time. Until that core is connected, the interface shows <code>—</code> rather than a number. Any site that shows you a balance it computed locally is showing you something you can edit yourself — which means it is not real.' },
+
+    { k:['transfer','send money','payment','nip','swift'],
+      a:'<b>Transfers.</b> Domestic transfers use NIP; international use SWIFT. A transfer requires server-side authorisation, limit checks and, above threshold, dual approval. The form on the Banking page validates input but cannot move funds on its own — that is deliberate.' },
+
+    { k:['monnify','paystack','flutterwave','payment gateway','card payment'],
+      a:'<b>Payment collection.</b> Monnify, Paystack and Flutterwave are supported through a server-side integration. The correct flow is: your server creates the transaction with the secret key, the customer pays on the provider\'s page, the provider calls your webhook, and <b>your server verifies the signature</b> before crediting anything. Secret keys must never appear in client-side code.' },
+
+    { k:['security','hack','protect','password','safe'],
+      a:'<b>Security.</b> Passwords are hashed with PBKDF2-SHA256 at 120,000 iterations with a per-user salt — never stored in plaintext. The runtime layer adds a domain lock, session gate, integrity beacon and a frozen licence registry. But real protection is server-side: authentication, authorisation, ledger writes and webhook verification. Client-side code can always be read by whoever receives it.' },
+
+    { k:['trading','terminal','order','buy','sell','position'],
+      a:'<b>Trading.</b> The terminal covers equities, FX, commodities and digital assets. Orders are validated and risk-checked, then matched by the gateway — never in the browser. Market data streams from <code>FEED.tradingBase</code>. Trading carries risk of loss; nothing on the platform is investment advice.' },
+
+    { k:['mining','pilgrim coin','hash','payout','site'],
+      a:'<b>Mining.</b> The operations page covers production telemetry, site compliance and offtake settlement. Payout eligibility and wallet binding are verified server-side. Mineral extraction requires a title from the Mining Cadastre Office; any investment product linked to production is additionally a regulated collective investment scheme.' },
+
+    { k:['kyc','verif','identity','bvn','document'],
+      a:'<b>Verification.</b> Identity checks run through a licensed KYC provider — document capture, liveness and sanctions screening. No financial service is enabled before verification completes. Never upload identity documents to a site that has not published its data-handling terms.' },
+
+    { k:['owner','who owns','founder','adegan','company'],
+      a:'<b>Ownership.</b> Global Pilgrim Group is owned by <b>Olawale Abdul-Ganiyu Adeshina</b>, operating in association with <b>Adegan Global Enterprise</b>. Corporate registration details are published on the Regulatory page as they are issued.' },
+
+    { k:['fee','charge','cost','pricing'],
+      a:'<b>Fees.</b> Fee schedules are set per division and disclosed before a transaction is authorised. No fee is charged by this interface itself; fees are applied by the licensed entity handling the transaction.' },
+
+    { k:['api','integrat','connect','backend','feed'],
+      a:'<b>Integration.</b> Endpoints live in <code>app.js</code> under <code>FEED</code>: <code>bankBase</code>, <code>tradingBase</code>, <code>miningBase</code>, <code>paymentsBase</code>. Every integration point is marked <code>// &gt;&gt;&gt; API</code>. Until a value is set, each page shows an honest "not connected" state.' },
+
+    { k:['contact','support','help','complaint'],
+      a:'<b>Support.</b> Open a ticket from your <b>Account</b> page, or read the contact details on the <b>Regulatory</b> page. Security concerns should be raised immediately through the compliance desk.' }
+  ];
+
+  /* stable ids for priority routing */
+  ['licensing','balances','transfers','payments','security','trading','mining','kyc','owner','fees','api','support']
+    .forEach(function(id, i){ if (KB[i]) KB[i].id = id; });
+
+  var GREET = 'Good to see you. I can explain how the platform works, what each division does, how licensing is structured and how security is handled. What would you like to know?';
+
+  function add(text, who){
+    var d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.innerHTML = '<div class="bub">' + text + '</div>';
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+    return d;
+  }
+
+  /* brand and proper-noun terms outrank generic vocabulary */
+  var PRIORITY = [
+    { t:['monnify','paystack','flutterwave'], i:'payments' },
+    { t:['pilgrim coin','hashrate','hash rate'], i:'mining' },
+    { t:['adegan','olawale','founder','who owns'], i:'owner' },
+    { t:['bvn','kyc','verification','verify'], i:'kyc' }
+  ];
+
+  function answer(q){
+    var s = q.toLowerCase();
+
+    for (var p = 0; p < PRIORITY.length; p++) {
+      for (var t = 0; t < PRIORITY[p].t.length; t++) {
+        if (s.indexOf(PRIORITY[p].t[t]) !== -1) {
+          for (var b = 0; b < KB.length; b++) {
+            if (KB[b].id === PRIORITY[p].i) return KB[b].a;
+          }
+        }
+      }
+    }
+
+    var best = null, score = 0;
+    KB.forEach(function(item){
+      var sc = 0;
+      item.k.forEach(function(k){ if (s.indexOf(k) !== -1) sc += k.length; });
+      if (sc > score) { score = sc; best = item; }
+    });
+    if (best && score >= 3) return best.a;
+    if (/^(hi|hello|hey|good)/.test(s)) return GREET;
+    if (/thank/.test(s)) return 'You are welcome. Anything else you would like explained?';
+    return 'I do not have a published answer for that. I only answer from the platform\'s own documentation, so I will not guess. Try asking about <b>licensing</b>, <b>security</b>, <b>transfers</b>, <b>payments</b>, <b>trading</b>, <b>mining</b> or <b>verification</b> — or open a ticket from your Account page.';
+  }
+
+  function send(q){
+    if (!q.trim()) return;
+    add(q.replace(/</g,'&lt;'), 'me');
+    var t = document.createElement('div');
+    t.className = 'msg bot';
+    t.innerHTML = '<div class="bub typing"><span></span><span></span><span></span></div>';
+    body.appendChild(t);
+    body.scrollTop = body.scrollHeight;
+    setTimeout(function(){
+      t.innerHTML = '<div class="bub">' + answer(q) + '</div>';
+      body.scrollTop = body.scrollHeight;
+    }, 420);
+  }
+
+  document.getElementById('chatForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var i = document.getElementById('q');
+    send(i.value); i.value = '';
+  });
+
+  var sugg = [
+    'What licences does the bank need?',
+    'How are balances stored?',
+    'How does the Monnify integration work?',
+    'Is my password stored safely?',
+    'How does the trading terminal work?',
+    'Who owns Global Pilgrim?'
+  ];
+  document.getElementById('sugg').innerHTML = sugg.map(function(s){
+    return '<button type="button">' + s + '</button>';
+  }).join('');
+  document.querySelectorAll('#sugg button').forEach(function(b){
+    b.addEventListener('click', function(){ send(b.textContent); });
+  });
+
+  add(GREET, 'bot');
+})();
+</script>
+</body>
+</html>

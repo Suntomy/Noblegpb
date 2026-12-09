@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b14">
+<title>Global Pilgrim — Global Rails</title>
+<meta name="description" content="International payment, ATM, PayPal, Western Union, bank-to-bank, bank-to-wallet and crypto-to-crypto rails with send and receive references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="live-trading.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body class="lt-app">
+
+<header class="lt-head">
+  <div class="lt-head-in">
+    <a class="lt-brand" href="indexss.html">
+      <span class="mark"><i class="fa-solid fa-feather-pointed"></i></span>
+      <span><b>Global Pilgrim</b><small>Global rails</small></span>
+    </a>
+    <div class="lt-feed" id="grStatus">
+      <span class="dot warn"></span>
+      <span>Local ledger · no provider connected</span>
+    </div>
+    <div class="lt-head-actions">
+      <a class="btn btn-ghost btn-sm" href="trading-live.html"><i class="fa-solid fa-chart-line"></i> Live terminal</a>
+      <a class="btn btn-ghost btn-sm" href="indexss.html"><i class="fa-solid fa-table-cells-large"></i> Platforms</a>
+    </div>
+  </div>
+</header>
+
+<main class="lt-wrap">
+
+  <div class="lt-live-note">
+    <i class="fa-solid fa-circle-info"></i>
+    <div>
+      <strong>Eight rails, one interface.</strong> Every rail below has a receive reference and a send form, and every request is written to a real local ledger with a running balance.
+      <strong>None of these rails is connected to a live provider</strong> — a request is recorded and queued, not transmitted. Moving money over any of them requires a CBN licence, a provider contract and a server. See <a href="LIVE_DATA_AND_LICENCE.md">LIVE_DATA_AND_LICENCE.md</a>.
+    </div>
+  </div>
+
+  <div class="gr-top">
+    <div class="lt-bal gr-wallet">
+      <div class="lt-bal-row">
+        <div><div class="lt-bal-k">Platform account</div><div class="lt-acct" id="grAccount">—</div></div>
+        <div class="lt-bal-k2">10 digits</div>
+      </div>
+      <div class="lt-bal-row">
+        <div><div class="lt-bal-k">Available balance</div><div class="lt-bal-v" id="grBalance">$0.00</div></div>
+        <div class="lt-bal-k2">USD</div>
+      </div>
+      <div class="lt-bal-foot">
+        <span>Rails connected</span><b id="grConnected">0 / 8</b>
+      </div>
+    </div>
+
+    <div class="lt-panel gr-recent">
+      <div class="lt-panel-head"><span><i class="fa-solid fa-clock-rotate-left"></i> Recent requests</span><span class="lt-count" id="grCount">0</span></div>
+      <div id="grRecent"></div>
+    </div>
+  </div>
+
+  <div class="gr-grid" id="grGrid"></div>
+
+  <div class="lt-panel" style="margin-top:18px">
+    <div class="lt-panel-head"><span><i class="fa-solid fa-table-list"></i> All requests</span><span class="lt-count" id="grAllCount">0</span></div>
+    <div id="grTable"></div>
+  </div>
+
+</main>
+
+<div class="gr-modal" id="grModal" aria-hidden="true">
+  <div class="gr-modal-card">
+    <button class="gr-close" id="grClose" aria-label="Close">&times;</button>
+    <div class="gr-modal-head">
+      <span class="gr-ico" id="grMIco"><i class="fa-solid fa-globe"></i></span>
+      <div><h3 id="grMTitle">Send</h3><p id="grMSub">—</p></div>
+    </div>
+    <div class="lt-form" style="padding:0">
+      <label>Amount (USD)</label>
+      <input id="grAmount" type="number" min="1" step="0.01" placeholder="0.00">
+      <label>Destination</label>
+      <input id="grDest" type="text" placeholder="Account, wallet address or reference">
+      <label>Note</label>
+      <input id="grNote" type="text" placeholder="Optional reference">
+      <button class="btn btn-gold btn-block" id="grSubmit"><i class="fa-solid fa-paper-plane"></i> Queue request</button>
+      <div class="lt-hint" id="grMHint">This request will be recorded in the ledger. No provider is connected, so nothing is transmitted.</div>
+    </div>
+  </div>
+</div>
+
+<div class="pay-toast" id="grToast"></div>
+
+<script src="global-rails.js"></script>
+</body>
+</html>

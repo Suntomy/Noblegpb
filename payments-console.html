@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b14">
+<title>Global Pilgrim Pay — Merchant Console</title>
+<meta name="description" content="Payment-as-a-service merchant console: double-entry ledger, collections, disbursements, HMAC-signed webhooks, KYC and maker-checker controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="payments.css">
+</head>
+<body class="pay-app">
+
+<div class="pay-shell">
+
+  <!-- ================= sidebar ================= -->
+  <aside class="pay-side">
+    <div class="pay-brand">
+      <div class="mark"><i class="fa-solid fa-feather-pointed"></i></div>
+      <div>
+        <b>Global Pilgrim</b>
+        <small>Pay · Console</small>
+      </div>
+    </div>
+
+    <div class="pay-env" role="group" aria-label="Environment">
+      <button data-env="test" class="on">Test</button>
+      <button data-env="live">Live</button>
+    </div>
+
+    <nav class="pay-nav">
+      <div class="pay-nav-label">Console</div>
+      <a href="#ov" data-sec="ov" class="active"><i class="fa-solid fa-gauge-high"></i>Overview</a>
+
+      <div class="pay-nav-label">Money</div>
+      <a href="#ledger" data-sec="ledger"><i class="fa-solid fa-scale-balanced"></i>Ledger</a>
+      <a href="#collect" data-sec="collect"><i class="fa-solid fa-arrow-down-to-line"></i>Collections</a>
+      <a href="#disburse" data-sec="disburse"><i class="fa-solid fa-arrow-up-from-line"></i>Disbursements</a>
+
+      <div class="pay-nav-label">Developers</div>
+      <a href="#keys" data-sec="keys"><i class="fa-solid fa-key"></i>API keys</a>
+      <a href="#webhooks" data-sec="webhooks"><i class="fa-solid fa-satellite-dish"></i>Webhooks</a>
+      <a href="#api" data-sec="api"><i class="fa-solid fa-code"></i>API reference</a>
+
+      <div class="pay-nav-label">Compliance</div>
+      <a href="#kyc" data-sec="kyc"><i class="fa-solid fa-id-card"></i>KYC &amp; KYB</a>
+
+      <div class="pay-nav-label">Operations</div>
+      <a href="#admin" data-sec="admin"><i class="fa-solid fa-pen-to-square"></i>Balance control</a>
+      <a href="#alarms" data-sec="alarms"><i class="fa-solid fa-bell"></i>Alarms &amp; voice</a>
+      <a href="#slips" data-sec="slips"><i class="fa-solid fa-receipt"></i>Payment slips</a>
+      <a href="#security" data-sec="security"><i class="fa-solid fa-shield-halved"></i>Security</a>
+    </nav>
+
+    <div class="pay-side-foot">
+      <div class="who">
+        <div class="av">AG</div>
+        <div>
+          <b>Adegan Global</b>
+          <small>Merchant · test mode</small>
+        </div>
+      </div>
+      <a href="payment.html"><i class="fa-solid fa-arrow-left"></i> Customer payments</a>
+      <a href="indexss.html"><i class="fa-solid fa-table-cells-large"></i> All platforms</a>
+      <a href="ARCHITECTURE_REALITY_CHECK.md"><i class="fa-solid fa-file-shield"></i> Architecture reality check</a>
+    </div>
+  </aside>
+
+  <!-- ================= main ================= -->
+  <div class="pay-main">
+
+    <div class="pay-mobile-bar">
+      <button id="payMenuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <b>Global Pilgrim Pay</b>
+    </div>
+
+    <header class="pay-top">
+      <div>
+        <div class="crumb" id="pageCrumb">Console</div>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="pay-top-actions">
+        <span class="status"><span class="dot warn"></span> Rail not connected</span>
+        <a class="btn btn-ghost btn-sm" href="payment.html"><i class="fa-solid fa-store"></i> Checkout</a>
+      </div>
+    </header>
+
+    <main class="pay-body">
+      <section class="pay-section active" id="sec-ov"></section>
+      <section class="pay-section" id="sec-ledger"></section>
+      <section class="pay-section" id="sec-collect"></section>
+      <section class="pay-section" id="sec-disburse"></section>
+      <section class="pay-section" id="sec-keys"></section>
+      <section class="pay-section" id="sec-webhooks"></section>
+      <section class="pay-section" id="sec-api"></section>
+      <section class="pay-section" id="sec-kyc"></section>
+      <section class="pay-section" id="sec-admin"></section>
+      <section class="pay-section" id="sec-alarms"></section>
+      <section class="pay-section" id="sec-slips"></section>
+      <section class="pay-section" id="sec-security"></section>
+    </main>
+
+  </div>
+</div>
+
+<div class="pay-toast" id="payToast"></div>
+
+<script src="payments.js"></script>
+</body>
+</html>

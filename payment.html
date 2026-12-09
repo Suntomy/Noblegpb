@@ -1,0 +1,1087 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b35">
+
+<title>Global Pilgrim Bank Plc | Payments</title>
+
+<style>
+:root {
+  --navy:#071b35;
+  --blue:#1264c0;
+  --gold:#d9ad50;
+  --bg:#f2f5f9;
+  --white:#fff;
+  --green:#14834a;
+  --red:#c53030;
+  --muted:#718096;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#182b43;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px;
+  border-bottom:4px solid var(--gold);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:50%;
+  font-weight:bold;
+  font-size:20px;
+}
+
+header h2 {margin:0;font-size:19px}
+header small {color:#d5dfeb}
+
+.header-right {
+  margin-left:auto;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+a.console-link {
+  background:transparent;
+  border:1px solid rgba(255,255,255,.4);
+  color:#fff;
+  padding:11px 15px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:13px;
+  margin-top:12px;
+  white-space:nowrap;
+}
+
+a.console-link:hover { background:rgba(255,255,255,.12); }
+
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  background:white;
+  padding:12px;
+  border-bottom:1px solid #ddd;
+}
+
+nav button {
+  border:0;
+  padding:12px 15px;
+  background:#edf2f8;
+  border-radius:7px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+nav button.active {
+  background:var(--blue);
+  color:white;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:20px;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 9px #10203010;
+  margin-bottom:15px;
+}
+
+.metric {
+  font-size:25px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.provider {
+  background:white;
+  border:1px solid #e1e7ef;
+  border-radius:10px;
+  padding:16px;
+}
+
+.status {
+  display:inline-block;
+  background:#fff4d7;
+  color:#8b6500;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+}
+
+label {
+  display:block;
+  margin:13px 0 6px;
+  font-weight:bold;
+  font-size:13px;
+}
+
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e0;
+  border-radius:7px;
+  font-size:15px;
+}
+
+button.action {
+  background:var(--blue);
+  color:white;
+  padding:12px 17px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+button.secondary {
+  background:#e8eef6;
+  color:var(--navy);
+}
+
+button.danger {
+  background:var(--red);
+  color:white;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.notice {
+  background:#eaf3ff;
+  border-left:4px solid var(--blue);
+  padding:14px;
+  border-radius:5px;
+  margin-bottom:15px;
+}
+
+.warning {
+  background:#fff4dc;
+  border-left:4px solid #d49a17;
+  padding:14px;
+  border-radius:5px;
+  margin-bottom:15px;
+}
+
+#message {
+  display:none;
+  padding:14px;
+  margin-bottom:15px;
+  border-radius:7px;
+}
+
+.alert-info {background:#eaf3ff;color:#174d85}
+.alert-success {background:#e5f8ed;color:#176b3d}
+.alert-danger {background:#ffe8e8;color:#a32020}
+
+.alert {
+  padding:13px;
+  border-radius:7px;
+  margin-bottom:12px;
+}
+
+.session-expired {
+  display:none;
+  background:#eaf3ff;
+  border:1px solid #b7d5fa;
+  border-radius:10px;
+  padding:20px;
+  margin:20px 0;
+}
+
+.session-expired h3 {
+  margin-top:0;
+  color:#1559a1;
+}
+
+.table-wrap {overflow-x:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+th,td {
+  padding:12px 8px;
+  border-bottom:1px solid #e6ebf1;
+  text-align:left;
+}
+
+th {background:#f5f7fa}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+#sessionStatus {
+  font-size:12px;
+  color:#d5dfeb;
+}
+
+@media(max-width:600px) {
+  .container {padding:12px}
+  header {padding:14px}
+  .metric {font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">GP</div>
+
+    <div>
+      <h2>GLOBAL PILGRIM BANK PLC</h2>
+      <small>Universal Account & Payment Gateway</small>
+      <div id="sessionStatus">Checking account session...</div>
+    </div>
+
+    <div class="header-right">
+      <a class="console-link" href="payments-console.html">Merchant console</a>
+      <button id="logout" class="action danger">
+        Logout
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" data-page="dashboard">Dashboard</button>
+  <button data-page="providers">Providers</button>
+  <button data-page="deposit">Deposit</button>
+  <button data-page="transactions">Transactions</button>
+  <button data-page="settings">Settings</button>
+</nav>
+
+<main class="container">
+
+<!-- GLOBAL ALERT SYSTEM -->
+
+<div id="message" role="alert"></div>
+
+<!-- SESSION EXPIRED -->
+
+<section id="expiredSession" class="session-expired">
+
+  <h3>Your session has expired</h3>
+
+  <p>
+    Your Global Pilgrim Bank login session has expired.
+    Please authenticate again to access protected account services.
+  </p>
+
+  <button class="action" id="loginAgain">
+    Login Again
+  </button>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+  <h3>Account & Payment Dashboard</h3>
+
+  <div class="notice">
+    Welcome to Global Pilgrim Bank Plc.
+    Manage payment providers, deposit requests and transaction records.
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="muted">Verified Deposits</div>
+      <div class="metric" id="totalDeposits">₦0.00</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Successful Transactions</div>
+      <div class="metric" id="successful">0</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Pending Transactions</div>
+      <div class="metric" id="pending">0</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Authorized Providers</div>
+      <div class="metric" id="connected">0/4</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Payment Network</h3>
+    <div class="grid" id="dashboardProviders"></div>
+  </div>
+
+  <div class="warning">
+    Only backend-verified transactions are eligible for customer
+    account credit. Figures shown here are retrieved from the
+    authenticated GPB server.
+  </div>
+
+</section>
+
+<!-- PROVIDERS -->
+
+<section id="providers" class="page">
+
+  <h3>Payment Provider Management</h3>
+
+  <div class="grid" id="providerList"></div>
+
+  <div class="card">
+    <h3>Collection Accounts</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Account</th>
+            <th>Connection</th>
+          </tr>
+        </thead>
+        <tbody id="providerTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- DEPOSIT -->
+
+<section id="deposit" class="page">
+
+  <h3>Create Deposit Request</h3>
+
+  <div class="card">
+
+    <label>Payment Provider</label>
+
+    <select id="provider">
+      <option value="opay">OPay</option>
+      <option value="palmpay">PalmPay</option>
+      <option value="moniepoint">Moniepoint</option>
+      <option value="minipay">MiniPay</option>
+    </select>
+
+    <label>GPB Customer Account Number</label>
+
+    <input id="accountNumber"
+      maxlength="10"
+      inputmode="numeric"
+      placeholder="10-digit account number">
+
+    <label>Deposit Amount (NGN)</label>
+
+    <input id="amount"
+      type="number"
+      min="1"
+      step="0.01"
+      placeholder="Enter amount">
+
+    <button class="action" id="createDeposit">
+      Generate Deposit Request
+    </button>
+
+    <div id="depositResult"></div>
+
+  </div>
+
+</section>
+
+<!-- TRANSACTIONS -->
+
+<section id="transactions" class="page">
+
+  <h3>Transaction History</h3>
+
+  <div class="card">
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Provider</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody id="transactionList">
+          <tr>
+            <td colspan="5">Login required to load transactions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="action" id="refreshTransactions">
+      Refresh Transactions
+    </button>
+
+  </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+  <h3>System Configuration</h3>
+
+  <div class="card">
+
+    <label>GPB Backend API URL</label>
+
+    <input id="apiUrl"
+      type="url"
+      placeholder="https://your-secure-gpb-server.com">
+
+    <button class="action" id="saveSettings">
+      Save Configuration
+    </button>
+
+    <button class="action secondary" id="testConnection">
+      Test Connection
+    </button>
+
+    <div id="connectionResult"></div>
+
+  </div>
+
+  <div class="warning">
+    Never store banking login passwords, provider API secrets,
+    or private keys in this HTML file.
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Global Pilgrim Bank Plc<br>
+  Universal Account & Payments Management<br>
+  Version 1.1
+</footer>
+
+<noscript>
+  <div class="warning">
+    JavaScript is disabled. Please enable JavaScript to use
+    the GPB account interface.
+  </div>
+</noscript>
+
+<script>
+"use strict";
+
+// ============================================
+// GPB CONFIGURATION
+// ============================================
+
+const GPB = {
+  name:"Global Pilgrim Bank Plc",
+  currency:"NGN",
+
+  providers:[
+    {id:"opay",name:"OPay",account:"9030277275"},
+    {id:"palmpay",name:"PalmPay",account:"9030277275"},
+    {id:"moniepoint",name:"Moniepoint",account:"9030277275"},
+    {id:"minipay",name:"MiniPay",account:"9030277275"}
+  ]
+};
+
+let API_URL = "";
+let sessionValid = false;
+let sessionCheckTimer = null;
+
+// ============================================
+// SESSION MANAGEMENT
+// ============================================
+
+function getToken() {
+  return sessionStorage.getItem("gpb_access_token");
+}
+
+function expireSession(message="Your session is expired") {
+
+  sessionValid = false;
+
+  if (sessionCheckTimer) {
+    clearInterval(sessionCheckTimer);
+  }
+
+  document.getElementById("expiredSession").style.display="block";
+
+  document.getElementById("sessionStatus").textContent =
+    "Session expired";
+
+  document.getElementById("navigation").style.display="none";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  sessionStorage.removeItem("gpb_access_token");
+
+  notify(message,"info");
+}
+
+function restoreSession() {
+
+  const loginURL = sessionStorage.getItem("gpb_login_url");
+
+  if (loginURL) {
+    window.location.assign(loginURL);
+  } else {
+    notify(
+      "Connect the GPB login system to configure the reauthentication address",
+      "error"
+    );
+  }
+
+}
+
+async function checkSession() {
+
+  const token=getToken();
+
+  if (!token) {
+    expireSession("Please login to access your GPB account");
+    return false;
+  }
+
+  if (!API_URL) {
+    document.getElementById("sessionStatus").textContent =
+      "Backend not connected";
+
+    return false;
+  }
+
+  try {
+
+    const response=await fetch(
+      API_URL+"/api/auth/session",
+      {
+        headers:{
+          Authorization:"Bearer "+token
+        }
+      }
+    );
+
+    if (!response.ok) {
+      expireSession("Your session has expired. Please login again.");
+      return false;
+    }
+
+    const result=await response.json();
+
+    if (result.authenticated !== true) {
+      expireSession();
+      return false;
+    }
+
+    sessionValid=true;
+
+    document.getElementById("expiredSession").style.display="none";
+    document.getElementById("navigation").style.display="flex";
+
+    document.getElementById("sessionStatus").textContent =
+      "Secure session active";
+
+    return true;
+
+  } catch(error) {
+
+    document.getElementById("sessionStatus").textContent =
+      "Backend connection unavailable";
+
+    notify("Unable to verify your login session","error");
+
+    return false;
+  }
+}
+
+// ============================================
+// ALERT SYSTEM
+// ============================================
+
+function notify(message,type="info") {
+
+  const box=document.getElementById("message");
+
+  box.className="alert alert-"+type;
+  box.textContent=message;
+  box.style.display="block";
+
+  setTimeout(()=>{
+    box.style.display="none";
+  },6000);
+
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+document.querySelectorAll("nav button").forEach(button=>{
+
+  button.addEventListener("click",async()=>{
+
+    if (!sessionValid) {
+      notify("Please login to continue","error");
+      return;
+    }
+
+    document.querySelectorAll("nav button")
+      .forEach(b=>b.classList.remove("active"));
+
+    document.querySelectorAll(".page")
+      .forEach(p=>p.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById(
+      button.dataset.page
+    ).classList.add("active");
+
+    if(button.dataset.page==="transactions") {
+      await loadTransactions();
+    }
+
+    if(button.dataset.page==="dashboard") {
+      await loadDashboard();
+    }
+
+  });
+
+});
+
+// ============================================
+// PROVIDER DIRECTORY
+// ============================================
+
+function renderProviders() {
+
+  const list=document.getElementById("providerList");
+  const table=document.getElementById("providerTable");
+  const dashboard=document.getElementById("dashboardProviders");
+
+  list.replaceChildren();
+  table.replaceChildren();
+  dashboard.replaceChildren();
+
+  GPB.providers.forEach(provider=>{
+
+    const card=document.createElement("div");
+    card.className="provider";
+
+    const name=document.createElement("h4");
+    name.textContent=provider.name;
+
+    const status=document.createElement("span");
+    status.className="status";
+    status.textContent="Awaiting API authorization";
+
+    card.append(name,status);
+    list.appendChild(card);
+
+    const row=document.createElement("tr");
+
+    [
+      provider.name,
+      "••••••"+provider.account.slice(-4),
+      "Pending"
+    ].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.appendChild(cell);
+    });
+
+    table.appendChild(row);
+
+    const dash=document.createElement("div");
+    dash.className="provider";
+
+    const dashName=document.createElement("strong");
+    dashName.textContent=provider.name;
+
+    const dashStatus=document.createElement("p");
+    dashStatus.className="muted";
+    dashStatus.textContent="Integration pending";
+
+    dash.append(dashName,dashStatus);
+    dashboard.appendChild(dash);
+
+  });
+
+}
+
+// ============================================
+// AUTHENTICATED API REQUEST
+// ============================================
+
+async function apiRequest(path,options={}) {
+
+  if (!sessionValid || !getToken()) {
+    expireSession();
+    throw new Error("Authentication required");
+  }
+
+  const response=await fetch(API_URL+path,{
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      Authorization:"Bearer "+getToken(),
+      ...options.headers
+    }
+  });
+
+  if (response.status===401) {
+    expireSession();
+    throw new Error("Session expired. Please login again.");
+  }
+
+  if (!response.ok) {
+    const data=await response.json().catch(()=>({}));
+    throw new Error(data.message || "Request failed");
+  }
+
+  return response.json();
+
+}
+
+// ============================================
+// DEPOSIT REQUEST
+// ============================================
+
+document.getElementById("createDeposit")
+.addEventListener("click",async()=>{
+
+  const provider=document.getElementById("provider").value;
+
+  const account=document.getElementById("accountNumber").value.trim();
+
+  const amount=Number(document.getElementById("amount").value);
+
+  const output=document.getElementById("depositResult");
+
+  if (!sessionValid) {
+    notify("Login required","error");
+    return;
+  }
+
+  if (!/^\d{10}$/.test(account)) {
+    notify("Enter a valid GPB account number","error");
+    return;
+  }
+
+  if (!Number.isFinite(amount) ||
+      amount<=0 ||
+      !Number.isSafeInteger(Math.round(amount*100))) {
+    notify("Enter a valid deposit amount","error");
+    return;
+  }
+
+  try {
+
+    const accountData=await apiRequest(
+      "/api/customer/accounts"
+    );
+
+    const customerAccount=(accountData.accounts || []).find(
+      item=>item.account_number===account
+    );
+
+    if (!customerAccount) {
+      throw new Error("Customer account could not be verified");
+    }
+
+    const data=await apiRequest(
+      "/api/customer/deposit-intents",
+      {
+        method:"POST",
+        body:JSON.stringify({
+          account_id:customerAccount.id,
+          amount_minor:Math.round(amount*100),
+          provider
+        })
+      }
+    );
+
+    output.replaceChildren();
+
+    const box=document.createElement("div");
+    box.className="notice";
+
+    const heading=document.createElement("strong");
+    heading.textContent="Deposit request created";
+
+    const reference=document.createElement("p");
+    reference.textContent="Reference: "+data.deposit.reference;
+
+    const value=document.createElement("p");
+    value.textContent="Amount: "+money(data.deposit.amount_minor/100);
+
+    const status=document.createElement("p");
+    status.textContent="Status: Awaiting provider confirmation";
+
+    box.append(heading,reference,value,status);
+    output.appendChild(box);
+
+    notify("Deposit reference successfully generated","success");
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+});
+
+// ============================================
+// TRANSACTION HISTORY
+// ============================================
+
+async function loadTransactions() {
+
+  try {
+
+    const data=await apiRequest(
+      "/api/customer/transactions"
+    );
+
+    const tbody=document.getElementById("transactionList");
+
+    tbody.replaceChildren();
+
+    (data.transactions || []).forEach(tx=>{
+
+      const row=document.createElement("tr");
+
+      [
+        tx.reference,
+        tx.provider,
+        money(tx.amount_minor/100),
+        tx.status,
+        tx.created_at
+      ].forEach(value=>{
+
+        const cell=document.createElement("td");
+        cell.textContent=value ?? "";
+        row.appendChild(cell);
+
+      });
+
+      tbody.appendChild(row);
+
+    });
+
+    if(!tbody.children.length) {
+      tbody.innerHTML=
+        "<tr><td colspan='5'>No transactions found</td></tr>";
+    }
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+}
+
+document.getElementById("refreshTransactions")
+.addEventListener("click",loadTransactions);
+
+// ============================================
+// DASHBOARD DATA
+// ============================================
+
+async function loadDashboard() {
+
+  try {
+
+    const data=await apiRequest("/api/customer/dashboard");
+
+    document.getElementById("totalDeposits").textContent=
+      money(data.total_verified_deposits_minor/100);
+
+    document.getElementById("successful").textContent=
+      data.successful_transactions;
+
+    document.getElementById("pending").textContent=
+      data.pending_transactions;
+
+    document.getElementById("connected").textContent=
+      data.authorized_providers+"/4";
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+}
+
+// ============================================
+// BACKEND SETTINGS
+// ============================================
+
+document.getElementById("saveSettings")
+.addEventListener("click",()=>{
+
+  const input=document.getElementById("apiUrl").value.trim();
+
+  try {
+
+    const url=new URL(input);
+
+    if(url.protocol!=="https:" && url.hostname!=="localhost") {
+      throw new Error("HTTPS required");
+    }
+
+    API_URL=url.origin;
+
+    notify("Backend URL configured","success");
+
+    if(getToken()) checkSession();
+
+  } catch(error) {
+    notify("Enter a valid secure backend URL","error");
+  }
+
+});
+
+// ============================================
+// BACKEND HEALTH CHECK
+// ============================================
+
+document.getElementById("testConnection")
+.addEventListener("click",async()=>{
+
+  const output=document.getElementById("connectionResult");
+
+  if(!API_URL) {
+    output.textContent="Configure backend URL first.";
+    return;
+  }
+
+  try {
+
+    const response=await fetch(API_URL+"/api/health");
+
+    if(!response.ok) {
+      throw new Error("Backend unavailable");
+    }
+
+    const data=await response.json();
+
+    output.textContent=
+      data.bank+" - "+data.status;
+
+    notify("Backend connection successful","success");
+
+  } catch(error) {
+    output.textContent=error.message;
+  }
+
+});
+
+// ============================================
+// LOGIN AGAIN
+// ============================================
+
+document.getElementById("loginAgain")
+.addEventListener("click",restoreSession);
+
+// ============================================
+// LOGOUT
+// ============================================
+
+document.getElementById("logout")
+.addEventListener("click",()=>{
+
+  sessionStorage.removeItem("gpb_access_token");
+
+  sessionValid=false;
+
+  expireSession("You have logged out successfully");
+
+});
+
+// ============================================
+// MONEY FORMAT
+// ============================================
+
+function money(value) {
+
+  return new Intl.NumberFormat("en-NG",{
+    style:"currency",
+    currency:"NGN"
+  }).format(value);
+
+}
+
+// ============================================
+// INITIALIZE
+// ============================================
+
+renderProviders();
+
+if(getToken()) {
+  checkSession();
+}
+
+</script>
+
+</body>
+</html>

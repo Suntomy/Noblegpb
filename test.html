@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Integration - Global Pilgrim Bank & Trader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Harness layout — built on the shared design tokens in styles.css */
+        .test-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: calc(var(--nav-h) + 56px) 24px 80px;
+        }
+
+        .test-header { max-width: 680px; margin-bottom: 36px; }
+        .test-header h1 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+        .test-header p { margin: 0; color: var(--ink-2); font-size: .95rem; line-height: 1.7; }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .test-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 24px;
+            border-radius: var(--r-lg);
+            background: var(--panel);
+            border: 1px solid var(--line-soft);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .test-card > h2 {
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold-500);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line-soft);
+        }
+        .test-card > p { margin: 0; font-size: .86rem; color: var(--ink-3); }
+
+        .test-item { display: flex; flex-direction: column; gap: 7px; }
+        .test-item label {
+            font-size: .74rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+        }
+        .test-item input,
+        .test-item select {
+            width: 100%;
+            padding: .72rem .85rem;
+            font-family: var(--font-mono);
+            font-size: .84rem;
+            color: var(--ink);
+            background: rgba(4,10,20,.72);
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: var(--r-sm);
+            outline: none;
+            transition: border-color var(--fast), box-shadow var(--fast);
+        }
+        .test-item input:focus,
+        .test-item select:focus {
+            border-color: var(--gold-500);
+            box-shadow: 0 0 0 3px rgba(212,175,95,.14);
+        }
+
+        .test-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: .82rem 1rem;
+            font-family: var(--font-sans);
+            font-size: .84rem;
+            font-weight: 600;
+            letter-spacing: .01em;
+            color: var(--bg-900);
+            background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+            border: 0;
+            border-radius: var(--r-sm);
+            cursor: pointer;
+            transition: transform var(--fast), box-shadow var(--fast), filter var(--fast);
+        }
+        .test-btn:hover { transform: translateY(-1px); box-shadow: var(--sh-gold); filter: brightness(1.04); }
+        .test-btn:active { transform: translateY(0); }
+        .test-btn + .test-btn { margin-top: 8px; }
+
+        .test-result {
+            margin-top: 4px;
+            text-align: left;
+            padding: 12px 14px;
+            font-family: var(--font-mono);
+            font-size: .76rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-radius: var(--r-sm);
+            background: rgba(4,10,20,.72);
+            border: 1px solid rgba(255,255,255,.08);
+            border-left: 2px solid var(--ink-4);
+            color: var(--ink-2);
+        }
+        .test-result.info    { border-left-color: var(--info); color: var(--ink-2); }
+        .test-result.success { border-left-color: var(--up);   color: #a8f0cd; background: rgba(61,220,151,.07); }
+        .test-result.error   { border-left-color: var(--down); color: #ffc0c0; background: rgba(255,107,107,.07); }
+
+        .test-card.full { grid-column: 1 / -1; }
+
+        @media (max-width: 620px) {
+            .test-container { padding-top: calc(var(--nav-h) + 36px); }
+            .test-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="indexss.html" class="logo">
+                <i class="fas fa-compass"></i>
+                <span>Global Pilgrim<small>Harness</small></span>
+            </a>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="indexss.html">Portal</a></li>
+                    <li><a href="index.html">Trader</a></li>
+                    <li><a href="admin.html">Owner console</a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="indexss.html" class="btn-ghost">Back to portal</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Test Container -->
+    <div class="test-container">
+        <div class="test-header">
+            <div class="eyebrow">Diagnostics</div>
+            <h1>Integration harness</h1>
+            <p>
+                Exercises the wallet, trading and payment modules and reports the result of each
+                call. Every module in this build is simulated in the browser, so a passing test
+                confirms the code path works — not that a real transaction settled.
+            </p>
+        </div>
+        <div class="sim-banner" style="margin-bottom:26px">
+            <i class="fas fa-flask"></i>
+            All endpoints, balances and gateway responses below are simulated locally.
+            No network request moves real money.
+        </div>
+
+        <div class="test-grid">
+            <!-- Connection Test -->
+            <div class="test-card">
+                <h2>Connection Test</h2>
+                <div class="test-item">
+                    <label>Trading Platform URL</label>
+                    <input type="text" id="tradingUrl" value="http://localhost:8000" placeholder="Enter trading platform URL">
+                </div>
+                <div class="test-item">
+                    <label>Wallet URL</label>
+                    <input type="text" id="walletUrl" value="http://localhost:8080" placeholder="Enter wallet URL">
+                </div>
+                <div class="test-item">
+                    <label>API Key</label>
+                    <input type="text" id="apiKey" value="test-api-key-123" placeholder="Enter API key">
+                </div>
+                <button class="test-btn" onclick="testConnection()">
+                    <i class="fas fa-plug"></i> Test Connection
+                </button>
+                <div id="connectionResult" class="test-result">
+                    Status: Not tested
+                </div>
+            </div>
+
+            <!-- Wallet Test -->
+            <div class="test-card">
+                <h2>Wallet Operations</h2>
+                <div class="test-item">
+                    <label>Operation</label>
+                    <select id="walletOperation">
+                        <option value="balance">Get Balance</option>
+                        <option value="send">Send Money</option>
+                        <option value="receive">Receive Money</option>
+                        <option value="history">Transaction History</option>
+                    </select>
+                </div>
+                <div class="test-item" id="walletAmountGroup" style="display: none;">
+                    <label>Amount</label>
+                    <input type="number" id="walletAmount" value="100" placeholder="Enter amount">
+                </div>
+                <div class="test-item" id="walletRecipientGroup" style="display: none;">
+                    <label>Recipient</label>
+                    <input type="text" id="walletRecipient" value="0x1234567890abcdef" placeholder="Enter recipient address">
+                </div>
+                <button class="test-btn" onclick="testWalletOperation()">
+                    <i class="fas fa-wallet"></i> Test Wallet
+                </button>
+                <div id="walletResult" class="test-result">
+                    Status: Not tested
+                </div>
+            </div>
+
+            <!-- Trading Test -->
+            <div class="test-card">
+                <h2>Trading Operations</h2>
+                <div class="test-item">
+                    <label>Operation</label>
+                    <select id="tradingOperation">
+                        <option value="balance">Get Trading Balance</option>
+                        <option value="withdraw">Withdraw to Wallet</option>
+                        <option value="deposit">Deposit from Wallet</option>
+                        <option value="trade">Execute Trade</option>
+                    </select>
+                </div>
+                <div class="test-item" id="tradingAmountGroup" style="display: none;">
+                    <label>Amount</label>
+                    <input type="number" id="tradingAmount" value="1000" placeholder="Enter amount">
+                </div>
+                <div class="test-item" id="tradingSymbolGroup" style="display: none;">
+                    <label>Symbol</label>
+                    <select id="tradingSymbol">
+                        <option value="EUR/USD">EUR/USD</option>
+                        <option value="GBP/USD">GBP/USD</option>
+                        <option value="USD/JPY">USD/JPY</option>
+                    </select>
+                </div>
+                <button class="test-btn" onclick="testTradingOperation()">
+                    <i class="fas fa-chart-line"></i> Test Trading
+                </button>
+                <div id="tradingResult" class="test-result">
+                    Status: Not tested
+                </div>
+            </div>
+
+            <!-- Integration Test -->
+            <div class="test-card">
+                <h2>Integration Test</h2>
+                <div class="test-item">
+                    <label>Test Scenario</label>
+                    <select id="integrationScenario">
+                        <option value="withdraw">Withdraw from Trading to Wallet</option>
+                        <option value="deposit">Deposit from Wallet to Trading</option>
+                        <option value="sync">Sync Transactions</option>
+                        <option value="full">Full Integration Test</option>
+                    </select>
+                </div>
+                <div class="test-item">
+                    <label>Amount</label>
+                    <input type="number" id="integrationAmount" value="500" placeholder="Enter amount">
+                </div>
+                <button class="test-btn" onclick="testIntegration()">
+                    <i class="fas fa-sync"></i> Test Integration
+                </button>
+                <div id="integrationResult" class="test-result">
+                    Status: Not tested
+                </div>
+            </div>
+
+            <!-- Payment Gateway Test -->
+            <div class="test-card">
+                <h2>Payment Gateway Test</h2>
+                <div class="test-item">
+                    <label>Gateway</label>
+                    <select id="paymentGateway">
+                        <option value="blockchain">Blockchain</option>
+                        <option value="opay">Opay</option>
+                        <option value="palmpay">Palmpay</option>
+                        <option value="moneypoint">MoneyPoint</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                </div>
+                <div class="test-item">
+                    <label>Amount</label>
+                    <input type="number" id="paymentAmount" value="100" placeholder="Enter amount">
+                </div>
+                <div class="test-item">
+                    <label>Recipient</label>
+                    <input type="text" id="paymentRecipient" value="0x1234567890abcdef" placeholder="Enter recipient">
+                </div>
+                <button class="test-btn" onclick="testPaymentGateway()">
+                    <i class="fas fa-credit-card"></i> Test Payment
+                </button>
+                <div id="paymentResult" class="test-result">
+                    Status: Not tested
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Full Test Suite -->
+        <div class="test-card full">
+            <h2>Full test suite</h2>
+            <p style="color: #ccc; margin-bottom: 1.5rem;">Run all tests automatically</p>
+            <button class="test-btn" onclick="runFullTestSuite()">
+                <i class="fas fa-play"></i> Run All Tests
+            </button>
+            <div id="fullTestResult" class="test-result">
+                Status: Ready to run
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="wallet-backend.js"></script>
+    <script src="integration.js"></script>
+    <script>
+        // Test Functions
+        let testResults = [];
+
+        function logResult(testName, result, status) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${testName}: ${result}`;
+            
+            testResults.push({
+                test: testName,
+                result: result,
+                status: status,
+                timestamp: timestamp
+            });
+
+            return logEntry;
+        }
+
+        function displayResult(elementId, message, status) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `test-result ${status}`;
+        }
+
+        async function testConnection() {
+            displayResult('connectionResult', 'Testing connection...', 'info');
+            
+            const tradingUrl = document.getElementById('tradingUrl').value;
+            const walletUrl = document.getElementById('walletUrl').value;
+            const apiKey = document.getElementById('apiKey').value;
+
+            try {
+                const result = await GPBIntegration.connectToTradingPlatform(tradingUrl, walletUrl, apiKey);
+                
+                if (result.success) {
+                    displayResult('connectionResult', 
+                        logResult('Connection Test', 'SUCCESS - Connected to trading platform', 'success'), 
+                        'success'
+                    );
+                } else {
+                    displayResult('connectionResult', 
+                        logResult('Connection Test', 'FAILED - ' + result.message, 'error'), 
+                        'error'
+                    );
+                }
+            } catch (error) {
+                displayResult('connectionResult', 
+                    logResult('Connection Test', 'ERROR - ' + error.message, 'error'), 
+                    'error'
+                );
+            }
+        }
+
+        async function testWalletOperation() {
+            const operation = document.getElementById('walletOperation').value;
+            displayResult('walletResult', `Testing ${operation}...`, 'info');
+
+            try {
+                let result;
+                switch(operation) {
+                    case 'balance':
+                        const wallet = GPBWallet.getWallet();
+                        result = `Balance: $${wallet.balance.USD} | ${wallet.balance.BTC} BTC | ${wallet.balance.ETH} ETH`;
+                        displayResult('walletResult', 
+                            logResult('Wallet Balance', result, 'success'), 
+                            'success'
+                        );
+                        break;
+                    
+                    case 'send':
+                        const amount = parseFloat(document.getElementById('walletAmount').value);
+                        const recipient = document.getElementById('walletRecipient').value;
+                        const sendResult = await GPBWallet.sendToCryptoWallet(recipient, amount, 'USD');
+                        result = sendResult.success ? 'SUCCESS - Transaction sent' : 'FAILED - Transaction failed';
+                        displayResult('walletResult', 
+                            logResult('Send Money', result, sendResult.success ? 'success' : 'error'), 
+                            sendResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'receive':
+                        result = 'SUCCESS - Ready to receive funds';
+                        displayResult('walletResult', 
+                            logResult('Receive Money', result, 'success'), 
+                            'success'
+                        );
+                        break;
+                    
+                    case 'history':
+                        const transactions = GPBWallet.getWallet().transactions;
+                        result = `Found ${transactions.length} transactions`;
+                        displayResult('walletResult', 
+                            logResult('Transaction History', result, 'success'), 
+                            'success'
+                        );
+                        break;
+                }
+            } catch (error) {
+                displayResult('walletResult', 
+                    logResult('Wallet Operation', 'ERROR - ' + error.message, 'error'), 
+                    'error'
+                );
+            }
+        }
+
+        async function testTradingOperation() {
+            const operation = document.getElementById('tradingOperation').value;
+            displayResult('tradingResult', `Testing ${operation}...`, 'info');
+
+            try {
+                let result;
+                switch(operation) {
+                    case 'balance':
+                        const balanceResult = await GPBIntegration.getTradingBalance();
+                        result = balanceResult.success ? `Balance: $${balanceResult.balance}` : 'FAILED';
+                        displayResult('tradingResult', 
+                            logResult('Trading Balance', result, balanceResult.success ? 'success' : 'error'), 
+                            balanceResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'withdraw':
+                        const withdrawAmount = parseFloat(document.getElementById('tradingAmount').value);
+                        const withdrawResult = await GPBIntegration.withdrawFromTrading(withdrawAmount, 'USD');
+                        result = withdrawResult.success ? 'SUCCESS - Withdrawal processed' : 'FAILED';
+                        displayResult('tradingResult', 
+                            logResult('Withdraw from Trading', result, withdrawResult.success ? 'success' : 'error'), 
+                            withdrawResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'deposit':
+                        const depositAmount = parseFloat(document.getElementById('tradingAmount').value);
+                        const depositResult = await GPBIntegration.depositToTrading(depositAmount, 'USD');
+                        result = depositResult.success ? 'SUCCESS - Deposit processed' : 'FAILED';
+                        displayResult('tradingResult', 
+                            logResult('Deposit to Trading', result, depositResult.success ? 'success' : 'error'), 
+                            depositResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'trade':
+                        result = 'SUCCESS - Trade executed (simulated)';
+                        displayResult('tradingResult', 
+                            logResult('Execute Trade', result, 'success'), 
+                            'success'
+                        );
+                        break;
+                }
+            } catch (error) {
+                displayResult('tradingResult', 
+                    logResult('Trading Operation', 'ERROR - ' + error.message, 'error'), 
+                    'error'
+                );
+            }
+        }
+
+        async function testIntegration() {
+            const scenario = document.getElementById('integrationScenario').value;
+            const amount = parseFloat(document.getElementById('integrationAmount').value);
+            displayResult('integrationResult', `Testing ${scenario}...`, 'info');
+
+            try {
+                let result;
+                switch(scenario) {
+                    case 'withdraw':
+                        const withdrawResult = await GPBIntegration.withdrawFromTrading(amount, 'USD');
+                        result = withdrawResult.success ? 'SUCCESS - Withdrawal completed' : 'FAILED';
+                        displayResult('integrationResult', 
+                            logResult('Integration Withdraw', result, withdrawResult.success ? 'success' : 'error'), 
+                            withdrawResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'deposit':
+                        const depositResult = await GPBIntegration.depositToTrading(amount, 'USD');
+                        result = depositResult.success ? 'SUCCESS - Deposit completed' : 'FAILED';
+                        displayResult('integrationResult', 
+                            logResult('Integration Deposit', result, depositResult.success ? 'success' : 'error'), 
+                            depositResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'sync':
+                        await GPBIntegration.syncTransactions();
+                        result = 'SUCCESS - Transactions synced';
+                        displayResult('integrationResult', 
+                            logResult('Sync Transactions', result, 'success'), 
+                            'success'
+                        );
+                        break;
+                    
+                    case 'full':
+                        // Run full integration test
+                        await testConnection();
+                        await testWalletOperation();
+                        await testTradingOperation();
+                        result = 'SUCCESS - Full integration test completed';
+                        displayResult('integrationResult', 
+                            logResult('Full Integration', result, 'success'), 
+                            'success'
+                        );
+                        break;
+                }
+            } catch (error) {
+                displayResult('integrationResult', 
+                    logResult('Integration Test', 'ERROR - ' + error.message, 'error'), 
+                    'error'
+                );
+            }
+        }
+
+        async function testPaymentGateway() {
+            const gateway = document.getElementById('paymentGateway').value;
+            const amount = parseFloat(document.getElementById('paymentAmount').value);
+            const recipient = document.getElementById('paymentRecipient').value;
+            displayResult('paymentResult', `Testing ${gateway}...`, 'info');
+
+            try {
+                let result;
+                switch(gateway) {
+                    case 'blockchain':
+                        const cryptoResult = await GPBWallet.sendToCryptoWallet(recipient, amount, 'USD');
+                        result = cryptoResult.success ? 'SUCCESS - Crypto transaction sent' : 'FAILED';
+                        displayResult('paymentResult', 
+                            logResult('Blockchain Payment', result, cryptoResult.success ? 'success' : 'error'), 
+                            cryptoResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'opay':
+                        const opayResult = await GPBWallet.sendToOpay(recipient, amount, 'USD');
+                        result = opayResult.success ? 'SUCCESS - Opay transfer sent' : 'FAILED';
+                        displayResult('paymentResult', 
+                            logResult('Opay Payment', result, opayResult.success ? 'success' : 'error'), 
+                            opayResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'palmpay':
+                        const palmResult = await GPBWallet.sendToPalmpay(recipient, amount, 'USD');
+                        result = palmResult.success ? 'SUCCESS - Palmpay transfer sent' : 'FAILED';
+                        displayResult('paymentResult', 
+                            logResult('Palmpay Payment', result, palmResult.success ? 'success' : 'error'), 
+                            palmResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'moneypoint':
+                        const moneypointResult = await GPBWallet.sendToMoneyPoint(recipient, amount, 'USD');
+                        result = moneypointResult.success ? 'SUCCESS - MoneyPoint transfer sent' : 'FAILED';
+                        displayResult('paymentResult', 
+                            logResult('MoneyPoint Payment', result, moneypointResult.success ? 'success' : 'error'), 
+                            moneypointResult.success ? 'success' : 'error'
+                        );
+                        break;
+                    
+                    case 'bank':
+                        const bankResult = await GPBWallet.sendToBank(recipient, '001', amount, 'USD');
+                        result = bankResult.success ? 'SUCCESS - Bank transfer sent' : 'FAILED';
+                        displayResult('paymentResult', 
+                            logResult('Bank Transfer', result, bankResult.success ? 'success' : 'error'), 
+                            bankResult.success ? 'success' : 'error'
+                        );
+                        break;
+                }
+            } catch (error) {
+                displayResult('paymentResult', 
+                    logResult('Payment Gateway', 'ERROR - ' + error.message, 'error'), 
+                    'error'
+                );
+            }
+        }
+
+        async function runFullTestSuite() {
+            testResults = [];
+            displayResult('fullTestResult', 'Running full test suite...', 'info');
+
+            // Test 1: Connection
+            await testConnection();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Test 2: Wallet Operations
+            await testWalletOperation();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Test 3: Trading Operations
+            await testTradingOperation();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Test 4: Integration
+            await testIntegration();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Test 5: Payment Gateways
+            await testPaymentGateway();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Generate summary
+            const passed = testResults.filter(r => r.status === 'success').length;
+            const failed = testResults.filter(r => r.status === 'error').length;
+            const total = testResults.length;
+
+            const summary = `
+Test Suite Complete:
+Total Tests: ${total}
+Passed: ${passed}
+Failed: ${failed}
+Success Rate: ${((passed/total)*100).toFixed(1)}%
+
+All Results:
+${testResults.map(r => `[${r.timestamp}] ${r.test}: ${r.result}`).join('\n')}
+            `;
+
+            displayResult('fullTestResult', summary, failed === 0 ? 'success' : 'error');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show operation-specific fields
+            document.getElementById('walletOperation').addEventListener('change', function() {
+                const operation = this.value;
+                document.getElementById('walletAmountGroup').style.display = 
+                    operation === 'send' ? 'block' : 'none';
+                document.getElementById('walletRecipientGroup').style.display = 
+                    operation === 'send' ? 'block' : 'none';
+            });
+
+            document.getElementById('tradingOperation').addEventListener('change', function() {
+                const operation = this.value;
+                document.getElementById('tradingAmountGroup').style.display = 
+                    ['withdraw', 'deposit'].includes(operation) ? 'block' : 'none';
+                document.getElementById('tradingSymbolGroup').style.display = 
+                    operation === 'trade' ? 'block' : 'none';
+            });
+
+        });
+    </script>
+    <script>
+        (function () {
+            const nav = document.getElementById('navbar');
+            const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+            onScroll();
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            const toggle = document.getElementById('navToggle');
+            const menu = document.getElementById('navMenu');
+            toggle.addEventListener('click', () => {
+                menu.classList.toggle('open');
+                toggle.innerHTML = menu.classList.contains('open')
+                    ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+            });
+        })();
+    </script>
+</body>
+</html>

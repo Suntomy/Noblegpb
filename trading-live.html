@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b14">
+<title>Global Pilgrim Trading — Live Terminal</title>
+<meta name="description" content="Live market terminal with a 3-second momentum robot, realised profit balance, and withdrawal to any Nigerian bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="live-trading.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body class="lt-app">
+
+<header class="lt-head">
+  <div class="lt-head-in">
+    <a class="lt-brand" href="indexss.html">
+      <span class="mark"><i class="fa-solid fa-feather-pointed"></i></span>
+      <span><b>Global Pilgrim</b><small>Trading · Live terminal</small></span>
+    </a>
+    <div class="lt-feed" id="feedState">
+      <span class="dot warn" id="feedDot"></span>
+      <span id="feedText">Connecting to live feed…</span>
+    </div>
+    <div class="lt-head-actions">
+      <a class="btn btn-ghost btn-sm" href="payments-console.html"><i class="fa-solid fa-money-check-dollar"></i> Pay console</a>
+      <a class="btn btn-ghost btn-sm" href="indexss.html"><i class="fa-solid fa-table-cells-large"></i> Platforms</a>
+    </div>
+  </div>
+</header>
+
+<main class="lt-wrap">
+
+  <div class="lt-live-note">
+    <i class="fa-solid fa-satellite-dish"></i>
+    <div><strong>Market data is live.</strong> Crypto prices stream from Coinbase's Exchange ticker — one price per trade, refreshed every 1.2&nbsp;seconds. FX pairs come from Coinbase exchange rates. Real BTC, ETH, SOL, XRP, DOGE, EUR/USD, GBP/USD, USD/JPY and USD/NGN. <strong>Trading balances are paper until a licensed broker or payment rail is connected</strong> — see <a href="LIVE_DATA_AND_LICENCE.md">LIVE_DATA_AND_LICENCE.md</a>.</div>
+  </div>
+
+  <div class="lt-grid">
+
+    <!-- ============ chart + robot ============ -->
+    <section class="lt-main">
+
+      <div class="lt-symbols" id="symbolBar"></div>
+
+      <div class="lt-chart-card">
+        <div class="lt-quote">
+          <div>
+            <div class="lt-sym" id="qSym">BTC/USD</div>
+            <div class="lt-price" id="qPrice">—</div>
+          </div>
+          <div class="lt-quote-right">
+            <div class="lt-chg" id="qChg">—</div>
+            <div class="lt-meta" id="qMeta">waiting for first tick</div>
+          </div>
+        </div>
+        <canvas id="ltChart" height="300"></canvas>
+        <div class="lt-axis" id="ltAxis"></div>
+      </div>
+
+      <div class="lt-robot">
+        <div class="lt-robot-head">
+          <div class="lt-robot-title"><i class="fa-solid fa-robot"></i> Momentum robot
+            <span class="badge" id="botState">idle</span>
+          </div>
+          <div class="lt-robot-actions">
+            <button class="btn btn-gold btn-sm" id="botStart"><i class="fa-solid fa-play"></i> Start</button>
+            <button class="btn btn-danger btn-sm" id="botStop" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+          </div>
+        </div>
+        <p class="lt-robot-desc">
+          Reads the last <strong>3 seconds</strong> of real ticks. Enters long only when 3-second momentum and 15-second trend are both positive and the signal has held for 3 seconds. Exits the moment 3-second momentum turns negative. This is a real momentum strategy on real prices — it wins in trends and loses in chop.
+        </p>
+        <div class="lt-robot-grid">
+          <div class="lt-param"><label>Confirmation window</label><input id="pConfirm" type="number" value="3" min="1" max="30"><span>seconds</span></div>
+          <div class="lt-param"><label>Trend filter</label><input id="pTrend" type="number" value="15" min="5" max="120"><span>seconds</span></div>
+          <div class="lt-param"><label>Position size</label><input id="pSize" type="number" value="100" min="10" max="10000"><span>USD</span></div>
+          <div class="lt-param"><label>Stop loss</label><input id="pStop" type="number" value="1.5" min="0.1" max="20" step="0.1"><span>%</span></div>
+        </div>
+        <div class="lt-signal" id="botSignal">Waiting for the robot to start.</div>
+      </div>
+
+      <div class="lt-panel">
+        <div class="lt-panel-head"><span><i class="fa-solid fa-list"></i> Closed trades</span><span class="lt-count" id="closedCount">0</span></div>
+        <div id="closedBody"></div>
+      </div>
+
+    </section>
+
+    <!-- ============ balances + money out ============ -->
+    <aside class="lt-side">
+
+      <div class="lt-bal">
+        <div class="lt-bal-row">
+          <div><div class="lt-bal-k">Trading balance</div><div class="lt-bal-v" id="balMain">$0.00</div></div>
+          <div class="lt-bal-k2">paper</div>
+        </div>
+        <div class="lt-bal-row">
+          <div><div class="lt-bal-k">Realised profit</div><div class="lt-bal-v up" id="balProfit">$0.00</div></div>
+          <div class="lt-bal-k2">withdrawable</div>
+        </div>
+        <div class="lt-bal-row">
+          <div><div class="lt-bal-k">Open position</div><div class="lt-bal-v" id="balOpen">None</div></div>
+          <div class="lt-bal-k2" id="openPnl">—</div>
+        </div>
+        <div class="lt-bal-foot">
+          <span>NGN rate</span><b id="ngnRate">—</b>
+        </div>
+      </div>
+
+      <div class="lt-panel">
+        <div class="lt-panel-head"><span><i class="fa-solid fa-building-columns"></i> Withdraw to bank</span></div>
+        <div class="lt-form">
+          <label>Amount (USD)</label>
+          <input id="wdAmount" type="number" placeholder="0.00" min="1" step="0.01">
+          <div class="lt-hint" id="wdNgn">—</div>
+          <label>Account number (10 digits)</label>
+          <input id="wdAccount" type="text" inputmode="numeric" maxlength="10" placeholder="0123456789">
+          <label>Bank</label>
+          <select id="wdBank"></select>
+          <label>Account name</label>
+          <input id="wdName" type="text" placeholder="Resolved on name enquiry">
+          <button class="btn btn-gold btn-block" id="wdSubmit"><i class="fa-solid fa-arrow-up-from-bracket"></i> Request withdrawal</button>
+          <div class="lt-hint">Requests enter a payout queue. No bank rail is connected, so nothing is actually transferred.</div>
+        </div>
+      </div>
+
+      <div class="lt-panel">
+        <div class="lt-panel-head"><span><i class="fa-solid fa-right-left"></i> Transfer / send</span></div>
+        <div class="lt-form">
+          <label>Send to account (10 digits)</label>
+          <input id="trAccount" type="text" inputmode="numeric" maxlength="10" placeholder="0123456789">
+          <label>Amount (USD)</label>
+          <input id="trAmount" type="number" placeholder="0.00" min="1" step="0.01">
+          <label>Note</label>
+          <input id="trNote" type="text" placeholder="Optional reference">
+          <button class="btn btn-ghost btn-block" id="trSubmit"><i class="fa-solid fa-paper-plane"></i> Send</button>
+        </div>
+      </div>
+
+      <div class="lt-panel">
+        <div class="lt-panel-head"><span><i class="fa-solid fa-id-card"></i> Your account</span></div>
+        <div class="lt-form">
+          <label>Your 10-digit account number</label>
+          <div class="lt-acct" id="myAcct">—</div>
+          <div class="lt-hint">This number receives transfers and deposits inside the platform.</div>
+        </div>
+      </div>
+
+      <div class="lt-panel">
+        <div class="lt-panel-head"><span><i class="fa-solid fa-clock-rotate-left"></i> Activity</span></div>
+        <div id="activityBody"></div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<div class="pay-toast" id="ltToast"></div>
+
+<script src="live-trading.js"></script>
+</body>
+</html>

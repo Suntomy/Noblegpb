@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim — Regulatory &amp; Licensing</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .lic-table td:first-child{color:var(--ink-dim);width:34%}
+  .lic-table td{padding:14px 0}
+  .road{counter-reset:step;display:grid;gap:14px}
+  .road .st{
+    display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;
+    padding:16px 0;border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .road .st:last-child{border-bottom:0}
+  .road .n{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;color:var(--gold-400);
+  }
+  .road h4{margin:0 0 5px;font-size:14px}
+  .road p{margin:0;font-size:12.5px;color:var(--ink-mute);line-height:1.7}
+  .prose{font-size:13.5px;line-height:1.85;color:var(--ink-dim)}
+  .prose h3{color:var(--ink);font-size:15px;margin:26px 0 10px;letter-spacing:.02em}
+  .prose p{margin:0 0 14px}
+  .prose ul{margin:0 0 14px;padding-left:20px}
+  .prose li{margin-bottom:7px}
+</style>
+</head>
+<body data-page="regulatory">
+
+<div class="shell">
+
+  <div class="topbar">
+    <div class="brandline">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div>
+        <div class="nm">GLOBAL PILGRIM</div>
+        <div class="dv">Regulatory</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Cover</a>
+      <a href="bank.html">Banking</a>
+      <a href="trading.html">Trading</a>
+      <a href="mining.html">Mining</a>
+      <a href="regulatory.html" class="on">Regulatory</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="login.html">Sign in</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="right">
+      <span class="pill" id="integrity">build</span>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="wrap">
+
+      <div class="page-head">
+        <h1>Regulatory &amp; licensing</h1>
+        <p>This page states, plainly and completely, the corporate identity of the Global Pilgrim group and the regulatory position of each division. It is updated whenever a licence is issued or varied.</p>
+      </div>
+
+      <div class="reg-strip">
+        <span class="ic">▲</span>
+        <div>
+          <b>Current position.</b> The Global Pilgrim platform is in build. No division is presently authorised to accept deposits, hold client funds, deal in securities or offer investment products. Registration details are published below as they are issued.
+        </div>
+      </div>
+
+      <!-- corporate identity -->
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><h3>Corporate identity</h3></div>
+          <table class="lic-table">
+            <tr><td>Legal name</td><td data-lic="group.legalName"></td></tr>
+            <tr><td>Owner / founder</td><td data-lic="group.owner"></td></tr>
+            <tr><td>Operating partner</td><td data-lic="group.partner"></td></tr>
+            <tr><td>Jurisdiction</td><td data-lic="group.country"></td></tr>
+            <tr><td>CAC registration</td><td data-lic="group.cacNumber"></td></tr>
+            <tr><td>Date incorporated</td><td data-lic="group.incorporated"></td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Trademark</h3></div>
+          <table class="lic-table">
+            <tr><td>Mark</td><td data-lic="trademark.mark"></td></tr>
+            <tr><td>Registry</td><td data-lic="trademark.registry"></td></tr>
+            <tr><td>Application no.</td><td data-lic="trademark.applicationNumber"></td></tr>
+            <tr><td>Classes</td><td data-lic="trademark.classes"></td></tr>
+            <tr><td>Status</td><td><span data-lic-status="trademark.status"></span></td></tr>
+          </table>
+          <p class="tiny" style="margin-top:14px;line-height:1.7">
+            The GLOBAL PILGRIM name, crest and division marks are asserted as unregistered rights pending registration.
+          </p>
+        </div>
+      </div>
+
+      <!-- division licences -->
+      <div class="card" style="margin-top:16px">
+        <div class="card-h"><h3>Division licences</h3><span class="tiny">Issued and pending</span></div>
+        <table>
+          <thead>
+            <tr><th>Division</th><th>Regulator</th><th>Licence type</th><th>Reference</th><th class="num">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Global Pilgrim Bank</td>
+              <td class="dim">Central Bank of Nigeria</td>
+              <td data-lic="bank.licenceType"></td>
+              <td data-lic="bank.licenceNumber"></td>
+              <td class="num"><span data-lic-status="bank.status"></span></td>
+            </tr>
+            <tr>
+              <td>Global Pilgrim Trading</td>
+              <td class="dim">Securities &amp; Exchange Commission</td>
+              <td data-lic="trading.licenceType"></td>
+              <td data-lic="trading.licenceNumber"></td>
+              <td class="num"><span data-lic-status="trading.status"></span></td>
+            </tr>
+            <tr>
+              <td>Global Pilgrim Mining</td>
+              <td class="dim">Mining Cadastre Office</td>
+              <td data-lic="mining.licenceType"></td>
+              <td data-lic="mining.licenceNumber"></td>
+              <td class="num"><span data-lic-status="mining.status"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- roadmap -->
+      <div class="card" style="margin-top:16px">
+        <div class="card-h"><h3>Path to full authorisation</h3></div>
+        <div class="road">
+          <div class="st">
+            <div class="n">01</div>
+            <div>
+              <h4>Corporate incorporation</h4>
+              <p>Register the holding company and each division with the Corporate Affairs Commission, adopt a constitution, appoint directors and a company secretary, and open corporate bank accounts.</p>
+            </div>
+          </div>
+          <div class="st">
+            <div class="n">02</div>
+            <div>
+              <h4>Payments and banking</h4>
+              <p>Apply to the Central Bank of Nigeria. The accessible entry point is a Payment Service Solution Provider (PSSP) or Mobile Money Operator licence; a Microfinance Bank licence follows at a lower capital threshold than a commercial bank. Deposits become NDIC-insurable only once the licence is granted.</p>
+            </div>
+          </div>
+          <div class="st">
+            <div class="n">03</div>
+            <div>
+              <h4>Capital markets</h4>
+              <p>Register with the Securities and Exchange Commission as a dealer, broker or exchange operator under the Investments and Securities Act, and obtain membership of the relevant exchange and central securities depository.</p>
+            </div>
+          </div>
+          <div class="st">
+            <div class="n">04</div>
+            <div>
+              <h4>Mining titles</h4>
+              <p>Obtain exploration and mining leases from the Mining Cadastre Office, complete environmental and community compliance, and register any production-linked investment product with the SEC as a collective investment scheme.</p>
+            </div>
+          </div>
+          <div class="st">
+            <div class="n">05</div>
+            <div>
+              <h4>Merchant and settlement accounts</h4>
+              <p>Once licensed, open merchant accounts with a payment processor, complete KYB, and switch on live collection. Keys and settlement credentials remain server-side at all times.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- terms -->
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card" id="terms">
+          <div class="card-h"><h3>Terms of use</h3></div>
+          <div class="prose">
+            <p>Access to this platform is provided for information and for the operation of accounts held with a licensed Global Pilgrim entity. By using it you agree not to misuse the service, attempt unauthorised access, or rely on it as investment advice.</p>
+            <p>No content on this platform is an offer to sell, or a solicitation of an offer to buy, any security or investment product. Any such offer is made only through a licensed entity and a regulated disclosure document.</p>
+            <p>Market data, where shown, may be delayed or indicative. Trading carries risk of loss. Past performance does not indicate future results.</p>
+          </div>
+        </div>
+
+        <div class="card" id="privacy">
+          <div class="card-h"><h3>Privacy</h3></div>
+          <div class="prose">
+            <p>Personal data is processed in accordance with the Nigeria Data Protection Act and applicable international regimes. Data is collected to operate accounts, meet regulatory obligations, prevent financial crime and provide support.</p>
+            <p>Identity data is retained only as long as required by law. You may request access, correction or deletion subject to statutory retention duties.</p>
+            <p>Data is not sold. It is shared with regulators, payment processors and service providers strictly as required to deliver the service.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- contact -->
+      <div class="card" id="contact" style="margin-top:16px">
+        <div class="card-h"><h3>Contact</h3></div>
+        <div class="grid g3">
+          <div>
+            <div class="tiny" style="margin-bottom:6px">Compliance</div>
+            <p class="dim" style="font-size:13px;margin:0">Compliance desk<br>Global Pilgrim Group</p>
+          </div>
+          <div>
+            <div class="tiny" style="margin-bottom:6px">Ownership</div>
+            <p class="dim" style="font-size:13px;margin:0">Olawale Abdul-Ganiyu Adeshina<br>Founder &amp; rights holder</p>
+          </div>
+          <div>
+            <div class="tiny" style="margin-bottom:6px">Partner</div>
+            <p class="dim" style="font-size:13px;margin:0">Adegan Global Enterprise<br>Operating partner</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="legal" style="margin-top:0;border-top:0;padding-top:0">
+        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
+        This page is the authoritative statement of the group's regulatory position and supersedes any other representation on this platform.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>

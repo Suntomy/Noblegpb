@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim — My account</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .acct{display:grid;grid-template-columns:236px 1fr;gap:26px;align-items:start}
+  .side{position:sticky;top:88px;display:flex;flex-direction:column;gap:4px}
+  .side a{
+    padding:11px 14px;border-radius:8px;font-size:13px;color:var(--ink-dim);
+    display:flex;align-items:center;justify-content:space-between;transition:.18s;
+  }
+  .side a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
+  .side a.on{background:rgba(217,173,80,.12);color:var(--gold-400);box-shadow:inset 0 0 0 1px rgba(217,173,80,.28)}
+  .side .grp{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);padding:16px 14px 7px}
+  .pane{display:none}
+  .pane.on{display:block}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:0;font-size:13px}
+  .kv > div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .kv > div:nth-child(odd){color:var(--ink-mute);font-size:12px}
+  .avatar{
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(217,173,80,.28),rgba(217,173,80,.08));
+    border:1px solid rgba(217,173,80,.4);color:var(--gold-400);
+    font-size:18px;font-weight:600;letter-spacing:.02em;
+  }
+  .nt{display:grid;grid-template-columns:8px 1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:start}
+  .nt .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-mute);margin-top:7px}
+  .nt.unread .dot{background:var(--gold-500);box-shadow:0 0 8px rgba(217,173,80,.6)}
+  .nt h5{margin:0 0 3px;font-size:13px;font-weight:600}
+  .nt p{margin:0;font-size:12px;color:var(--ink-mute);line-height:1.6}
+  .nt .t{font-size:10.5px;color:var(--ink-mute);white-space:nowrap}
+  .steps{display:grid;gap:0}
+  .step{display:grid;grid-template-columns:30px 1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:center}
+  .step .n{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-family:var(--mono);color:var(--gold-400)}
+  .step h5{margin:0 0 2px;font-size:13px}
+  .step p{margin:0;font-size:11.5px;color:var(--ink-mute)}
+  @media(max-width:860px){.acct{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:8px}.side .grp{display:none}.kv{grid-template-columns:1fr}.kv > div:nth-child(odd){padding-bottom:0;border-bottom:0}}
+</style>
+</head>
+<body data-page="account">
+
+<div class="shell">
+  <div class="topbar">
+    <div class="brandline">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div><div class="nm">GLOBAL PILGRIM</div><div class="dv">My account</div></div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Cover</a>
+      <a href="bank.html">Banking</a>
+      <a href="trading.html">Trading</a>
+      <a href="mining.html">Mining</a>
+      <a href="regulatory.html">Regulatory</a>
+    </nav>
+    <div class="right">
+      <span class="pill off" id="feedStatus"><span class="led"></span>Feed not connected</span>
+      <a class="btn ghost sm" href="#" data-logout>Sign out</a>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="wrap">
+      <div class="acct">
+
+        <!-- sidebar -->
+        <aside class="side">
+          <div class="grp">Account</div>
+          <a href="#overview" class="on" data-tab="overview">Overview</a>
+          <a href="#verify" data-tab="verify">Verification <span class="tiny" id="kycTag">—</span></a>
+          <a href="#security" data-tab="security">Security</a>
+          <div class="grp">Records</div>
+          <a href="#notifications" data-tab="notifications">Notifications <span class="tiny" id="ntTag"></span></a>
+          <a href="#activity" data-tab="activity">Activity</a>
+          <a href="#support" data-tab="support">Support</a>
+          <div class="grp">Preferences</div>
+          <a href="#profile" data-tab="profile">Profile</a>
+        </aside>
+
+        <!-- panes -->
+        <div>
+
+          <!-- OVERVIEW -->
+          <section class="pane on" id="pane-overview">
+            <div class="page-head">
+              <h1 id="greet">Welcome</h1>
+              <p>Your Global Pilgrim profile. Financial services activate once verification and the relevant licence are in place.</p>
+            </div>
+
+            <div class="reg-strip">
+              <span class="ic">▲</span>
+              <div><b>No funds are held here.</b> This profile is an identity record. Balances appear only when a banking core is connected — they are never stored in your browser. <a href="regulatory.html">Regulatory statement →</a></div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px">
+              <div class="row" style="gap:18px">
+                <div class="avatar" id="avatar">GP</div>
+                <div style="flex:1">
+                  <div style="font-size:17px;font-weight:600" data-auth-name>—</div>
+                  <div class="tiny" style="margin-top:4px" id="emailLine">—</div>
+                </div>
+                <div class="center">
+                  <div class="tiny">Verification</div>
+                  <div style="margin-top:6px"><span class="pill off" id="kycPill"><span class="led"></span>Unverified</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid g3">
+              <div class="card metric">
+                <div class="k">Banking</div>
+                <div class="v mute" style="font-size:19px">Not connected</div>
+                <div class="d">Requires banking core + licence</div>
+              </div>
+              <div class="card metric">
+                <div class="k">Trading</div>
+                <div class="v mute" style="font-size:19px">Not connected</div>
+                <div class="d">Requires trading gateway</div>
+              </div>
+              <div class="card metric">
+                <div class="k">Mining</div>
+                <div class="v mute" style="font-size:19px">Not connected</div>
+                <div class="d">Requires operations feed</div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <div class="card-h"><h3>Complete your profile</h3><span class="tiny" id="completion">0%</span></div>
+              <div class="steps" id="steps"></div>
+            </div>
+          </section>
+
+          <!-- VERIFICATION -->
+          <section class="pane" id="pane-verify">
+            <div class="page-head">
+              <h1>Identity verification</h1>
+              <p>Required before any financial service can be enabled. Verification is performed by a licensed KYC provider, not in the browser.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><h3>Status</h3><span class="pill off" id="kycPill2"><span class="led"></span>Unverified</span></div>
+              <div class="kv">
+                <div>Current tier</div><div id="kycTier">Tier 0 — profile only</div>
+                <div>Identity document</div><div class="mute">Not submitted</div>
+                <div>Proof of address</div><div class="mute">Not submitted</div>
+                <div>Sanctions screening</div><div class="mute">Not run</div>
+              </div>
+              <div class="empty" style="margin-top:18px">
+                <div class="ic">⛨</div>
+                <h4>KYC provider not connected</h4>
+                <p>Document capture, liveness checks and sanctions screening run through a licensed identity provider. Configure the endpoint in <code>FEED</code> to enable submission. Never upload identity documents to a site that has not published its data-handling terms.</p>
+              </div>
+              <button class="btn ghost sm" style="margin-top:16px" id="kycBtn">Notify me when available</button>
+            </div>
+          </section>
+
+          <!-- SECURITY -->
+          <section class="pane" id="pane-security">
+            <div class="page-head">
+              <h1>Security</h1>
+              <p>Password, two-factor and session controls for your profile.</p>
+            </div>
+
+            <div class="grid g2">
+              <div class="card">
+                <div class="card-h"><h3>Change password</h3></div>
+                <form id="pwForm">
+                  <div class="field"><label for="cur">Current password</label><input id="cur" type="password" autocomplete="current-password"></div>
+                  <div class="field"><label for="np">New password</label><input id="np" type="password" autocomplete="new-password" placeholder="Min. 10 chars, 1 uppercase, 1 number"></div>
+                  <div class="field"><label for="npc">Confirm new password</label><input id="npc" type="password" autocomplete="new-password"></div>
+                  <button class="btn gold sm" type="submit">Update password</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-h"><h3>Two-factor authentication</h3></div>
+                <p class="dim" style="font-size:13px;line-height:1.7;margin:0 0 16px">
+                  Adds a second step at sign-in. Authenticator-app binding requires a backend to issue and verify the shared secret — it cannot be done safely in the browser.
+                </p>
+                <div class="row" style="justify-content:space-between;padding:13px 0;border-top:1px solid rgba(255,255,255,.05)">
+                  <span style="font-size:13px">Two-factor</span>
+                  <span class="pill off" id="tfPill"><span class="led"></span>Off</span>
+                </div>
+                <button class="btn ghost sm" style="margin-top:14px" id="tfBtn">Enable</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <div class="card-h"><h3>Session</h3></div>
+              <div class="kv">
+                <div>Signed in as</div><div data-auth-name>—</div>
+                <div>Session type</div><div class="mono">Browser session (cleared on close)</div>
+                <div>Password storage</div><div class="mono">PBKDF2-SHA256 · 120,000 iterations</div>
+              </div>
+              <button class="btn ghost sm" style="margin-top:16px" data-logout>Sign out of this device</button>
+            </div>
+          </section>
+
+          <!-- NOTIFICATIONS -->
+          <section class="pane" id="pane-notifications">
+            <div class="page-head">
+              <h1>Notifications</h1>
+              <p>Service messages, security alerts and platform notices.</p>
+            </div>
+            <div class="card">
+              <div class="card-h"><h3>Inbox</h3><button class="btn ghost sm" id="readAll">Mark all read</button></div>
+              <div id="ntList"></div>
+            </div>
+          </section>
+
+          <!-- ACTIVITY -->
+          <section class="pane" id="pane-activity">
+            <div class="page-head">
+              <h1>Activity</h1>
+              <p>Every sign-in, change and export recorded against your profile.</p>
+            </div>
+            <div class="card">
+              <div class="card-h">
+                <h3>Event log</h3>
+                <button class="btn ghost sm" id="exportBtn">Export CSV</button>
+              </div>
+              <table>
+                <thead><tr><th>When</th><th>Event</th><th>Detail</th><th class="num">Reference</th></tr></thead>
+                <tbody id="actBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- SUPPORT -->
+          <section class="pane" id="pane-support">
+            <div class="page-head">
+              <h1>Support</h1>
+              <p>Open a ticket with the compliance and service desk.</p>
+            </div>
+            <div class="grid g2">
+              <div class="card">
+                <div class="card-h"><h3>New ticket</h3></div>
+                <form id="tkForm">
+                  <div class="field">
+                    <label for="tcat">Category</label>
+                    <select id="tcat">
+                      <option>General</option>
+                      <option>Account access</option>
+                      <option>Verification</option>
+                      <option>Banking</option>
+                      <option>Trading</option>
+                      <option>Mining</option>
+                      <option>Security concern</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="tsub">Subject</label><input id="tsub" placeholder="Short summary" maxlength="140"></div>
+                  <div class="field"><label for="tmsg">Message</label><textarea id="tmsg" rows="5" placeholder="Describe the issue" maxlength="4000"></textarea></div>
+                  <button class="btn gold sm" type="submit">Open ticket</button>
+                </form>
+              </div>
+              <div class="card">
+                <div class="card-h"><h3>My tickets</h3></div>
+                <div id="tkList"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROFILE -->
+          <section class="pane" id="pane-profile">
+            <div class="page-head">
+              <h1>Profile</h1>
+              <p>Your details as held on this device.</p>
+            </div>
+            <div class="card">
+              <form id="pfForm">
+                <div class="row" style="gap:10px">
+                  <div class="field" style="flex:1"><label for="pf1">First name</label><input id="pf1"></div>
+                  <div class="field" style="flex:1"><label for="pf2">Last name</label><input id="pf2"></div>
+                </div>
+                <div class="field"><label for="pf3">Phone</label><input id="pf3"></div>
+                <div class="field"><label for="pf4">Country</label><input id="pf4"></div>
+                <div class="field"><label>Email (cannot be changed here)</label><input id="pf5" disabled></div>
+                <button class="btn gold sm" type="submit">Save changes</button>
+              </form>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-h"><h3>Danger zone</h3></div>
+              <p class="dim" style="font-size:12.5px;line-height:1.7;margin:0 0 14px">Deleting your profile removes it from this device. Activity records are retained locally until cleared.</p>
+              <button class="btn ghost sm" id="delBtn" style="border-color:rgba(226,84,90,.4);color:#f3a8ab">Delete profile</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="legal" style="margin-top:0;border-top:0;padding-top:0">
+        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  if (!GP_AUTH.requireAuth()) return;
+  document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+
+  var u = GP_AUTH.currentUser();
+  var full = u.firstName + ' ' + u.lastName;
+
+  document.getElementById('greet').textContent = 'Welcome, ' + u.firstName;
+  document.getElementById('emailLine').textContent = u.email;
+  document.getElementById('avatar').textContent = (u.firstName[0]||'') + (u.lastName[0]||'');
+  document.getElementById('kycTier').textContent = 'Tier 0 — profile only';
+
+  function kycLabel(){
+    return u.kyc === 'verified' ? 'Verified' : (u.kyc === 'pending' ? 'Pending' : 'Unverified');
+  }
+  document.getElementById('kycTag').textContent = kycLabel();
+  document.getElementById('kycPill').innerHTML = '<span class="led"></span>' + kycLabel();
+  document.getElementById('kycPill2').innerHTML = '<span class="led"></span>' + kycLabel();
+
+  // completion checklist
+  var items = [
+    ['Profile created', true],
+    ['Contact details added', !!(u.phone && u.country)],
+    ['Identity verified', u.kyc === 'verified'],
+    ['Two-factor enabled', !!u.twoFactor],
+    ['Banking core connected', false]
+  ];
+  var done = items.filter(function(i){return i[1]}).length;
+  document.getElementById('completion').textContent = Math.round(done/items.length*100) + '%';
+  document.getElementById('steps').innerHTML = items.map(function(i,ix){
+    return '<div class="step"><div class="n">' + (i[1] ? '✓' : (ix+1)) + '</div>' +
+      '<div><h5>' + i[0] + '</h5><p>' + (i[1] ? 'Complete' : 'Pending') + '</p></div>' +
+      '<span class="pill ' + (i[1] ? 'live' : 'off') + '"><span class="led"></span>' + (i[1] ? 'Done' : 'Open') + '</span></div>';
+  }).join('');
+
+  // tabs
+  function show(tab){
+    document.querySelectorAll('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + tab); });
+    document.querySelectorAll('.side a[data-tab]').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-tab') === tab); });
+    if (location.hash !== '#' + tab) history.replaceState(null,'','#'+tab);
+    if (tab === 'notifications') renderNotifications();
+    if (tab === 'activity') renderActivity();
+    if (tab === 'support') renderTickets();
+    if (tab === 'profile') fillProfile();
+  }
+  document.querySelectorAll('.side a[data-tab]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(a.getAttribute('data-tab')); });
+  });
+  var start = (location.hash || '#overview').slice(1);
+  show(document.getElementById('pane-' + start) ? start : 'overview');
+
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '#overview').slice(1);
+    if (document.getElementById('pane-' + h)) show(h);
+  });
+
+  // notifications
+  function renderNotifications(){
+    var list = (GP_AUTH.currentUser().notifications || []);
+    var el = document.getElementById('ntList');
+    if (!list.length) {
+      el.innerHTML = '<div class="empty"><div class="ic">◔</div><h4>No notifications</h4><p>Service and security messages appear here.</p></div>';
+      return;
+    }
+    el.innerHTML = list.map(function(n){
+      var d = new Date(n.at);
+      return '<div class="nt ' + (n.read ? '' : 'unread') + '"><div class="dot"></div>' +
+        '<div><h5>' + n.title + '</h5><p>' + (n.body||'') + '</p></div>' +
+        '<div class="t">' + d.toLocaleDateString() + '</div></div>';
+    }).join('');
+    document.getElementById('ntTag').textContent = GP_AUTH.unreadCount() || '';
+  }
+  document.getElementById('readAll').addEventListener('click', function(){
+    GP_AUTH.markAllRead(); renderNotifications(); GP.toast('All notifications marked read');
+  });
+
+  // activity
+  function renderActivity(){
+    var rows = GP_AUTH.myActivity(200);
+    var body = document.getElementById('actBody');
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="4" class="center mute" style="padding:30px 0">No activity recorded yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function(a){
+      var d = new Date(a.at);
+      return '<tr><td class="mute" style="font-size:12px">' + d.toLocaleString() + '</td>' +
+        '<td>' + a.type + '</td><td class="mute">' + (a.detail||'—') + '</td>' +
+        '<td class="num mono mute" style="font-size:11px">' + a.id + '</td></tr>';
+    }).join('');
+  }
+  document.getElementById('exportBtn').addEventListener('click', function(){
+    GP_AUTH.exportStatement(); GP.toast('Statement exported'); renderActivity();
+  });
+
+  // support
+  function renderTickets(){
+    var list = GP_AUTH.myTickets();
+    var el = document.getElementById('tkList');
+    if (!list.length) {
+      el.innerHTML = '<div class="empty"><div class="ic">✉</div><h4>No tickets</h4><p>Open a ticket and it appears here with a reference.</p></div>';
+      return;
+    }
+    el.innerHTML = list.map(function(t){
+      return '<div class="nt"><div class="dot"></div><div><h5>' + t.subject + '</h5>' +
+        '<p>' + t.category + ' · ' + t.status + '</p></div>' +
+        '<div class="t mono" style="font-size:10px">' + t.id + '</div></div>';
+    }).join('');
+  }
+  document.getElementById('tkForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var t = GP_AUTH.openTicket(
+      document.getElementById('tsub').value,
+      document.getElementById('tmsg').value,
+      document.getElementById('tcat').value
+    );
+    this.reset(); renderTickets();
+    GP.toast('Ticket ' + t.id + ' opened');
+  });
+
+  // profile
+  function fillProfile(){
+    var c = GP_AUTH.currentUser();
+    document.getElementById('pf1').value = c.firstName;
+    document.getElementById('pf2').value = c.lastName;
+    document.getElementById('pf3').value = c.phone || '';
+    document.getElementById('pf4').value = c.country || '';
+    document.getElementById('pf5').value = c.email;
+  }
+  document.getElementById('pfForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    GP_AUTH.updateProfile({
+      firstName: document.getElementById('pf1').value,
+      lastName: document.getElementById('pf2').value,
+      phone: document.getElementById('pf3').value,
+      country: document.getElementById('pf4').value
+    });
+    GP.toast('Profile saved'); GP_AUTH.initNav();
+  });
+  document.getElementById('delBtn').addEventListener('click', function(){
+    GP.modal('Delete this profile?',
+      'This removes the profile from this device. It cannot be undone. Activity records remain until cleared.',
+      '<button class="btn gold sm" id="delYes">Delete</button>');
+    setTimeout(function(){
+      var y = document.getElementById('delYes');
+      if (y) y.onclick = function(){
+        var s = JSON.parse(localStorage.getItem('gp.identity.v1') || '{"users":[]}');
+        s.users = s.users.filter(function(x){ return x.id !== u.id; });
+        localStorage.setItem('gp.identity.v1', JSON.stringify(s));
+        sessionStorage.removeItem('gp.session.v1');
+        location.href = 'index.html';
+      };
+    }, 40);
+  });
+
+  // security
+  document.getElementById('pwForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    GP_AUTH.changePassword(
+      document.getElementById('cur').value,
+      document.getElementById('np').value,
+      document.getElementById('npc').value
+    ).then(function(r){
+      if (!r.ok) return GP.toast(r.error);
+      this.reset && this.reset();
+      document.getElementById('cur').value = '';
+      document.getElementById('np').value = '';
+      document.getElementById('npc').value = '';
+      GP.toast('Password updated');
+    }.bind(this));
+  });
+
+  var tfOn = !!u.twoFactor;
+  function paintTf(){
+    document.getElementById('tfPill').innerHTML = '<span class="led"></span>' + (tfOn ? 'On' : 'Off');
+    document.getElementById('tfPill').className = 'pill ' + (tfOn ? 'live' : 'off');
+    document.getElementById('tfBtn').textContent = tfOn ? 'Disable' : 'Enable';
+  }
+  paintTf();
+  document.getElementById('tfBtn').addEventListener('click', function(){
+    tfOn = !tfOn;
+    GP_AUTH.toggleTwoFactor(tfOn);
+    paintTf();
+    GP.toast(tfOn ? 'Two-factor preference saved — authenticator binding needs the backend' : 'Two-factor disabled');
+  });
+
+  document.getElementById('kycBtn').addEventListener('click', function(){
+    GP_AUTH.notify('Verification', 'You will be notified when identity verification opens.', 'info');
+    GP.toast('You will be notified');
+  });
+})();
+</script>
+</body>
+</html>

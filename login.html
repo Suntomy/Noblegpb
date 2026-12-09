@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim — Sign in</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+  .auth-left{
+    position:relative;padding:56px;display:flex;flex-direction:column;justify-content:space-between;
+    background:linear-gradient(160deg,#0a1f38,#050d1a 70%);border-right:1px solid var(--line);
+    overflow:hidden;
+  }
+  .auth-left::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(217,173,80,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(217,173,80,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 30% 40%,#000,transparent 75%);
+  }
+  .auth-left > *{position:relative;z-index:2}
+  .auth-left h1{font-size:clamp(28px,3.4vw,42px);font-weight:300;line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+  .auth-left h1 strong{font-weight:700}
+  .auth-left p{font-size:14px;color:var(--ink-dim);line-height:1.8;max-width:420px;margin:0}
+  .auth-points{margin-top:34px;display:grid;gap:14px;max-width:420px}
+  .auth-points div{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:12.5px;color:var(--ink-dim);line-height:1.6}
+  .auth-points b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+  .auth-points .tick{color:var(--gold-500);font-size:12px}
+  .auth-right{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+  .auth-card{width:100%;max-width:430px}
+  .auth-tabs{display:flex;gap:6px;margin-bottom:26px;background:rgba(255,255,255,.04);padding:5px;border-radius:10px}
+  .auth-tabs button{
+    flex:1;padding:10px;border:0;background:none;color:var(--ink-dim);border-radius:7px;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s;
+  }
+  .auth-tabs button.on{background:rgba(217,173,80,.15);color:var(--gold-400)}
+  .auth-card h2{margin:0 0 6px;font-size:22px;font-weight:600}
+  .auth-card .sub{margin:0 0 24px;font-size:13px;color:var(--ink-mute);line-height:1.6}
+  .err{
+    background:rgba(226,84,90,.1);border:1px solid rgba(226,84,90,.35);color:#f3a8ab;
+    padding:11px 14px;border-radius:8px;font-size:12.5px;margin-bottom:16px;display:none;
+  }
+  .err.show{display:block}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--ink-dim);line-height:1.6;margin-bottom:18px}
+  .check input{width:16px;height:16px;flex:0 0 auto;margin-top:2px}
+  .alt{margin-top:20px;font-size:12px;color:var(--ink-mute);text-align:center}
+  .alt a{color:var(--gold-400)}
+  @media(max-width:900px){.auth-wrap{grid-template-columns:1fr}.auth-left{display:none}}
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+
+  <aside class="auth-left">
+    <div class="row" style="gap:12px">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div>
+        <div style="font-size:12px;letter-spacing:.3em;color:var(--gold-400);font-weight:600">GLOBAL PILGRIM</div>
+        <div style="font-size:9.5px;letter-spacing:.2em;color:var(--ink-mute);text-transform:uppercase">Bank · Trading · Mining</div>
+      </div>
+    </div>
+
+    <div>
+      <h1>One identity.<br><strong>Three institutions.</strong></h1>
+      <p>A single verified profile gives you access to banking, the trading terminal and mining operations — with one security posture across all of them.</p>
+
+      <div class="auth-points">
+        <div><span class="tick">◆</span><div><b>Passwords hashed, never stored</b>PBKDF2-SHA256 with 120,000 iterations and a per-user salt.</div></div>
+        <div><span class="tick">◆</span><div><b>Verification before funds</b>No financial service is enabled until identity verification is complete.</div></div>
+        <div><span class="tick">◆</span><div><b>Full activity trail</b>Every sign-in, change and export is recorded against your profile.</div></div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;color:var(--ink-mute);line-height:1.8">
+      © <span class="yr"></span> Global Pilgrim Group<br>
+      Owner: Olawale Abdul-Ganiyu Adeshina
+    </div>
+  </aside>
+
+  <main class="auth-right">
+    <div class="auth-card">
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="on">Sign in</button>
+        <button id="tabReg">Create profile</button>
+      </div>
+
+      <div class="err" id="err"></div>
+
+      <!-- login -->
+      <div id="paneLogin">
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in to your Global Pilgrim profile.</p>
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="lemail">Email</label>
+            <input id="lemail" type="email" autocomplete="username" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="lpass">Password</label>
+            <input id="lpass" type="password" autocomplete="current-password" placeholder="Your password" required>
+          </div>
+          <button class="btn gold" type="submit" style="width:100%">Sign in</button>
+        </form>
+        <p class="alt">No profile yet? <a href="#" id="toReg">Create one</a></p>
+      </div>
+
+      <!-- register -->
+      <div id="paneReg" class="hide">
+        <h2>Create your profile</h2>
+        <p class="sub">Takes a minute. Verification comes after.</p>
+        <form id="regForm" autocomplete="on">
+          <div class="row" style="gap:10px">
+            <div class="field" style="flex:1">
+              <label for="rfirst">First name</label>
+              <input id="rfirst" autocomplete="given-name" placeholder="Olawale" required>
+            </div>
+            <div class="field" style="flex:1">
+              <label for="rlast">Last name</label>
+              <input id="rlast" autocomplete="family-name" placeholder="Adeshina" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="remail">Email</label>
+            <input id="remail" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="rphone">Phone</label>
+            <input id="rphone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000">
+          </div>
+          <div class="field">
+            <label for="rcountry">Country</label>
+            <select id="rcountry">
+              <option>Nigeria</option>
+              <option>Ghana</option>
+              <option>Kenya</option>
+              <option>United Kingdom</option>
+              <option>United States</option>
+              <option>United Arab Emirates</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rpass">Password</label>
+            <input id="rpass" type="password" autocomplete="new-password" placeholder="Min. 10 chars, 1 uppercase, 1 number" required>
+          </div>
+          <div class="field">
+            <label for="rconfirm">Confirm password</label>
+            <input id="rconfirm" type="password" autocomplete="new-password" placeholder="Repeat password" required>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="rconsent">
+            <span>I accept the <a href="regulatory.html#terms" style="color:#d9ad50">terms of use</a> and <a href="regulatory.html#privacy" style="color:#d9ad50">privacy notice</a>, and I understand that no financial service is active until the relevant licence and verification are in place.</span>
+          </label>
+          <button class="btn gold" type="submit" style="width:100%">Create profile</button>
+        </form>
+        <p class="alt">Already registered? <a href="#" id="toLogin">Sign in</a></p>
+      </div>
+
+      <p style="font-size:10.5px;color:#55687f;line-height:1.7;margin-top:24px;text-align:center">
+        This profile is stored on your device for platform access. It holds no money and is not a bank account.
+      </p>
+
+    </div>
+  </main>
+</div>
+
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+
+  var err = document.getElementById('err');
+  function showErr(m){ err.textContent = m; err.classList.add('show'); }
+  function clearErr(){ err.classList.remove('show'); }
+
+  var paneLogin = document.getElementById('paneLogin');
+  var paneReg = document.getElementById('paneReg');
+  var tabLogin = document.getElementById('tabLogin');
+  var tabReg = document.getElementById('tabReg');
+
+  function mode(which){
+    var login = which === 'login';
+    paneLogin.classList.toggle('hide', !login);
+    paneReg.classList.toggle('hide', login);
+    tabLogin.classList.toggle('on', login);
+    tabReg.classList.toggle('on', !login);
+    clearErr();
+  }
+  tabLogin.onclick = function(){ mode('login'); };
+  tabReg.onclick = function(){ mode('reg'); };
+  document.getElementById('toReg').onclick = function(e){ e.preventDefault(); mode('reg'); };
+  document.getElementById('toLogin').onclick = function(e){ e.preventDefault(); mode('login'); };
+
+  var next = new URLSearchParams(location.search).get('next') || 'account.html';
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault(); clearErr();
+    var btn = this.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Verifying…';
+    GP_AUTH.login(document.getElementById('lemail').value, document.getElementById('lpass').value)
+      .then(function(r){
+        btn.disabled = false; btn.textContent = 'Sign in';
+        if (!r.ok) return showErr(r.error);
+        location.href = next;
+      });
+  });
+
+  document.getElementById('regForm').addEventListener('submit', function(e){
+    e.preventDefault(); clearErr();
+    var btn = this.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Securing…';
+    GP_AUTH.register({
+      firstName: document.getElementById('rfirst').value,
+      lastName: document.getElementById('rlast').value,
+      email: document.getElementById('remail').value,
+      phone: document.getElementById('rphone').value,
+      country: document.getElementById('rcountry').value,
+      password: document.getElementById('rpass').value,
+      confirm: document.getElementById('rconfirm').value,
+      consent: document.getElementById('rconsent').checked
+    }).then(function(r){
+      btn.disabled = false; btn.textContent = 'Create profile';
+      if (!r.ok) return showErr(r.error);
+      location.href = next;
+    });
+  });
+})();
+</script>
+</body>
+</html>

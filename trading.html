@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim Trading — Terminal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="trading" data-gate="on">
+
+<div class="shell">
+
+  <div class="topbar">
+    <div class="brandline">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div>
+        <div class="nm">GLOBAL PILGRIM</div>
+        <div class="dv">Trading</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Cover</a>
+      <a href="bank.html">Banking</a>
+      <a href="trading.html" class="on">Trading</a>
+      <a href="mining.html">Mining</a>
+      <a href="regulatory.html">Regulatory</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="login.html">Sign in</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="right">
+      <span class="pill off" id="feedStatus"><span class="led"></span>Feed not connected</span>
+      <span class="pill" id="integrity">build</span>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="wrap">
+
+      <div class="page-head">
+        <h1>Trading terminal</h1>
+        <p>Multi-asset execution interface for equities, FX, commodities and digital assets. Market data, order matching and settlement are provided by the trading gateway.</p>
+      </div>
+
+      <div class="reg-strip">
+        <span class="ic">▲</span>
+        <div>
+          <b>Regulatory disclosure.</b> Dealing in securities and operating a market require registration with the Securities and Exchange Commission, Nigeria, and exchange membership where applicable.
+          Licence: <span data-lic="trading.licenceNumber"></span> · status <span data-lic-status="trading.status"></span>.
+          <a href="regulatory.html">Full regulatory statement →</a>
+        </div>
+      </div>
+
+      <div class="grid g-2-1">
+
+        <!-- chart -->
+        <div class="card">
+          <div class="card-h">
+            <div class="row" style="gap:16px">
+              <h3 style="margin:0">GPX / NGN</h3>
+              <span class="tiny">Composite index</span>
+            </div>
+            <div class="row" style="gap:14px">
+              <span class="mono" id="lastPrice" style="font-size:19px;font-weight:600">—</span>
+              <span id="priceChange" class="d mute" style="font-size:12px">—</span>
+            </div>
+          </div>
+          <div class="chartbox"><canvas id="priceChart"></canvas></div>
+          <div class="chart-legend">
+            <span><i style="background:#e8c87a"></i>Structure preview</span>
+            <span class="mute">Not live market data — connect a gateway to stream real prices.</span>
+          </div>
+        </div>
+
+        <!-- order ticket -->
+        <div class="card">
+          <div class="card-h"><h3>Order ticket</h3></div>
+          <form id="orderTicket" autocomplete="off">
+            <div class="field">
+              <label for="side">Side</label>
+              <select id="side">
+                <option>Buy</option>
+                <option>Sell</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sym">Instrument</label>
+              <select id="sym">
+                <option>GPX / NGN — Composite</option>
+                <option>USD / NGN — Spot</option>
+                <option>XAU / USD — Gold</option>
+                <option>BTC / USD — Digital asset</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="otype">Order type</label>
+              <select id="otype">
+                <option>Limit</option>
+                <option>Market</option>
+                <option>Stop</option>
+              </select>
+            </div>
+            <div class="row" style="gap:10px">
+              <div class="field" style="flex:1">
+                <label for="qty">Quantity</label>
+                <input id="qty" inputmode="decimal" placeholder="0">
+              </div>
+              <div class="field" style="flex:1">
+                <label for="px">Price</label>
+                <input id="px" inputmode="decimal" placeholder="0.00">
+              </div>
+            </div>
+            <div class="field">
+              <label for="tif">Time in force</label>
+              <select id="tif">
+                <option>Day</option>
+                <option>IOC</option>
+                <option>GTC</option>
+              </select>
+            </div>
+            <button class="btn gold" type="submit" style="width:100%">Submit order</button>
+            <p class="tiny" style="margin-top:12px;line-height:1.7">
+              Orders are validated, risk-checked and matched server-side. The browser never holds balances or settlement authority.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid g-1-2" style="margin-top:16px">
+
+        <!-- order book -->
+        <div class="card">
+          <div class="card-h"><h3>Order book</h3></div>
+          <div id="orderBook"></div>
+        </div>
+
+        <!-- positions -->
+        <div class="card">
+          <div class="card-h">
+            <h3>Positions &amp; orders</h3>
+            <span class="tiny">Session</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Instrument</th>
+                <th>Side</th>
+                <th class="num">Qty</th>
+                <th class="num">Avg price</th>
+                <th class="num">P&amp;L</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="5" class="center mute" style="padding:34px 0;font-size:12.5px">
+                  No open positions. Positions appear once the trading gateway is connected and orders are filled.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- markets -->
+      <div class="card" style="margin-top:16px">
+        <div class="card-h"><h3>Markets</h3><span class="tiny">Awaiting price feed</span></div>
+        <table>
+          <thead>
+            <tr><th>Instrument</th><th>Class</th><th class="num">Bid</th><th class="num">Ask</th><th class="num">Change</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GPX / NGN</td><td class="mute">Index</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+            <tr><td>USD / NGN</td><td class="mute">FX</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+            <tr><td>XAU / USD</td><td class="mute">Commodity</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+            <tr><td>BTC / USD</td><td class="mute">Digital asset</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div style="letter-spacing:.24em;color:#d9ad50;font-size:12px;margin-bottom:10px">GLOBAL PILGRIM</div>
+          <p class="mute" style="font-size:11.5px;line-height:1.8;margin:0;max-width:300px">
+            A Global Pilgrim Group institution, in association with Adegan Global Enterprise.
+          </p>
+        </div>
+        <div>
+          <h5>Divisions</h5>
+          <a href="bank.html">Banking</a>
+          <a href="trading.html">Trading</a>
+          <a href="mining.html">Mining</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="regulatory.html">Regulatory</a>
+          <a href="regulatory.html#terms">Terms</a>
+          <a href="regulatory.html#privacy">Privacy</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="regulatory.html#contact">Compliance desk</a>
+          <a href="regulatory.html#contact">Media</a>
+        </div>
+      </div>
+      <div class="legal">
+        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
+        Trading involves risk of loss. Nothing here is investment advice or an offer of securities.
+        Services are provided only where the relevant licence is held and disclosed on the Regulatory page.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>

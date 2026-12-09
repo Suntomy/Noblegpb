@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<title>Global Pilgrim — Owner access</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  .auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+  .auth-left{
+    position:relative;padding:56px;display:flex;flex-direction:column;justify-content:space-between;
+    background:linear-gradient(160deg,#0a1f38,#050d1a 70%);border-right:1px solid var(--line);
+    overflow:hidden;
+  }
+  .auth-left::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(217,173,80,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(217,173,80,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 30% 40%,#000,transparent 75%);
+  }
+  .auth-left > *{position:relative;z-index:2}
+  .auth-left h1{font-size:clamp(28px,3.4vw,42px);font-weight:300;line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+  .auth-left h1 strong{font-weight:700}
+  .auth-left p{font-size:14px;color:var(--ink-dim);line-height:1.8;max-width:420px;margin:0}
+  .auth-points{margin-top:34px;display:grid;gap:14px;max-width:420px}
+  .auth-points div{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:12.5px;color:var(--ink-dim);line-height:1.6}
+  .auth-points b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+  .auth-points .tick{color:var(--gold-500);font-size:12px}
+  .auth-right{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+  .auth-card{width:100%;max-width:440px}
+  .auth-card h2{margin:0 0 6px;font-size:22px;font-weight:600}
+  .auth-card .sub{margin:0 0 24px;font-size:13px;color:var(--ink-mute);line-height:1.65}
+  .err{
+    background:rgba(226,84,90,.1);border:1px solid rgba(226,84,90,.35);color:#f3a8ab;
+    padding:11px 14px;border-radius:8px;font-size:12.5px;margin-bottom:16px;display:none;
+  }
+  .err.show{display:block}
+  .ok{
+    background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);color:#8ff0c4;
+    padding:11px 14px;border-radius:8px;font-size:12.5px;margin-bottom:16px;display:none;
+  }
+  .ok.show{display:block}
+  .alt{margin-top:20px;font-size:12px;color:var(--ink-mute);text-align:center}
+  .alt a{color:var(--gold-400)}
+  .owner-card{
+    border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:22px;
+    background:rgba(255,255,255,.02);font-size:12.5px;line-height:1.9;color:var(--ink-dim);
+  }
+  .owner-card b{color:var(--ink);font-weight:600}
+  .owner-card .mono{font-family:var(--font-mono);color:var(--gold-300);letter-spacing:.04em}
+  .strength{height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin:8px 0 0;overflow:hidden}
+  .strength span{display:block;height:100%;width:0;transition:width .25s,background .25s;background:var(--down)}
+  .hint{font-size:11.5px;color:var(--ink-4);margin-top:7px;line-height:1.6}
+  .warnbox{
+    border:1px solid rgba(245,165,36,.35);background:rgba(245,165,36,.07);
+    border-radius:10px;padding:13px 15px;font-size:12px;line-height:1.7;color:#f3cf94;margin-bottom:20px;
+  }
+  .warnbox b{color:var(--warn)}
+  @media(max-width:900px){.auth-wrap{grid-template-columns:1fr}.auth-left{display:none}}
+</style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <aside class="auth-left">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:44px">
+        <i class="fas fa-shield-halved" style="color:var(--gold-500);font-size:22px"></i>
+        <div style="font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)">Global Pilgrim</div>
+      </div>
+      <h1>Owner<br><strong>access</strong></h1>
+      <p>This is the control room for the platform: user approvals, balance adjustments, the trade book, the payment queue and the system event stream.</p>
+      <div class="auth-points">
+        <div><span class="tick">◆</span><div><b>No default password exists</b>The owner account ships unclaimed. You set the password here, once, on first run.</div></div>
+        <div><span class="tick">◆</span><div><b>Hashed, not stored</b>Credentials are held locally. Nothing is transmitted to a third party.</div></div>
+        <div><span class="tick">◆</span><div><b>Browser-local only</b>This gate runs in your browser. A production deployment must enforce it on a server.</div></div>
+      </div>
+    </div>
+    <div style="font-size:11.5px;color:var(--ink-4);line-height:1.8">
+      © <span id="yr"></span> Global Pilgrim Group<br>
+      Owner: Olawale Abdul-Ganiyu Adeshina
+    </div>
+  </aside>
+
+  <main class="auth-right">
+    <div class="auth-card">
+
+      <div id="msgErr" class="err"></div>
+      <div id="msgOk" class="ok"></div>
+
+      <!-- STEP 1: claim -->
+      <section id="paneClaim" style="display:none">
+        <h2>Claim the owner account</h2>
+        <p class="sub">The owner account exists but has no password yet. Set one now — this is the only time it can be claimed.</p>
+
+        <div class="owner-card">
+          <div><b>Account</b> &nbsp; <span class="mono">0022345678</span></div>
+          <div><b>Email</b> &nbsp; <span class="mono">adeganglobal@gmail.com</span></div>
+          <div><b>Role</b> &nbsp; <span class="mono">ADMIN</span></div>
+        </div>
+
+        <div class="warnbox">
+          <b>Write this password down.</b> It is stored as a one-way hash in this browser. If you clear your browser data or open the site on another device, the hash is gone and the password cannot be recovered — you would have to reset the local database.
+        </div>
+
+        <form id="claimForm" autocomplete="off">
+          <div class="field" style="margin-bottom:14px">
+            <label for="cpass">New owner password</label>
+            <input id="cpass" type="password" autocomplete="new-password" placeholder="At least 10 characters" required>
+            <div class="strength"><span id="strengthBar"></span></div>
+            <div class="hint">Minimum 10 characters. Mix upper and lower case, a number and a symbol.</div>
+          </div>
+          <div class="field" style="margin-bottom:18px">
+            <label for="cconfirm">Repeat password</label>
+            <input id="cconfirm" type="password" autocomplete="new-password" placeholder="Repeat it exactly" required>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%" id="claimBtn">
+            <i class="fas fa-lock"></i> Claim account &amp; sign in
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP 2: sign in -->
+      <section id="paneLogin" style="display:none">
+        <h2>Owner sign in</h2>
+        <p class="sub">Enter the owner password you set on first run.</p>
+
+        <div class="owner-card">
+          <div><b>Account</b> &nbsp; <span class="mono">0022345678</span></div>
+          <div><b>Email</b> &nbsp; <span class="mono">adeganglobal@gmail.com</span></div>
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="field" style="margin-bottom:14px">
+            <label for="lpass">Owner password</label>
+            <input id="lpass" type="password" autocomplete="current-password" placeholder="Your password" required>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%" id="loginBtn">
+            <i class="fas fa-arrow-right-to-bracket"></i> Sign in
+          </button>
+        </form>
+
+        <p class="alt">
+          <a href="#" id="forgot">Forgotten the password?</a>
+        </p>
+      </section>
+
+      <p class="alt" style="margin-top:26px">
+        <a href="indexss.html"><i class="fas fa-arrow-left"></i> Back to the portal</a>
+      </p>
+
+    </div>
+  </main>
+</div>
+
+<script src="backend.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var paneClaim = document.getElementById('paneClaim');
+  var paneLogin = document.getElementById('paneLogin');
+  var msgErr   = document.getElementById('msgErr');
+  var msgOk    = document.getElementById('msgOk');
+
+  function err(t) { msgOk.classList.remove('show'); msgErr.textContent = t; msgErr.classList.add('show'); }
+  function ok(t)  { msgErr.classList.remove('show'); msgOk.textContent = t; msgOk.classList.add('show'); }
+  function clearMsg() { msgErr.classList.remove('show'); msgOk.classList.remove('show'); }
+
+  /* Decide which pane to show based on whether the owner is claimed. */
+  function route() {
+    var needsSetup = true;
+    try { needsSetup = GPTBackend.ownerNeedsSetup(); } catch (e) { needsSetup = true; }
+    paneClaim.style.display = needsSetup ? '' : 'none';
+    paneLogin.style.display = needsSetup ? 'none' : '';
+    if (!needsSetup) setTimeout(function () {
+      var el = document.getElementById('lpass');
+      if (el) el.focus();
+    }, 80);
+    else setTimeout(function () {
+      var el = document.getElementById('cpass');
+      if (el) el.focus();
+    }, 80);
+  }
+
+  /* Password strength meter. */
+  var bar = document.getElementById('strengthBar');
+  document.getElementById('cpass').addEventListener('input', function () {
+    var v = this.value, score = 0;
+    if (v.length >= 10) score++;
+    if (v.length >= 14) score++;
+    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+    if (/\d/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    var pct = Math.min(100, score * 20);
+    bar.style.width = pct + '%';
+    bar.style.background = pct < 40 ? 'var(--down)' : pct < 80 ? 'var(--warn)' : 'var(--up)';
+  });
+
+  /* Claim. */
+  document.getElementById('claimForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearMsg();
+    var p1 = document.getElementById('cpass').value;
+    var p2 = document.getElementById('cconfirm').value;
+    if (p1 !== p2) return err('The two passwords do not match.');
+    if (p1.length < 10) return err('Use at least 10 characters.');
+
+    var btn = document.getElementById('claimBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Claiming…';
+
+    var r;
+    try { r = GPTBackend.claimOwner(p1); }
+    catch (ex) { r = { success: false, message: 'Could not claim: ' + ex.message }; }
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-lock"></i> Claim account &amp; sign in';
+
+    if (!r || !r.success) return err((r && r.message) || 'Claim failed.');
+
+    /* Immediately sign in with the password just set. */
+    var a = GPTBackend.authenticateByAccountNumber('0022345678', p1);
+    if (a && a.success) {
+      localStorage.setItem('gpt_session', JSON.stringify(a.user));
+      ok('Owner account claimed. Opening the console…');
+      setTimeout(function () { location.href = 'admin.html'; }, 700);
+    } else {
+      ok('Owner account claimed. Please sign in.');
+      route();
+    }
+  });
+
+  /* Sign in. */
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearMsg();
+    var p = document.getElementById('lpass').value;
+    var btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying…';
+
+    var r = GPTBackend.authenticateByAccountNumber('0022345678', p);
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i> Sign in';
+
+    if (!r || !r.success) return err('Incorrect password.');
+
+    if (r.user.role !== 'admin') return err('That account does not hold admin rights.');
+
+    localStorage.setItem('gpt_session', JSON.stringify(r.user));
+    ok('Signed in. Opening the console…');
+    setTimeout(function () { location.href = 'admin.html'; }, 500);
+  });
+
+  /* Forgotten password — honest, because there is no email server. */
+  document.getElementById('forgot').addEventListener('click', function (e) {
+    e.preventDefault();
+    err('There is no password reset: no email server is connected, and the password is stored as a one-way hash. To recover access, clear this site\u2019s browser data (localStorage) and reload — the owner account returns to unclaimed and you can set a new password. That also erases the local ledger, so only do it if you accept losing the local records.');
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>

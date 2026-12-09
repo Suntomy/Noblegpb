@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim Mining — Operations</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="mining" data-gate="on">
+
+<div class="shell">
+
+  <div class="topbar">
+    <div class="brandline">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div>
+        <div class="nm">GLOBAL PILGRIM</div>
+        <div class="dv">Mining</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Cover</a>
+      <a href="bank.html">Banking</a>
+      <a href="trading.html">Trading</a>
+      <a href="mining.html" class="on">Mining</a>
+      <a href="regulatory.html">Regulatory</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="login.html">Sign in</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="right">
+      <span class="pill off" id="feedStatus"><span class="led"></span>Feed not connected</span>
+      <span class="pill" id="integrity">build</span>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="wrap">
+
+      <div class="page-head">
+        <h1>Mining operations</h1>
+        <p>Production telemetry, site compliance and offtake settlement for mineral extraction. Operational data is supplied by the site telemetry API.</p>
+      </div>
+
+      <div class="reg-strip">
+        <span class="ic">▲</span>
+        <div>
+          <b>Regulatory disclosure.</b> Mineral extraction requires a title issued by the Nigerian Mining Cadastre Office under the Minerals and Mining Act. Any investment product linked to production is additionally a regulated collective investment scheme.
+          Title: <span data-lic="mining.licenceNumber"></span> · status <span data-lic-status="mining.status"></span>.
+          <a href="regulatory.html">Full regulatory statement →</a>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="card metric">
+          <div class="k">Monthly output</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting telemetry</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Active sites</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting telemetry</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Recovery rate</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting telemetry</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Compliance</div>
+          <div class="v" style="font-size:19px">Under review</div>
+          <div class="d">Title &amp; environmental status</div>
+        </div>
+      </div>
+
+      <div class="grid g-2-1">
+
+        <div class="card">
+          <div class="card-h">
+            <h3>Production trend</h3>
+            <span class="tiny">Structure preview</span>
+          </div>
+          <div class="chartbox" style="height:260px"><canvas id="hashChart"></canvas></div>
+          <div class="chart-legend">
+            <span><i style="background:#e8c87a"></i>Indexed output</span>
+            <span class="mute">Illustrative axis only — not reported production.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Payout request</h3></div>
+          <form id="payoutForm" autocomplete="off">
+            <div class="field">
+              <label for="site">Site</label>
+              <select id="site">
+                <option>Select site</option>
+                <option>Site A — Solid minerals</option>
+                <option>Site B — Precious metals</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wallet">Settlement account</label>
+              <input id="wallet" placeholder="Bank account or wallet reference">
+            </div>
+            <div class="field">
+              <label for="pamt">Amount</label>
+              <input id="pamt" inputmode="decimal" placeholder="0.00">
+            </div>
+            <button class="btn gold" type="submit" style="width:100%">Request payout</button>
+            <p class="tiny" style="margin-top:12px;line-height:1.7">
+              Payout eligibility, title verification and wallet binding are checked server-side.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-h"><h3>Sites</h3><span class="tiny">Awaiting telemetry</span></div>
+        <table>
+          <thead>
+            <tr><th>Site</th><th>Commodity</th><th>Title</th><th class="num">Output</th><th class="num">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Site A</td><td class="mute">Solid minerals</td><td class="mono mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+            <tr><td>Site B</td><td class="mute">Precious metals</td><td class="mono mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div style="letter-spacing:.24em;color:#d9ad50;font-size:12px;margin-bottom:10px">GLOBAL PILGRIM</div>
+          <p class="mute" style="font-size:11.5px;line-height:1.8;margin:0;max-width:300px">
+            A Global Pilgrim Group institution, in association with Adegan Global Enterprise.
+          </p>
+        </div>
+        <div>
+          <h5>Divisions</h5>
+          <a href="bank.html">Banking</a>
+          <a href="trading.html">Trading</a>
+          <a href="mining.html">Mining</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="regulatory.html">Regulatory</a>
+          <a href="regulatory.html#terms">Terms</a>
+          <a href="regulatory.html#privacy">Privacy</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="regulatory.html#contact">Compliance desk</a>
+          <a href="regulatory.html#contact">Media</a>
+        </div>
+      </div>
+      <div class="legal">
+        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
+        Nothing here constitutes an offer of investment or a solicitation of funds.
+        Services are provided only where the relevant licence is held and disclosed on the Regulatory page.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>

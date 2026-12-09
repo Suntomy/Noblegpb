@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b14">
+<meta name="description" content="Global Pilgrim — one platform for trading, banking and mining operations.">
+<title>Global Pilgrim — Platform Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+    /* Portal-specific: page directory grid */
+    .portal-hero {
+        padding: calc(var(--nav-h) + 72px) 0 40px;
+        text-align: center;
+    }
+    .portal-hero h1 { margin: 14px 0 16px; }
+    .portal-hero p { max-width: 620px; margin: 0 auto; color: var(--ink-2); }
+    .portal-hero .eyebrow { justify-content: center; }
+
+    .portal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 18px;
+        padding-bottom: 80px;
+    }
+
+    .portal-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 24px;
+        border-radius: var(--r-lg);
+        background: var(--panel);
+        border: 1px solid var(--line-soft);
+        text-decoration: none;
+        color: inherit;
+        transition: transform var(--fast), border-color var(--fast), box-shadow var(--fast);
+        overflow: hidden;
+    }
+    .portal-card::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-glow), transparent);
+        opacity: 0;
+        transition: opacity var(--fast);
+    }
+    .portal-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--line);
+        box-shadow: var(--sh-lg);
+    }
+    .portal-card:hover::after { opacity: 1; }
+
+    .portal-card .pc-icon {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--r-md);
+        background: rgba(212,175,95,.1);
+        border: 1px solid var(--line);
+        color: var(--gold-400);
+        font-size: 1.05rem;
+    }
+    .portal-card h3 {
+        font-family: var(--font-sans);
+        font-size: 1.02rem;
+        font-weight: 600;
+        letter-spacing: -.01em;
+        margin: 4px 0 0;
+    }
+    .portal-card p {
+        margin: 0;
+        font-size: .86rem;
+        line-height: 1.6;
+        color: var(--ink-3);
+    }
+    .portal-card .pc-go {
+        margin-top: auto;
+        padding-top: 12px;
+        font-family: var(--font-mono);
+        font-size: .72rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--gold-500);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .portal-card .pc-go i { transition: transform var(--fast); }
+    .portal-card:hover .pc-go i { transform: translateX(4px); }
+
+    .portal-section-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 20px;
+    }
+    .portal-section-title h2 {
+        font-family: var(--font-sans);
+        font-size: .78rem;
+        font-weight: 600;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        margin: 0;
+        white-space: nowrap;
+    }
+    .portal-section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line-soft);
+    }
+    .portal-block { padding-bottom: 46px; }
+
+    @media (max-width: 620px) {
+        .portal-hero { padding-top: calc(var(--nav-h) + 44px); }
+    }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="indexss.html" class="logo">
+            <i class="fas fa-compass"></i>
+            <span>Global Pilgrim<small>Portal</small></span>
+        </a>
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#platforms">Platforms</a></li>
+                <li><a href="#workspace">Workspace</a></li>
+                <li><a href="#reference">Reference</a></li>
+                <li><a href="index.html">Trader</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons">
+            <a href="login.html" class="btn-ghost">Sign in</a>
+            <a href="index.html#register" class="btn-primary">Open account</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="portal-hero">
+    <div class="container">
+        <div class="eyebrow">Platform directory</div>
+        <h1>One group.<br>Three <em>operating platforms</em>.</h1>
+        <p>
+            Trading, banking and mining share a single identity layer and a single
+            design language. This page is the index for every surface in the build.
+        </p>
+        <div class="sim-banner" style="max-width:720px;margin:28px auto 0;text-align:left">
+            <i class="fas fa-flask"></i>
+            Balances, fills and settlements are recorded in the platform ledger in
+            your browser. No real funds are held, moved or transferred.
+        </div>
+    </div>
+</section>
+
+<!-- ============ PLATFORMS ============ -->
+<div class="container portal-block" id="platforms">
+    <div class="portal-section-title"><h2>Operating platforms</h2></div>
+    <div class="portal-grid">
+
+        <a href="index.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Global Pilgrim Trader</h3>
+            <p>Multi-asset execution terminal with live market pricing, order tickets, position ledger and a matching engine.</p>
+            <div class="pc-go">Open terminal <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="trading-live.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-robot"></i></div>
+            <h3>Live Terminal</h3>
+            <p>Real Coinbase prices every 1.2 seconds, a 3-second momentum robot, realised profit balance and withdrawal to any Nigerian bank.</p>
+            <div class="pc-go">Trade live <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="global-rails.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-earth-americas"></i></div>
+            <h3>Global Rails</h3>
+            <p>International payment, ATM, PayPal, Western Union, bank-to-bank, bank-to-wallet and crypto-to-crypto — each with send and receive references.</p>
+            <div class="pc-go">Open rails <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="trading.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-chart-simple"></i></div>
+            <h3>Global Pilgrim Trading</h3>
+            <p>Markets overview, instrument specifications and the trading desk view for the group's brokerage operation.</p>
+            <div class="pc-go">View markets <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="bank.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-building-columns"></i></div>
+            <h3>Global Pilgrim Bank</h3>
+            <p>Accounts, transfers and settlement surfaces presented with the same typography and component system.</p>
+            <div class="pc-go">Enter banking <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="mining.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-gem"></i></div>
+            <h3>Global Pilgrim Mining</h3>
+            <p>Operations dashboard for extraction, assay reporting and commodity settlement workflows.</p>
+            <div class="pc-go">View operations <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="payments-console.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-money-check-dollar"></i></div>
+            <h3>Pay Console</h3>
+            <p>Merchant console: double-entry ledger, collections, disbursements, HMAC-signed webhooks, KYC and maker-checker approvals.</p>
+            <div class="pc-go">Open console <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="payment.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-credit-card"></i></div>
+            <h3>Payments</h3>
+            <p>Customer-facing collection interface. Provider integration is optional and disabled in this build.</p>
+            <div class="pc-go">Open payments <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="assistant.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-comment-dots"></i></div>
+            <h3>Pilgrim Assistant</h3>
+            <p>Support surface for onboarding questions, document requests and account guidance.</p>
+            <div class="pc-go">Open assistant <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+    </div>
+</div>
+
+<!-- ============ WORKSPACE ============ -->
+<div class="container portal-block" id="workspace">
+    <div class="portal-section-title"><h2>Your workspace</h2></div>
+    <div class="portal-grid">
+
+        <a href="login.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-right-to-bracket"></i></div>
+            <h3>Sign in</h3>
+            <p>Authenticate against the local account store to reach your dashboard.</p>
+            <div class="pc-go">Sign in <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="account.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-id-card"></i></div>
+            <h3>My account</h3>
+            <p>Profile, verification status and account preferences for the signed-in user.</p>
+            <div class="pc-go">Open account <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="admin.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>Owner console</h3>
+            <p>Approvals, balance adjustments and the system event stream. Owner password is claimed on first run.</p>
+            <div class="pc-go">Open console <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="test.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-vial"></i></div>
+            <h3>Integration harness</h3>
+            <p>Runs the backend's self-tests and reports pass/fail for each module in the build.</p>
+            <div class="pc-go">Run tests <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+    </div>
+</div>
+
+<!-- ============ REFERENCE ============ -->
+<div class="container portal-block" id="reference">
+    <div class="portal-section-title"><h2>Reference</h2></div>
+    <div class="portal-grid">
+
+        <a href="regulatory.html" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-scale-balanced"></i></div>
+            <h3>Regulatory &amp; licensing</h3>
+            <p>Licence register and compliance disclosures. Licence entries are pending and are not represented as granted.</p>
+            <div class="pc-go">Read disclosures <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="COMPONENTS.md" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-layer-group"></i></div>
+            <h3>Component library</h3>
+            <p>Every class in the design system, documented with its intended use and markup.</p>
+            <div class="pc-go">Read docs <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="DEPLOYMENT.md" class="portal-card">
+            <div class="pc-icon"><i class="fas fa-server"></i></div>
+            <h3>Deployment notes</h3>
+            <p>Static hosting requirements, file layout and the constraints of the localStorage data layer.</p>
+            <div class="pc-go">Read notes <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+    </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <a href="indexss.html" class="logo">
+                <i class="fas fa-compass"></i>
+                <span>Global Pilgrim<small>Group</small></span>
+            </a>
+            <p>Multi-asset trading, banking and mining operations under one identity layer.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Platforms</h4>
+            <a href="index.html">Trader</a>
+            <a href="trading.html">Trading</a>
+            <a href="bank.html">Bank</a>
+            <a href="mining.html">Mining</a>
+        </div>
+        <div class="footer-col">
+            <h4>Workspace</h4>
+            <a href="login.html">Sign in</a>
+            <a href="account.html">My account</a>
+            <a href="admin.html">Owner console</a>
+            <a href="test.html">Integration tests</a>
+        </div>
+        <div class="footer-col">
+            <h4>Reference</h4>
+            <a href="regulatory.html">Regulatory</a>
+            <a href="COMPONENTS.md">Components</a>
+            <a href="DEPLOYMENT.md">Deployment</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>&copy; <span id="year"></span> Global Pilgrim. Balances are ledger entries. External settlement requires an active bank or provider connection.</span>
+        <span class="mono">build · portal</span>
+    </div>
+</footer>
+
+<script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar scroll state
+    const nav = document.getElementById('navbar');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile nav
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+        menu.classList.toggle('open');
+        toggle.innerHTML = menu.classList.contains('open')
+            ? '<i class="fas fa-xmark"></i>'
+            : '<i class="fas fa-bars"></i>';
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.innerHTML = '<i class="fas fa-bars"></i>';
+    }));
+</script>
+
+</body>
+</html>

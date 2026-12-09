@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim Bank — Banking</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="bank" data-gate="on">
+
+<div class="shell">
+
+  <!-- top bar -->
+  <div class="topbar">
+    <div class="brandline">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div>
+        <div class="nm">GLOBAL PILGRIM</div>
+        <div class="dv">Bank</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Cover</a>
+      <a href="bank.html" class="on">Banking</a>
+      <a href="trading.html">Trading</a>
+      <a href="mining.html">Mining</a>
+      <a href="regulatory.html">Regulatory</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="login.html">Sign in</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="right">
+      <span class="pill off" id="feedStatus"><span class="led"></span>Feed not connected</span>
+      <span class="pill" id="integrity">build</span>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="wrap">
+
+      <div class="page-head">
+        <h1>Banking</h1>
+        <p>Deposit accounts, corporate treasury and settlement. Account data is served by the banking core; this interface is the presentation and instruction layer.</p>
+      </div>
+
+      <div class="reg-strip">
+        <span class="ic">▲</span>
+        <div>
+          <b>Regulatory disclosure.</b> Banking services may only be offered under a licence issued by the Central Bank of Nigeria, with deposits covered by the NDIC.
+          Licence details for this entity: <span data-lic="bank.licenceNumber"></span> ·
+          status <span data-lic-status="bank.status"></span>.
+          <a href="regulatory.html">Full regulatory statement →</a>
+        </div>
+      </div>
+
+      <!-- metrics -->
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="card metric">
+          <div class="k">Available balance</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting banking core</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Ledger balance</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting banking core</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Pending settlements</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting banking core</div>
+        </div>
+        <div class="card metric">
+          <div class="k">KYC tier</div>
+          <div class="v" style="font-size:19px">Not verified</div>
+          <div class="d">Complete verification to transact</div>
+        </div>
+      </div>
+
+      <div class="grid g-2-1">
+
+        <!-- accounts -->
+        <div class="card">
+          <div class="card-h">
+            <h3>Accounts</h3>
+            <button class="btn ghost sm" data-nofeed>Open new account</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Number</th>
+                <th>Currency</th>
+                <th class="num">Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Current — Corporate</td>
+                <td class="mono mute">•••• ••••</td>
+                <td>NGN</td>
+                <td class="num mute">—</td>
+              </tr>
+              <tr>
+                <td>Domiciliary</td>
+                <td class="mono mute">•••• ••••</td>
+                <td>USD</td>
+                <td class="num mute">—</td>
+              </tr>
+              <tr>
+                <td>Settlement — Trading</td>
+                <td class="mono mute">•••• ••••</td>
+                <td>NGN</td>
+                <td class="num mute">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty" style="margin-top:16px">
+            <div class="ic">⛁</div>
+            <h4>Banking core not connected</h4>
+            <p>Account numbers and balances are issued and held by the core banking system. Configure <code>FEED.bankBase</code> in <code>app.js</code> to bind this interface to it. Balances are never computed in the browser.</p>
+          </div>
+        </div>
+
+        <!-- transfer -->
+        <div class="card">
+          <div class="card-h"><h3>Transfer</h3></div>
+          <form id="transferForm" autocomplete="off">
+            <div class="field">
+              <label for="from">From account</label>
+              <select id="from">
+                <option>Current — Corporate (NGN)</option>
+                <option>Domiciliary (USD)</option>
+                <option>Settlement — Trading (NGN)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ben">Beneficiary bank</label>
+              <select id="ben">
+                <option>Select institution</option>
+                <option>Same bank — internal</option>
+                <option>Other Nigerian bank (NIP)</option>
+                <option>International (SWIFT)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="acct">Beneficiary account</label>
+              <input id="acct" inputmode="numeric" placeholder="10-digit account number" maxlength="10">
+            </div>
+            <div class="field">
+              <label for="amt">Amount</label>
+              <input id="amt" inputmode="decimal" placeholder="0.00">
+            </div>
+            <div class="field">
+              <label for="nar">Narration</label>
+              <input id="nar" placeholder="Purpose of payment">
+            </div>
+            <button class="btn gold" type="submit" style="width:100%">Authorise transfer</button>
+            <p class="tiny" style="margin-top:12px;line-height:1.7">
+              Transfers require server-side authorisation, limit checks and, above threshold, dual approval.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- cards / services -->
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card">
+          <div class="card-h"><h3>Cards</h3></div>
+          <p class="dim" style="font-size:13px;margin:0 0 14px">Corporate debit and prepaid cards issued against an approved account.</p>
+          <button class="btn ghost sm" data-nofeed>Request card</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Trade finance</h3></div>
+          <p class="dim" style="font-size:13px;margin:0 0 14px">Letters of credit, guarantees and invoice discounting for cross-border commerce.</p>
+          <button class="btn ghost sm" data-nofeed>Enquire</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Statements</h3></div>
+          <p class="dim" style="font-size:13px;margin:0 0 14px">Audited statements and transaction history, exportable for accounting.</p>
+          <button class="btn ghost sm" data-nofeed>Generate</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div style="letter-spacing:.24em;color:#d9ad50;font-size:12px;margin-bottom:10px">GLOBAL PILGRIM</div>
+          <p class="mute" style="font-size:11.5px;line-height:1.8;margin:0;max-width:300px">
+            A Global Pilgrim Group institution, in association with Adegan Global Enterprise.
+          </p>
+        </div>
+        <div>
+          <h5>Divisions</h5>
+          <a href="bank.html">Banking</a>
+          <a href="trading.html">Trading</a>
+          <a href="mining.html">Mining</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="regulatory.html">Regulatory</a>
+          <a href="regulatory.html#terms">Terms</a>
+          <a href="regulatory.html#privacy">Privacy</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="regulatory.html#contact">Compliance desk</a>
+          <a href="regulatory.html#contact">Media</a>
+        </div>
+      </div>
+      <div class="legal">
+        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
+        Nothing on this platform constitutes an offer of securities, a solicitation of deposits, or investment advice.
+        Services are provided only where the relevant licence is held and disclosed on the Regulatory page.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>
+  document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+  document.querySelectorAll('[data-nofeed]').forEach(function(b){
+    b.addEventListener('click', function(){
+      GP.modal('Service not yet live',
+        'This service is part of the platform build and becomes available once the banking core and the relevant licence are in place. See the Regulatory page for current status.','');
+    });
+  });
+</script>
+</body>
+</html>

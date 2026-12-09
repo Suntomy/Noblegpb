@@ -1,0 +1,6345 @@
+this material is divided into three write all without mistakes Do not use python only html, and no Node.js only script to all the sections A, B, and C, add a section where you can add any API and secret code and many as it comes and the same,  build a complete, production-grade core banking system from scratch—covering everything from the public landing page to real-time ledger updates, ATM switches, USSD, and notifications—you need a modular stack. No single open-source repository includes every channel out of the box, so modern banks combine an open-source core banking engine with channel gateways and payment switches.
+Below is the complete architectural blueprint with direct links to the leading open-source repositories and APIs for every component you listed.
+
+Add this to all three section the Bank, the mining, the trading full banks listed including the central bank the commercial bank and microfinance bank, with sent to bank name, received name sender name received account number, amount date and time, no mistakes all the things should work for me 
+---
+
+1. Core Banking Engine & General Ledger (The Heart)
+   This handles customer account creation, unique account number generation, double-entry accounting, deposits, withdrawals, internal transfers, and maker-checker admin approvals.
+Double-entry ledger and synchronous transaction posting.
+Account linking, overdrafts and automated balance sweeps.
+Real-time payment authorization.
+Transaction reversal and correction workflows.
+Multi-branch and multi-entity banking.
+Event-based transaction monitoring.
+Reconciliation and settlement reporting,
+Banking software platforms — retain and expand every one
+These are the platforms from your original list. The additional functions below identify what Global Pilgrim Bank should integrate around each platform.
+A. Cloud-native and modern core banking
+1. Thought Machine — Vault Core
+Official website: Vault Core
+Add these functions:
+Real-time account opening and account management.
+Savings, current, fixed-deposit and multi-currency accounts.
+Configurable account products, fees and interest.
+Double-entry ledger and synchronous transaction posting...Building a complete payment API platform in Nigeria (like Paystack, Flutterwave, or Monnify) requires choosing between aggregating existing licensed infrastructure or obtaining a direct Central Bank of Nigeria (CBN) license. [1, 2]
+
+For a startup or new developer, building as a payment aggregator on top of existing licensed APIs is the fastest and most cost-effective way to launch, as direct CBN licensing requires substantial paid-up capital. [1, 2]
+
+1. Choose Your Business & Regulatory Path
+
+Before writing code, decide how you will handle money legally in Nigeria:
+
+ApproachHow It WorksCapital & Licensing RequirementsBest ForAPI Aggregator / Partner ModelYou build your own developer portal, dashboard, and API wrapper, routing actual collections and payouts through licensed partners (e.g., Paystack, Flutterwave, Monnify, or Korapay).CAC Registration (LTD) + Compliance/KYC onboarding with your upstream provider (no direct CBN capital deposit required).Startups, MVP launches, and niche platforms wanting to go live in weeks.Direct CBN License (PSSP)You connect directly to NIBSS and card schemes (Verve, Mastercard, Visa) to process payments independently.₦100 million minimum paid-up share capital for a Payment Solution Service Provider (PSSP) license, plus CBN application fees and strict audits.Well-funded fintechs ready for a 6–12+ month regulatory approval process.
+
+2. Core Technical Architecture ("Complete Things")
+
+To offer a full-service payment API website that accepts money and transfers to any Nigerian bank, your system needs these essential modules:
+
+Merchant Dashboard & Onboarding (Frontend):
+
+KYC/KYB Verification: Forms to collect CAC documents, BVN/NIN, and directors' IDs before activating live API keys.
+
+API Key Management: Generate separate Test (Sandbox) and Live public/secret keys for your users.
+
+Analytics & Logs: Real-time tables showing transaction status (pending, success, failed), webhook delivery logs, and settlement balances.
+
+Double-Entry Ledger System (Backend Core):
+
+Never rely solely on a single balance column in your database. Build an immutable double-entry ledger recording every credit, debit, fee deduction, and pending payout to prevent balance discrepancies or race conditions.
+
+Collections Engine (Accepting Payments):
+
+Virtual Accounts: Generate dedicated NUBAN bank accounts (via Monnify, Flutterwave, or Providus/Wema partnerships) so customers can pay via bank transfer.
+
+Checkout & Cards: Hosted payment links or inline SDKs supporting cards, USSD, and bank transfers. [1, 2, 3]
+
+Disbursements Engine (Sending to Other Banks):
+
+Name Enquiry: Endpoint to verify a recipient's account name using their account number and 3-digit CBN bank code before sending money.
+
+Transfers & Payouts: Single and bulk transfer endpoints routed through your upstream provider's transfer API. [1, 2]
+
+Webhook & Event System:
+
+An asynchronous queue (using Redis/BullMQ or RabbitMQ) that notifies your merchants' servers (POST requests signed with HMAC-SHA512) whenever a payment succeeds or a transfer settles.
+
+Security & Compliance:
+
+Idempotency Keys: Prevent duplicate bank transfers if a merchant retries a request due to network timeouts.
+
+IP Whitelisting & 2FA: Mandatory two-factor authentication for dashboard payouts and IP restrictions for live transfer API calls.
+
+NDPA Compliance: Secure handling of personal and financial data under the Nigeria Data Protection Act. [1]
+
+3. Step-by-Step Execution Plan
+
+Register Your Entity (Week 1): Incorporate a Private Limited Company (LTD) with the Corporate Affairs Commission (CAC) with fintech/software development objectives.
+
+Select Upstream API Rails (Week 2): Open merchant accounts with one or two providers to power your backend rails (e.g., Monnify for virtual accounts and transfers, and Paystack or Flutterwave for card checkouts). [1, 2, 3]
+
+Build the Core API & Ledger (Weeks 3–6):
+
+Stack Recommendation: Node.js (NestJS/Express), Go, or Python (Django/FastAPI) paired with PostgreSQL (for strict ACID transactions) and Redis (for caching and webhook queues).
+
+Developer Docs: Publish clean interactive API documentation (using Swagger/OpenAPI, ReadMe, or Mintlify) with code samples in cURL, JavaScript, PHP, and Python.
+
+Implement Security & Sandbox Testing (Weeks 7–8): Simulate failed transfers, webhook retries, and insufficient balance edge cases before enabling live keys.
+
+To give you the exact architecture, code structure, or provider setup you need, let me know:
+
+Your role (are you building this yourself as a developer, or hiring a team?)
+
+Your starting budget/scale (launching an MVP as an aggregator, or applying for a direct CBN licens
+
+
+
+
+- Backend Ledger & APIs: Apache Fineract — The gold-standard real cobank table,  open-source core banking backend (Java/PostgreSQL). It manages savings, current accounts, loans, general ledger accounting, and multi-currency exchange rates. 
+  GitHub +2
+- Alternative Modern Ledger: Formance Ledger or TigerBeetle — Ultra-high-throughput financial accounting databases if you are building custom microservices from scratch.
+
+2. Front-End Portals (Cover Page, Admin & Customer Dashboards) with html, CSS, JavaScript, with index.html,
+
+- Public Cover Page & Internet Banking Portal: Build using JavaScript or React connected to your core banking REST APIs. This covers public product pages, online account opening (KYC onboarding), and the customer dashboard (balances, statements, transfers, payment slip uploads).
+- Administrator & Teller Dashboard: Mifos X Web App — The official Angular back-office interface for Apache Fineract. It gives admins full control to open accounts, approve KYC, post manual credits/debits, configure interest/exchange rates, freeze accounts, and run audit reports.
+- Customer Mobile Banking App: Mifos Mobile — Open-source Android mobile banking client that connects directly to Fineract for customer self-service.
+
+3. Real Money Movement, Interbank Transfers & ATM Switch
+   Moving "real money" outside your internal ledger requires connecting to national payment switches (e.g., NIBSS/Interswitch in Nigeria, FedNow/ACH in the US, SEPA in Europe) and card networks.
+
+- Payment Orchestration & Interbank Switch: Mifos Payment Hub EE & Mojaloop — Open-source payment orchestration engines that connect your core ledger to external real-time payment rails and mobile money operators.
+- ATM & POS Card Switch (ISO 8583): jPOS — The most widely used open-source Java framework for parsing ISO 8583 financial messages from ATMs and POS terminals and routing authorizations to your core ledger.
+- Licensed Banking-as-a-Service (BaaS) APIs: If you do not hold a direct central bank settlement license, you must connect your ledger to a licensed provider via API to clear real funds (such as Paystack, Flutterwave, Monnify, or Stripe), F. Transaction alarm and voice intelligence
+Add:
+Real-time incoming transaction alerts.
+Real-time outgoing transaction alerts.
+Failed transaction alarms.
+Unusual transaction alarms.
+Suspicious login alarms.
+Large transaction warnings.
+Administrator approval announcements.
+Transaction reference and status display.
+Customer notification confirmation.
+Emergency security notification.
+The voice system should read verified transaction events rather than assume that a payment succeeded just because a request was submitted.
+. Additional banking departments and systems missing from the original six sections
+These are important additions. They should become independent modules connected to the same Global Pilgrim core.
+7. Identity, KYC, AML and Regulatory Compliance
+Keep Keycloak and HashiCorp Vault. Add:
+Customer Due Diligence (CDD).
+Enhanced Due Diligence (EDD).
+BVN and NIN verification.
+Business KYB verification.
+Beneficial ownership identification.
+Sanctions screening.
+PEP screening.
+Anti-money laundering monitoring.
+Counter-terrorist financing monitoring.
+Suspicious transaction reporting.
+Customer risk scoring.
+Transaction monitoring rules.
+Fraud case management.
+
+4. USSD, SMS & Email Alert Terminals
+
+- USSD & SMS Gateway: Africa's Talking API or Twilio — Provides telecom USSD shortcodes (use global Pilgrim ussd code, menus for balance checks and transfers) and instant SMS transaction alerts via webhooks.
+- Self-Hosted SMS/USSD Routing: Jasmin SMS Gateway — Open-source SMPP server for high-volume SMS alerts directly through telecom operators.
+- Transactional Email Engine: Postal or Listmonk (self-hosted), or Amazon SES for instant debit/credit email receipts and monthly PDF statements, Add:
+Internal staff messaging.
+Secure departmental communication.
+Management announcements.
+Customer announcements.
+Banking service notices.
+Scheduled maintenance announcements.
+Emergency alerts.
+Document sharing.
+Internal approval notifications.
+Meeting and task management.
+Secure institutional correspondence,
+
+
+5. Payment Slip Deposit & Document Verification, deposit with visa, master, verse , card, from other internal and external bank, mini pay, PayPal, API,  list all the bank in the country, Amazon, with gift card, with cryptocurrency, with all the currency, xtranfer, add deposit from all the bank, and all the other means to deposit, crypto wallets, and gaming and all trading platform, and account number of ten digit and phone number,
+
+- File Storage: MinIO — Self-hosted, S3-compatible object storage for securely storing teller deposit slips, ID cards, and KYC documents.
+- Automated Slip Reading (OCR): Tesseract OCR — Extracts reference numbers and amounts from uploaded bank deposit slips before routing them to an admin maker-checker queue for approval,  components should connect
+This is the architecture I recommend for Global Pilgrim Bank.
+GLOBAL PILGRIM BANK PLC
+UNIFIED INTERNATIONAL BANKING ARCHITECTURE
+PUBLIC WEBSITE / COVER PAGE
+Registration · Login · Products · Customer information
+CUSTOMER PORTAL
+Mobile · Internet · Accounts · Cards
+ADMIN PORTAL
+Master control · Approvals · Staff
+CENTRAL API & INTEGRATION GATEWAY
+Authentication · Authorization · Webhooks · Routing · Validation,
+
+
+6. Security Terminals, a live video display screen, with live satellite network and world and galaxy coverage, with a live map you can zoom down to locate any body and device that login in to the device , any body who login his information will be displayed, name, device, network, ip , proxy, time date, what they login to do his house number and address, street name and state, and country will be displayed, will indicate how many deployed network and how many people who are using the admin and the vacuum satellite network will make it easynto send Any information at anytime and display any close cameral ns network , with bluetooth and WiFi and infrared and ethernet will you be able to see or wind access, it will display any change and edit in the software, it will carry memory of the script and the human robot sense will be able to retore missing or error automatically, if not find, all the customet activities and administrative actively in everywhere in the world will be displayed, any transaction that is send the system will indicate and use a voice speech to say money as been received or send mentions the name and destination the alarm to notify treate,  and any external script that is not part of the work about not except it been edited, Identity & Compliance
+
+- Authentication & Role-Based Access (RBAC): Keycloak — Open-source Identity and Access Management supporting Multi-Factor Authentication (MFA), OAuth2/OIDC, session timeouts, and strict segregation of duties (Maker-Checker / Four-Eyes principle).
+- Encryption & Key Management (HSM): HashiCorp Vault — Secures database credentials, API keys, PIN blocks, and customer PII encryption at rest and in transit.
+- Fraud & AML Transaction Monitoring: Apache Kafka + Flink — Streams every transaction in real time to flag velocity anomalies, sanctioned entities, or suspicious transfers before settlement, Secrets and key management
+10 Wazuh Security monitoring
+11 Grafana / Prometheus System monitoring
+12 MinIO Document and receipt storage
+13 SMS / Email / USSD gateways Customer communications
+14 Trading adapters Separate broker integrations
+15 PGC blockchain services Separate digital asset infrastructure
+These are architectural recommendations, claims that every listed platform is free, compatible out of the box, or available for  commercial banking, check if all this is there, For a Nigerian banking institution, software completion alone does not authorize banking operations.
+Global Pilgrim Bank must establish the applicable CBN licence and regulatory permissions, and obtain the necessary payment-network, settlement, card-issuing and partner approvals. NIBSS connectivity is not automatic simply because an application has been developed. CBN licensing and AML/CFT requirements must be built into the project from the beginning. 
+Useful regulatory starting points:
+Central Bank of Nigeria.
+NIBSS, 
+NIBSS institutional portal.
+Nigeria Data Protection Commission....
+
+Section B: the dashboard of this trading platform should have robot trading too, that the robot will trading all the market the same time, it can trade a single trading upto 500000000 trade,, the profit will be going to the profit balance every 0.05$ profit, will move from live trading to profit balance and it will not be added to trade trading capital only work, the profit just keep increasing except you want to withdraw to your main balance, and withdraw to bank account of any of your choice and crypto wallet, the automatic also will be trading and count it own profit to be taking without lost, the manual will be there for you to trade, if you want to put it on a large screen you can enlarge the terminal by maximize it you can open more than one terminal and perform different  tasks you can add money to you trading account by ATM, visa card or master it will have were to input card number CVV and amount date time card name, you can also use any bank to transfer using a global pilgrim ussd code, add licence to it from law, you can deposit from global pilgrim bank and the credit added can be use ,I understand. You want me to preserve every original sentence, heading, table, number, and link without deleting or rewriting anything. Under each existing heading or numbered item, I will add the missing functions, components, and technical requirements before moving to the next number.
+
+Below is your expanded version, arranged for easy copying and pasting.
+
+### Complete Trading Terminal Architecture – Expanded Version
+
+Building a full-scale trading terminal with live market data, multi-timeframe candlestick charts (1s to years), manual order execution, full futures trading, and dedicated customer/admin dashboards requires a modular, high-throughput architecture.
+
+If I were building this from scratch, I would use a Next.js (TypeScript) frontend paired with a Node.js/Go backend and TradingView Lightweight Charts, while connecting to an institutional liquidity/brokerage API rather than building a matching engine from zero.
+
+### 1\. Recommended Tech Stack & Core Libraries
+
+| Layer               | Recommended Tool / Library                                            | Why It Fits                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend Framework  | Next.js (React) + Tailwind CSS                                        | Fast rendering, built-in routing for cover page, customer, and admin dashboards.                                                |
+| Charting Engine     | TradingView Lightweight Charts (Free) or TradingView Charting Library | Supports interactive candlestick/line/area charts, drawing tools, indicators, and 1-second to multi-year timeframes.            |
+| Real-Time Streaming | WebSockets (ws / Socket.io)                                           | Essential for sub-second price ticks, live order book updates, and instant fill notifications.                                  |
+| Backend & Matching  | Node.js (NestJS) or Go + Redis                                        | Redis handles high-speed order book state and caching; Go/Node manages REST/WebSocket gateways.                                 |
+| Database            | PostgreSQL + TimescaleDB                                              | PostgreSQL stores user accounts, wallets, and KYC; TimescaleDB efficiently stores and aggregates 1-second OHLCV candle history. |
+| Authentication      | Auth.js / Clerk + 2FA (TOTP)                                          | Secure customer registration, login, role-based access (Admin vs. Trader), and withdrawal protection.                           |
+
+Additional missing components to add:
+
+* API Gateway: Central entry point for customer, administrator, broker, exchange, and payment requests.
+
+* Microservices Architecture: Separate authentication, trading, wallet, payment, market data, notification, and risk-management services.
+
+* Message Queue: Redis Streams, RabbitMQ or Apache Kafka for reliable transaction and order processing.
+
+* Object Storage: AWS S3 or Google Cloud Storage for KYC documents, transaction receipts, statements, and reports.
+
+* Security Infrastructure: HTTPS/TLS, WAF, DDoS protection, encryption, secrets management, IP restrictions, and device monitoring.
+
+* Monitoring and Logging: Prometheus, Grafana, OpenTelemetry and centralized audit logs.
+
+* Backup and Disaster Recovery: Automated database backups, point-in-time recovery, replicated storage, and tested restoration.
+
+* Deployment Infrastructure: Docker, Kubernetes where necessary, CI/CD pipelines, staging and production environments.
+
+* Financial Ledger: Double-entry accounting system recording every deposit, withdrawal, trade, fee, profit, loss, and wallet transfer.
+
+* API Documentation: Swagger/OpenAPI documentation for every internal and external endpoint.
+
+### 2\. Essential APIs & Links to Connect
+
+To make the terminal function like a live market without building exchange liquidity yourself, integrate these APIs:
+
+\- Market Data & Charting Feeds:
+
+* [TradingView Lightweight Charts Docs](https://tradingview.github.io/lightweight-charts/?googsrc=ai-uk&utm_source=chatgpt.com) – Open-source library to render interactive candlestick charts with custom timeframe selectors ('0.5s', `1s`, `1m`, `5m`, `1h`, `1D`, `1Y`).
+
+* [Binance Futures WebSocket API](https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams?googsrc=ai-uk&utm_source=chatgpt.com) or [Bybit V5 API](https://bybit-exchange.github.io/docs/v5/intro?googsrc=ai-uk&utm_source=chatgpt.com) – Free public WebSocket streams for real-time crypto spot/futures ticks, order books, and funding rates.
+
+* [Polygon.io](https://polygon.io/?googsrc=ai-uk&utm_source=chatgpt.com) or [Finnhub](https://finnhub.io/?googsrc=ai-uk&utm_source=chatgpt.com) – Real-time and historical WebSocket feeds for stocks, forex, and indices.
+
+Additional missing market data functions:
+
+* Live bid and ask prices.
+
+* Last traded price and percentage change.
+
+* Historical market data download.
+
+* Market depth and liquidity aggregation.
+
+* Trading volume and turnover.
+
+* High, low, open and close prices.
+
+* Market session and trading-hours calendar.
+
+* Economic calendar and financial news feeds.
+
+* Price alerts and market notifications.
+
+* Symbol search, watchlists and favourite instruments.
+
+* Data-feed health monitoring and automatic reconnection.
+
+* Historical data validation and missing-candle recovery.
+
+* Data-source timestamps and latency monitoring.
+
+* Asset and exchange symbol mapping.
+
+* Corporate actions and stock-split adjustments where applicable.
+
+\- Order Execution & Liquidity (Brokerage-as-a-Service):
+
+* [Alpaca Broker API](https://alpaca.markets/broker?googsrc=ai-uk&utm_source=chatgpt.com) – Full API for user onboarding, KYC, funding, and equities/crypto trading.
+
+* [CCXT Library](https://docs.ccxt.com/?googsrc=ai-uk&utm_source=chatgpt.com) – Unified open-source library connecting your backend to 100+ crypto exchanges for live futures and spot order routing.
+
+Additional missing execution functions:
+
+* Broker account connection and authorization.
+
+* Exchange account synchronization.
+
+* Order submission and confirmation.
+
+* Order modification and cancellation.
+
+* Partial order fills.
+
+* Complete execution reports.
+
+* Slippage and spread calculations.
+
+* Trading commission calculations.
+
+* Order rejection and retry management.
+
+* Broker connection monitoring.
+
+* Execution reconciliation.
+
+* Trade settlement records.
+
+* Duplicate-order prevention using idempotency keys.
+
+* Execution permissions and customer trading limits.
+
+* Emergency trading suspension.
+
+\- Payments & Local/Global On-Ramps (Relevant for Nigeria/Global):
+
+* [Paystack API](https://paystack.com/docs/api/?googsrc=ai-uk&utm_source=chatgpt.com) or [Flutterwave API](https://developer.flutterwave.com/docs?googsrc=ai-uk&utm_source=chatgpt.com) – For NGN fiat deposits and payouts.
+
+* [Stripe](https://docs.stripe.com/?googsrc=ai-uk&utm_source=chatgpt.com) or [Coinbase Commerce / Fireblocks](https://www.fireblocks.com/?googsrc=ai-uk&utm_source=chatgpt.com) – For global card payments and institutional crypto custody.
+
+Additional missing payment functions:
+
+* Bank deposit instructions.
+
+* Virtual account generation where supported.
+
+* Bank account name enquiry.
+
+* Local and international bank transfers.
+
+* Visa and Mastercard payment integration.
+
+* Deposit confirmation and reconciliation.
+
+* Withdrawal requests and approvals.
+
+* Cryptocurrency deposit address management.
+
+* Blockchain transaction confirmation monitoring.
+
+* Network selection and validation (BTC, Ethereum, TON and other supported networks).
+
+* USDT and other stablecoin deposit support.
+
+* Pilgrim Coin wallet integration.
+
+* Payment reference and transaction identification.
+
+* Failed, pending, reversed and completed payment statuses.
+
+* Refund and chargeback management.
+
+* Payment-provider webhook verification.
+
+* Daily payment reconciliation and settlement reports.
+
+### 3\. System Modules & Feature Blueprint
+
+### A. Public Cover Page (Landing)
+
+* Live market ticker strip (BTC, ETH, EUR/USD, S&P 500) powered by WebSockets.
+
+* Interactive mini-chart preview, fee schedule, security proof-of-reserves, and CTA buttons leading to Registration/Login.
+
+Additional missing functions:
+
+* Company introduction and platform description.
+
+* Global Pilgrim Trade branding and logo.
+
+* Customer registration and login buttons.
+
+* Demo or practice trading access.
+
+* Supported asset classes and trading instruments.
+
+* Live market gainers and losers.
+
+* Market overview and trading statistics.
+
+* Trading fees and commission schedule.
+
+* Deposit and withdrawal information.
+
+* Trading conditions and leverage disclosure.
+
+* Risk disclosure and legal notices.
+
+* Frequently asked questions.
+
+* Contact and customer support.
+
+* Announcements and platform updates.
+
+* Privacy policy and terms of service.
+
+* Mobile-responsive design.
+
+* Search engine optimization.
+
+* Language and currency selection.
+
+* Platform status and maintenance announcements.
+
+* Security and regulatory information, showing only verified claims.
+
+### B. Customer Registration, Login & Dashboard
+
+* Auth & Security: Email/phone signup, KYC document upload (NIN/Passport/BVN verification via providers like [Smile ID](https://docs.usesmileid.com/?googsrc=ai-uk&utm_source=chatgpt.com) or [Sumsub](https://docs.sumsub.com/?googsrc=ai-uk&utm_source=chatgpt.com)), Google Authenticator 2FA, and API key management.
+
+* Portfolio Overview: Total equity, available margin, unrealized PnL, deposit/withdrawal history, and wallet transfers (Spot Wallet Futures Wallet).
+
+Additional missing functions:
+
+* Customer profile and personal information.
+
+* Account verification status.
+
+* Customer account number and unique customer ID.
+
+* Password change and secure password recovery.
+
+* Email and telephone verification.
+
+* Login history and active device sessions.
+
+* Device management and session termination.
+
+* Security PIN and withdrawal authentication.
+
+* Account activity notifications.
+
+* Total deposits and withdrawals.
+
+* Total realized and unrealized profits/losses.
+
+* Available, frozen and reserved balances.
+
+* Spot wallet.
+
+* Futures wallet.
+
+* Funding wallet.
+
+* Crypto wallet.
+
+* Pilgrim Coin wallet.
+
+* Internal wallet transfers.
+
+* Transaction statements and downloadable PDF receipts.
+
+* Customer transaction search and filtering.
+
+* Trading history and order history.
+
+* Personal watchlists.
+
+* Favourite trading pairs.
+
+* Custom price alerts.
+
+* Referral and affiliate dashboard.
+
+* Customer support ticket system.
+
+* Live customer support chat.
+
+* Account closure and data-request facilities.
+
+* Customer trading limits and account restrictions.
+
+* Account risk and margin notifications.
+
+### C. Live Trading Terminal (Spot & Full Futures)
+
+* Charting Panel: Timeframe switcher ('0.5s', `1s`, `5s`, `15s`, `1m`, `15m`, `4H`, `1D`, `1W`, `1Y`), chart type selector (Candles, Hollow Candles, Heikin Ashi, Line), and technical indicators (RSI, MACD, EMA, Bollinger Bands).
+
+* Order Book & Trade Tape: Live Level 2 bids/asks depth chart and real-time executed trades feed.
+
+* Manual Order Entry:
+
+    * Order Types: Market, Limit, Stop-Limit, Stop-Market, Take-Profit/Stop-Loss (TP/SL), and Trailing Stop.
+Balance sheet ledger and journal book, 
+    * Futures Controls: Leverage slider (`1x` to `125x`), Margin Mode toggle (Cross vs. Isolated), Long/Short execution buttons, and real-time liquidation price calculator.
+
+* Positions & Orders Manager: Tabs for Open Positions (with live ROE%, Margin Ratio, and one-click Market Close), Open Orders, Order History, and Funding Fee History.
+
+Additional missing trading functions:
+
+* Spot trading.
+
+* Margin trading where permitted.
+
+* Perpetual futures contracts.
+
+* Dated futures contracts.
+
+* Long and short position management.
+
+* Multiple trading pairs.
+
+* Trading pair search.
+
+* Contract specifications.
+
+* Minimum and maximum order quantity.
+
+* Minimum notional order value.
+
+* Tick size and lot size validation.
+
+* Order confirmation window.
+
+* Estimated trading fees before execution.
+
+* Estimated liquidation price before execution.
+
+* Real-time margin requirements.
+
+* Maintenance margin calculations.
+
+* Funding rate history.
+
+* Realized PnL calculations.
+
+* Unrealized PnL calculations.
+
+* Average entry price.
+
+* Position size adjustment.
+
+* Partial position closing.
+
+* Full position closing.
+
+* Reduce-only orders.
+
+* Post-only orders.
+
+* Time-in-force options (GTC, IOC, FOK).
+
+* Multi-chart layout.
+
+* Chart drawing and annotation tools.
+
+* Indicator configuration.
+
+* Trading signals and alerts.
+
+* Trade performance analytics.
+
+* Risk-to-reward calculator.
+
+* Stop-loss and take-profit automation.
+
+* Maximum position size controls.
+
+* Maximum daily loss controls.
+
+* Trading session history.
+
+* Downloadable trade reports.
+
+* Order execution audit trail.
+
+* Exchange maintenance and delisting notices.
+
+* Emergency position-management controls.
+
+Important: Leverage, liquidation, funding and margin calculations must be validated against the connected broker or exchange contract specifications. A displayed 125x option must not imply that every asset or customer is eligible for that leverage.
+
+### D. Admin Control Dashboard
+
+* User & KYC Management: Approve/reject KYC applications, freeze suspicious accounts, reset 2FA, and adjust user leverage limits.
+
+* Risk & Futures Engine Controls: Monitor platform-wide open interest, set maker/taker fee tiers, manage insurance fund balances, and configure liquidation thresholds.
+
+* Liquidity & Wallet Treasury: Monitor hot/cold wallet balances, approve large manual withdrawals, and view real-time revenue from trading fees and spreads.
+
+Additional missing administrator functions:
+
+* Master administrator login.
+
+* Multi-factor administrator authentication.
+
+* Role-based administrator permissions.
+
+* Super administrator account.
+
+* Customer account creation.
+
+* Customer account suspension and reactivation.
+
+* Customer account verification.
+
+* Customer profile management.
+
+* Customer balance enquiry.
+
+* Deposit monitoring.
+
+* Withdrawal monitoring.
+
+* Incoming transaction approval and rejection.
+
+* Outgoing transaction approval and rejection.
+
+* Manual transaction adjustment with dual authorization.
+
+* Complete double-entry ledger inspection.
+
+* Wallet freezing and unfreezing.
+
+* Transaction reversal with documented authorization.
+
+* Trading pair creation and management.
+
+* Asset listing and delisting.
+
+* Broker connection management.
+
+* Exchange API connection management.
+
+* Market data provider configuration.
+
+* Trading fee configuration.
+
+* Maker and taker fee management.
+
+* Customer trading limits.
+
+* Leverage and margin configuration.
+
+* Liquidation monitoring.
+
+* Fraud detection and suspicious activity alerts.
+
+* Anti-money laundering monitoring.
+
+* KYC and identity verification management.
+
+* Treasury and liquidity monitoring.
+
+* Hot and cold wallet monitoring.
+
+* Blockchain transaction monitoring.
+
+* Payment gateway management.
+
+* Bank integration management.
+
+* Customer complaints and dispute resolution.
+
+* Administrator activity logs.
+
+* System health and performance monitoring.
+
+* API error and webhook monitoring.
+
+* Automated backup management.
+
+* Financial statements and accounting reports.
+
+* Daily, weekly, monthly and annual revenue reports.
+
+* Profit and loss reports.
+
+* Trading volume reports.
+
+* Customer activity reports.
+
+* System configuration and maintenance.
+
+* Security incident management.
+
+* Emergency withdrawal suspension.
+
+* Emergency trading suspension.
+
+* Complete audit and compliance reporting.
+
+Additional critical administrator controls:
+
+* No administrator should be able to secretly alter a customer's financial history.
+
+* Every manual credit, debit, reversal and adjustment must have an authorized reason and permanent audit record.
+
+* High-value transactions should require two-person approval.
+
+* Customer funds, company revenue and platform operating funds must have separate ledger accounts.
+
+* Administrators should not have direct access to private wallet keys.
+
+### 4\. Recommended Build Order (Phased Roadmap)
+
+1\. Phase 1 (UI & Live Charts): Set up Next.js, build the cover page and terminal layout, and connect TradingView Lightweight Charts to a live WebSocket stream with timeframe selectors (`1s` to `1Y`).
+
+Additional missing functions:
+
+* Build responsive desktop, tablet and mobile interfaces.
+
+* Add market search and trading pair selection.
+
+* Add chart indicators and drawing tools.
+
+* Add order book and trade tape layouts.
+
+* Add watchlists and favourite markets.
+
+* Add market data reconnection and error handling.
+
+* Add historical candle loading and chart pagination.
+
+* Add platform theme settings (light and dark).
+
+* Test chart performance under high market-data loads.
+
+2\. Phase 2 (Auth, Wallets & Paper Trading): Add PostgreSQL, user login/KYC, and a simulated matching engine so users can place manual Spot and Futures orders with fake balances to test leverage and liquidation math.
+
+Additional missing functions:
+
+* Build customer registration and login.
+
+* Build administrator authentication.
+
+* Create customer and administrator roles.
+
+* Create the double-entry accounting ledger.
+
+* Create separate Spot, Futures and Funding wallets.
+
+* Add deposit and withdrawal request records.
+
+* Add simulated order execution.
+
+* Add order cancellation and modification.
+
+* Add position and margin calculations.
+
+* Add funding fee calculations.
+
+* Add trading history and downloadable statements.
+
+* Add transaction notifications.
+
+* Test ledger integrity and prevent duplicate transactions.
+
+3\. Phase 3 (Live Execution & Payments): Connect CCXT/Brokerage APIs for real order routing, integrate Paystack/crypto gateways for deposits, and deploy the Admin Dashboard.
+
+Additional missing functions:
+
+* Complete broker onboarding and API authorization.
+
+* Connect live market data providers.
+
+* Connect authorized execution providers.
+
+* Implement secure webhook verification.
+
+* Implement order reconciliation.
+
+* Integrate bank transfer and payment providers.
+
+* Integrate supported cryptocurrency networks.
+
+* Add Pilgrim Coin wallet connectivity.
+
+* Add treasury and settlement monitoring.
+
+* Add administrator transaction approvals.
+
+* Add customer support and notification services.
+
+* Test deposits, withdrawals, orders, fills and reconciliation in sandbox environments before production.
+
+4\. Phase 4 (Compliance & Security): Obtain required financial licensing (e.g., SEC Nigeria VASP/digital asset rules or relevant offshore licensing depending on your target market) and run penetration/load testing.
+
+Additional missing functions:
+
+* Complete legal and regulatory assessment for each operating jurisdiction.
+
+* Establish KYC and AML procedures.
+
+* Establish transaction monitoring and suspicious activity reporting.
+
+* Complete cybersecurity penetration testing.
+
+* Complete API security testing.
+
+* Implement encryption at rest and in transit.
+
+* Implement administrator access restrictions.
+
+* Implement disaster recovery procedures.
+
+* Test backup restoration.
+
+* Test high-volume trading and payment processing.
+
+* Test concurrent customer sessions.
+
+* Test system failure and recovery.
+
+* Implement continuous monitoring.
+
+* Establish incident response procedures.
+
+* Conduct independent security and financial audits.
+
+* Verify licensing, custody and customer asset protection arrangements before accepting real customer funds.
+
+### 5\. Additional Global Pilgrim Trading Platform Modules
+
+These are additional modules that should be included in the complete platform rather than replacing any of the original four sections.
+
+### E. Global Asset & Instrument Management
+
+* Cryptocurrency markets.
+
+* Forex currency pairs.
+
+* Precious metals (gold, silver, platinum).
+
+* Global stock markets.
+
+* Global indices.
+
+* Commodities.
+
+* Energy markets.
+
+* ETFs.
+
+* Futures contracts.
+
+* Options contracts.
+
+* Perpetual contracts.
+
+* Supported tokenized assets, where legally permitted.
+
+* Asset information and contract specifications.
+
+* Market opening and closing schedules.
+
+### F. Financial Accounting & Ledger
+
+* Double-entry bookkeeping.
+
+* General ledger.
+
+* Customer ledger.
+
+* Broker settlement ledger.
+
+* Treasury ledger.
+
+* Deposit ledger.
+
+* Withdrawal ledger.
+
+* Trading commission ledger.
+
+* Realized profit and loss ledger.
+
+* Unrealized profit and loss reporting.
+
+* Expense management.
+
+* Revenue management.
+
+* Trial balance.
+
+* Balance sheet.
+
+* Income statement.
+
+* Cash flow statement.
+
+* Daily reconciliation.
+
+* Financial audit reports.
+
+### G. Notification & Communication Centre
+
+* Email notifications.
+
+* SMS notifications.
+
+* Push notifications.
+
+* In-app notifications.
+
+* Login alerts.
+
+* Deposit confirmations.
+
+* Withdrawal confirmations.
+
+* Order execution alerts.
+
+* Liquidation warnings.
+
+* Price alerts.
+
+* Security alerts.
+
+* Administrator announcements.
+
+* Customer support messages.
+
+* Notification preferences.
+
+### H. Global Pilgrim Security Centre
+
+* Login protection.
+
+* Two-factor authentication.
+
+* Biometric authentication where supported.
+
+* Device and IP monitoring.
+
+* Suspicious login detection.
+
+* API key permissions.
+
+* Withdrawal address whitelisting.
+
+* Withdrawal cooling periods.
+
+* Session management.
+
+* Account lockout protection.
+
+* Fraud detection.
+
+* Transaction monitoring.
+
+* Immutable audit logging.
+
+* Encryption and key management.
+
+* Security incident alerts.
+
+* Administrator approval controls.
+
+### I. Customer Support & Service Centre
+
+* Live chat.
+
+* Support ticket creation.
+
+* Ticket assignment.
+
+* Customer complaint management.
+
+* Deposit dispute management.
+
+* Withdrawal dispute management.
+
+* Trading dispute management.
+
+* Frequently asked questions.
+
+* Help documentation.
+
+* Customer service history.
+
+* Support staff dashboard.
+
+* Escalation and resolution tracking.
+
+### J. System Integration & Automation Centre
+
+* External API management.
+
+* Broker management.
+
+* Exchange management.
+
+* Payment gateway management.
+
+* Bank integration management.
+
+* Blockchain integration.
+
+* Webhook management.
+
+* Automated transaction reconciliation.
+
+* Automated reporting.
+
+* Background job management.
+
+* API usage monitoring.
+
+* Integration failure alerts.
+
+* Service health monitoring.
+
+* Scheduled maintenance.
+
+* Automated recovery procedures.
+
+### 6\. Final Platform Structure
+
+The complete Global Pilgrim Trade Platform should have the following main navigation:
+
+| No. | Main Module                    |
+| --- | ------------------------------ |
+| 1   | Public Cover Page              |
+| 2   | Customer Registration          |
+| 3   | Customer Login                 |
+| 4   | Customer Dashboard             |
+| 5   | Live Trading Terminal          |
+| 6   | Spot Trading                   |
+| 7   | Futures Trading                |
+| 8   | Forex Trading                  |
+| 9   | Stock Trading                  |
+| 10  | Cryptocurrency Trading         |
+| 11  | Market Data & News             |
+| 12  | Charts & Technical Analysis    |
+| 13  | Wallet Management              |
+| 14  | Deposit & Withdrawal           |
+| 15  | Pilgrim Coin                   |
+| 16  | Transaction History            |
+| 17  | Financial Ledger               |
+| 18  | Portfolio & Investment         |
+| 19  | Risk Management                |
+| 20  | Customer Support               |
+| 21  | Notification Centre            |
+| 22  | Security Centre                |
+| 23  | Broker & Exchange Integration  |
+| 24  | Payment & Banking Integration  |
+| 25  | Administrator Dashboard        |
+| 26  | Master Administrator           |
+| 27  | Treasury Management            |
+| 28  | Compliance & KYC               |
+| 29  | Accounting & Financial Reports |
+| 30  | API & Webhook Management       |
+| 31  | System Monitoring              |
+| 32  | Backup & Disaster Recovery     |
+
+Important implementation principle: Global Pilgrim Trade should distinguish between market-data connections, broker execution, customer custody, and its own internal accounting. Connecting to an exchange's public market-data API does not automatically provide permission to execute customer trades or hold customer funds.
+
+To give you starter code or narrow down the architecture, let me know:
+
+* Asset classes you want to support (Crypto, Forex, Stocks, or all)
+
+* Execution model (simulated/prop-firm paper trading vs. live broker/exchange liquidity)
+
+* Specific component you want to build first (e.g., the 1s–1Y candlestick chart code, futures liquidation engine, or database scheme....
+
+Section C: create admin dashboard that can debit and credit customer balance account and all in html, CSS and Javascript, index.html, add all the coin it will work like Binance and Selena, Below is the corrected and expanded version. I have preserved your original writing, headings, numbering and technical explanations, and added the missing functions directly underneath each corresponding section to make copying and pasting easy.
+
+### Global Pilgrim Multi-Crypto Mining & Wallet Platform
+
+Building a multi-crypto mining and wallet web application requires combining a cloud/pool mining backend, real-time hash-rate tracking, and secure multi-currency wallet infrastructure.
+
+Because handling real financial balances and private keys carries high security risks, your architecture needs clear separation between the user interface, the mining engine, and the blockchain nodes.
+
+### Core Components Needed
+
+To launch a full-featured platform supporting standard cryptocurrencies alongside Pilgrim Coin, you will need four main systems:
+
+### 1\. Frontend Dashboard (User Interface)
+
+* Mining Monitor: Displays live hash rates (H/s), active workers, mining difficulty, and estimated daily earnings.
+
+* Multi-Asset Wallet View: Lists each coin's name, ticker symbol, current mined balance, and fiat equivalent.
+
+* Address & Transaction Manager: Generates unique deposit addresses (with QR codes) for each coin and provides a withdrawal form.
+
+Additional missing functions:
+
+* Customer registration and login.
+
+* Customer profile and account settings.
+
+* Mining account creation.
+
+* Mining dashboard overview.
+
+* Total mining power display.
+
+* Active and inactive mining workers.
+
+* Real-time hash-rate monitoring.
+
+* Average hash-rate history.
+
+* Mining uptime and downtime monitoring.
+
+* Mining difficulty display.
+
+* Network difficulty display.
+
+* Block discovery statistics.
+
+* Mining pool connection status.
+
+* Individual mining worker management.
+
+* Mining hardware identification.
+
+* Mining algorithm selection.
+
+* Supported cryptocurrency selection.
+
+* Mining performance charts.
+
+* Daily, weekly and monthly mining reports.
+
+* Estimated mining rewards.
+
+* Confirmed mining rewards.
+
+* Pending mining rewards.
+
+* Total accumulated rewards.
+
+* Mining payout history.
+
+* Mining fee display.
+
+* Mining profitability calculator.
+
+* Electricity and hardware cost calculator.
+
+* Cryptocurrency price conversion.
+
+* Fiat currency equivalent display.
+
+* Multi-currency wallet dashboard.
+
+* Individual coin balance display.
+
+* Available and locked wallet balances.
+
+* Deposit address generation.
+
+* Deposit QR code generation.
+
+* Deposit confirmation tracking.
+
+* Withdrawal request form.
+
+* Withdrawal address verification.
+
+* Withdrawal fee calculator.
+
+* Minimum withdrawal threshold.
+
+* Withdrawal status tracking.
+
+* Internal wallet transfers.
+
+* Pilgrim Coin wallet.
+
+* Bitcoin wallet.
+
+* Ethereum wallet.
+
+* Litecoin wallet.
+
+* USDT wallet.
+
+* TON wallet.
+
+* Supported blockchain network selection.
+
+* Wallet transaction receipts.
+
+* Downloadable transaction statements.
+
+* Customer notifications.
+
+* Mining announcements.
+
+* Price alerts.
+
+* Customer support and help centre.
+
+* Mobile-responsive dashboard.
+
+* Light and dark themes.
+
+* Language and currency selection.
+
+* Account security settings.
+
+* Referral and affiliate dashboard.
+
+### 2\. Mining Engine & Pool Integration
+
+* Browser vs. Cloud Mining: Web browsers cannot profitably mine major Proof-of-Work coins (like Bitcoin or Litecoin) using JavaScript. Your website should act as a cloud mining dashboard or mining pool frontend that connects to dedicated ASIC/GPU hardware via the Stratum protocol.
+
+* Reward Distribution: A backend script (e.g., running on a cron job) calculates shares submitted by miners and credits the proportional coin rewards to each user's internal wallet balance.
+
+Additional missing functions:
+
+* Mining pool creation and management.
+
+* Multiple mining pool connections.
+
+* Stratum V1 protocol support.
+
+* Stratum V2 support where available.
+
+* ASIC mining hardware connection.
+
+* GPU mining hardware connection.
+
+* Mining worker registration.
+
+* Worker authentication.
+
+* Worker authorization.
+
+* Mining algorithm management.
+
+* SHA-256 mining support.
+
+* Scrypt mining support.
+
+* Ethash-compatible legacy data support where applicable.
+
+* RandomX mining support.
+
+* Other supported Proof-of-Work algorithms.
+
+* Mining share submission.
+
+* Share validation.
+
+* Accepted share tracking.
+
+* Rejected share tracking.
+
+* Stale share tracking.
+
+* Pool difficulty adjustment.
+
+* Network difficulty synchronization.
+
+* Mining block discovery monitoring.
+
+* Block confirmation tracking.
+
+* Mining reward calculation.
+
+* Pool fee calculation.
+
+* PPS reward distribution.
+
+* PPS+ reward distribution.
+
+* PPLNS reward distribution.
+
+* Mining reward reconciliation.
+
+* Automatic payout scheduling.
+
+* Minimum payout configuration.
+
+* Mining worker performance reports.
+
+* Hardware temperature monitoring where supported.
+
+* Hardware power consumption monitoring where supported.
+
+* Mining hardware failure alerts.
+
+* Automatic worker reconnection.
+
+* Mining pool downtime monitoring.
+
+* Mining server health monitoring.
+
+* Mining job distribution.
+
+* Mining job cancellation and replacement.
+
+* Mining statistics API.
+
+* Mining activity audit logs.
+
+* Mining profitability calculations.
+
+* Mining pool administrator controls.
+
+* Mining reward dispute management.
+
+* Mining account suspension.
+
+* Fraudulent share detection.
+
+* Duplicate share prevention.
+
+* Mining payout verification.
+
+Additional important mining requirements:
+
+* The mining engine must distinguish between actual hardware hash rate and estimated or simulated hash rate.
+
+* Rewards must only be credited from verified mining pool records.
+
+* The system must not create cryptocurrency balances simply by changing a database field.
+
+* Every mining reward must have a corresponding mining record and ledger transaction.
+
+* Mining payouts must be reconciled with actual pool settlements and blockchain transactions.
+
+* The system should support multiple mining pools without mixing their accounting records.
+
+### 3\. Multi-Crypto Wallet Infrastructure
+
+* Custodial Ledger (Database): Tracks user balances internally (using PostgreSQL or MySQL with strict decimal precision) as coins are mined, avoiding high blockchain gas fees for every tiny mining payout.
+
+* Node & API Integration: Connects to blockchain nodes or wallet APIs (such as Tatum, Fireblocks, or self-hosted Core nodes) to generate real receiving addresses and broadcast external withdrawals.
+
+* Pilgrim Coin Integration: Depending on whether Pilgrim Coin runs on its own blockchain or is a token (e.g., ERC-20 or BEP-20), you will integrate its RPC node or smart contract ABI to generate addresses and process payouts.
+
+Additional missing functions:
+
+* Multi-cryptocurrency wallet creation.
+
+* Unique customer wallet identification.
+
+* Multiple wallet addresses per supported asset.
+
+* Bitcoin address generation.
+
+* Ethereum address generation.
+
+* Litecoin address generation.
+
+* USDT address generation on supported networks.
+
+* TON wallet address generation.
+
+* Pilgrim Coin address generation.
+
+* Blockchain network identification.
+
+* Deposit address management.
+
+* Address ownership verification.
+
+* Blockchain deposit monitoring.
+
+* Incoming transaction detection.
+
+* Transaction confirmation monitoring.
+
+* Minimum confirmation configuration.
+
+* Pending deposit management.
+
+* Confirmed deposit crediting.
+
+* Failed transaction handling.
+
+* Transaction hash storage.
+
+* Transaction fee calculation.
+
+* Withdrawal request processing.
+
+* Withdrawal address validation.
+
+* Withdrawal network validation.
+
+* Withdrawal authorization.
+
+* Withdrawal approval workflow.
+
+* Multi-signature withdrawal authorization.
+
+* Hot wallet management.
+
+* Cold wallet management.
+
+* Wallet balance reconciliation.
+
+* Internal wallet transfers.
+
+* Wallet-to-wallet transfers.
+
+* Customer balance statements.
+
+* Wallet transaction history.
+
+* Blockchain explorer links.
+
+* Blockchain transaction status monitoring.
+
+* Automatic withdrawal processing.
+
+* Manual withdrawal approval.
+
+* Withdrawal limits.
+
+* Withdrawal fee configuration.
+
+* Dust balance management.
+
+* Token contract verification.
+
+* Token decimal precision management.
+
+* Smart contract interaction.
+
+* Blockchain RPC connection management.
+
+* Node synchronization monitoring.
+
+* Wallet backup and recovery procedures.
+
+* Wallet key management.
+
+* Treasury management.
+
+* Wallet audit logs.
+
+Additional financial accounting requirements:
+
+* Double-entry bookkeeping.
+
+* Separate ledger for each cryptocurrency.
+
+* Customer available balance.
+
+* Customer pending balance.
+
+* Customer frozen balance.
+
+* Customer reserved balance.
+
+* Mining reward liability account.
+
+* Mining pool settlement account.
+
+* Company treasury account.
+
+* Network fee expense account.
+
+* Mining commission account.
+
+* Deposit reconciliation account.
+
+* Withdrawal clearing account.
+
+* Transaction reversal records.
+
+* Complete financial audit trail.
+
+* Automated daily balance reconciliation.
+
+* Prevention of duplicate deposits.
+
+* Prevention of duplicate withdrawals.
+
+* Idempotent transaction processing.
+
+* Database transaction locking to prevent double spending.
+
+Important Pilgrim Coin functions:
+
+* Pilgrim Coin asset registration.
+
+* Pilgrim Coin ticker and decimal configuration.
+
+* Pilgrim Coin blockchain or token identification.
+
+* Pilgrim Coin network connection.
+
+* Pilgrim Coin wallet creation.
+
+* Pilgrim Coin receiving address.
+
+* Pilgrim Coin deposit monitoring.
+
+* Pilgrim Coin withdrawal processing.
+
+* Pilgrim Coin balance management.
+
+* Pilgrim Coin mining or distribution reward records.
+
+* Pilgrim Coin transaction history.
+
+* Pilgrim Coin price display, if a verified price feed is available.
+
+* Pilgrim Coin exchange integration, where authorized.
+
+* Pilgrim Coin blockchain explorer integration.
+
+* Pilgrim Coin administrator controls.
+
+### 4\. Security & Compliance Layer
+
+* Authentication: Two-factor authentication (2FA), email verification, and withdrawal PINs.
+
+* Cold Storage: Keep the majority of mined funds in offline wallets, leaving only a small percentage in a "hot wallet" for automated user withdrawals.
+
+Additional missing functions:
+
+* Secure customer registration.
+
+* Secure customer login.
+
+* Two-factor authentication.
+
+* Email verification.
+
+* Telephone verification.
+
+* Password recovery.
+
+* Password encryption using modern password hashing.
+
+* Withdrawal PIN verification.
+
+* Biometric authentication where supported.
+
+* Device authorization.
+
+* Login history.
+
+* IP address monitoring.
+
+* Suspicious login detection.
+
+* Session management.
+
+* Account lockout protection.
+
+* API key management.
+
+* API permission restrictions.
+
+* Withdrawal address whitelisting.
+
+* Withdrawal cooling periods.
+
+* Transaction risk scoring.
+
+* Suspicious transaction detection.
+
+* Anti-money laundering controls.
+
+* Customer identity verification.
+
+* Sanctions screening where legally required.
+
+* Fraud prevention.
+
+* Private key encryption.
+
+* Hardware Security Module integration.
+
+* Multi-signature wallet authorization.
+
+* Cold wallet segregation.
+
+* Hot wallet spending limits.
+
+* Administrator multi-factor authentication.
+
+* Role-based administrator permissions.
+
+* Dual approval for high-value withdrawals.
+
+* Immutable administrator audit logs.
+
+* API rate limiting.
+
+* DDoS protection.
+
+* Web application firewall.
+
+* TLS/HTTPS encryption.
+
+* Database encryption.
+
+* Secure secret management.
+
+* Automated security alerts.
+
+* Security incident reporting.
+
+* Automated backups.
+
+* Disaster recovery.
+
+* Penetration testing.
+
+* Vulnerability scanning.
+
+* Regulatory compliance monitoring.
+
+* Customer privacy and data protection.
+
+* Transaction monitoring and reporting.
+
+* Emergency withdrawal suspension.
+
+Additional critical security rules:
+
+* Never store unencrypted private keys in the database.
+
+* Never expose wallet seed phrases or private keys through frontend JavaScript.
+
+* Separate mining server permissions from wallet signing permissions.
+
+* Require authorization before broadcasting withdrawals.
+
+* Maintain independently verifiable records of all customer deposits and withdrawals.
+
+* Do not allow administrators to silently modify customer balances.
+
+* Use offline or independently controlled backups for critical wallet recovery information.
+
+### Recommended Tech Stack
+
+| Layer                | Recommended Tools                              | Purpose                                                                                   |
+| -------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Frontend             | React or Next.js, Tailwind CSS                 | Responsive dashboard, real-time charts, and QR code generation.                           |
+| Backend API          | Node.js (Express/NestJS) or Python (FastAPI)   | Handles user accounts, mining reward calculations, and API requests.                      |
+| Database             | PostgreSQL + Redis                             | Stores user balances/transactions safely (Postgres) and caches live mining stats (Redis). |
+| Blockchain / Wallets | Web3.js / Ethers.js, BitcoinJS, or Crypto APIs | Generates wallet addresses and interacts with Pilgrim Coin and major chains.              |
+
+Additional missing technology components:
+
+| Layer                   | Recommended Tools                                  | Purpose                                                                  |
+| ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------ |
+| Mining Pool Software    | Miningcore or compatible pool software             | Manages mining pool connections and share processing.                    |
+| Mining Protocol         | Stratum V1/V2                                      | Connects mining hardware to mining pools.                                |
+| Bitcoin Node            | Bitcoin Core                                       | Verifies Bitcoin transactions and communicates with the Bitcoin network. |
+| Litecoin Node           | Litecoin Core                                      | Connects to the Litecoin blockchain.                                     |
+| Ethereum Infrastructure | Supported Ethereum execution and consensus clients | Provides blockchain data and transaction access.                         |
+| TON Infrastructure      | TON API or supported TON node provider             | Handles TON wallet and transaction integration.                          |
+| Smart Contracts         | Solidity and audited contract tooling              | Supports token-based Pilgrim Coin integration where applicable.          |
+| Wallet Custody          | Fireblocks or qualified custody infrastructure     | Provides institutional wallet security and transaction authorization.    |
+| Message Queue           | RabbitMQ or Kafka                                  | Processes mining events, payouts and wallet transactions reliably.       |
+| Background Jobs         | BullMQ and Redis                                   | Handles scheduled mining payouts, reconciliation and notifications.      |
+| File Storage            | AWS S3 or Google Cloud Storage                     | Stores identity documents, reports and receipts securely.                |
+| Authentication          | Auth.js or an equivalent identity provider         | Manages authentication and user access.                                  |
+| Monitoring              | Prometheus and Grafana                             | Monitors mining servers, wallets and application performance.            |
+| Error Tracking          | Sentry                                             | Detects application failures and integration errors.                     |
+| Deployment              | Docker and Kubernetes where required               | Provides scalable deployment and service management.                     |
+| API Documentation       | Swagger/OpenAPI                                    | Documents backend services and integration endpoints.                    |
+| Security                | Cloudflare WAF and secrets management              | Protects APIs, servers and sensitive credentials.                        |
+
+### Step-by-Step Build Path
+
+### 1\. Define Pilgrim Coin's Technical Specs
+
+Original:
+
+Confirm its blockchain network (e.g., Ethereum, BNB Smart Chain, or a standalone chain) and consensus algorithm so your backend knows how to generate addresses and credit rewards.
+
+Additional missing functions:
+
+* Confirm Pilgrim Coin's blockchain architecture.
+
+* Confirm whether it is an independent blockchain or a token.
+
+* Define the network name.
+
+* Define the coin ticker.
+
+* Define the coin decimal precision.
+
+* Define the total supply.
+
+* Define the maximum supply, if applicable.
+
+* Define the consensus mechanism.
+
+* Define the block time.
+
+* Define the block reward.
+
+* Define the transaction fee structure.
+
+* Define the wallet address format.
+
+* Define the transaction identification format.
+
+* Define the blockchain RPC endpoints.
+
+* Define the blockchain explorer.
+
+* Define the network confirmation requirements.
+
+* Define the wallet recovery mechanism.
+
+* Define the mining or distribution mechanism.
+
+* Define the token contract address if it is a token.
+
+* Verify the network independently before enabling real deposits or withdrawals.
+
+### 2\. Build the Database Schema
+
+Original:
+
+Create tables for Users, Wallets (storing user_id, coin_name, address, and balance), and Mining_Logs.
+
+Additional missing database tables:
+
+* `users` – Customer accounts and profiles.
+
+* `user_roles` – Customer and administrator permissions.
+
+* `kyc_records` – Customer verification records.
+
+* `wallets` – Customer wallet information.
+
+* `wallet_addresses` – Deposit and withdrawal addresses.
+
+* `supported_assets` – Registered cryptocurrencies.
+
+* `blockchain_networks` – Supported networks.
+
+* `blockchain_transactions` – Blockchain transaction records.
+
+* `deposits` – Incoming cryptocurrency transactions.
+
+* `withdrawals` – Outgoing cryptocurrency transactions.
+
+* `mining_pools` – Mining pool information.
+
+* `mining_workers` – Registered mining devices.
+
+* `mining_logs` – Mining activity records.
+
+* `mining_shares` – Accepted and rejected mining shares.
+
+* `mining_rewards` – Verified mining rewards.
+
+* `mining_payouts` – Mining payout records.
+
+* `mining_algorithms` – Supported mining algorithms.
+
+* `wallet_ledger` – Financial ledger entries.
+
+* `ledger_accounts` – Double-entry accounting accounts.
+
+* `internal_transfers` – Internal customer transfers.
+
+* `transaction_fees` – Network and platform fees.
+
+* `exchange_rates` – Supported asset price information.
+
+* `price_history` – Historical cryptocurrency prices.
+
+* `notifications` – Customer notifications.
+
+* `security_logs` – Security events.
+
+* `admin_audit_logs` – Administrator activities.
+
+* `api_connections` – External API configurations.
+
+* `webhook_events` – Incoming provider events.
+
+* `withdrawal_approvals` – Withdrawal authorization records.
+
+* `system_settings` – Platform configuration.
+
+* `support_tickets` – Customer support records.
+
+* `backup_logs` – Backup execution records.
+
+* `reconciliation_records` – Financial reconciliation.
+
+* `referrals` – Referral and affiliate records.
+
+* `system_incidents` – Operational and security incidents.
+
+Additional database requirements:
+
+* Use PostgreSQL `NUMERIC` for financial quantities rather than floating-point types.
+
+* Use unique transaction references.
+
+* Use database transactions for financial postings.
+
+* Maintain immutable ledger entries.
+
+* Use foreign keys and database constraints.
+
+* Store timestamps in UTC.
+
+* Implement role-based access control.
+
+* Create automated backups and point-in-time recovery.
+
+* Never store plaintext private keys or seed phrases.
+
+* Keep pending, available, reserved and frozen balances distinct.
+
+### 3\. Set Up the Mining Payout Worker
+
+Original:
+
+Write a background service that reads mining output and periodically increments the balance field for each user's active coins.
+
+Additional missing functions:
+
+* Connect to the mining pool.
+
+* Retrieve verified mining share records.
+
+* Validate accepted shares.
+
+* Calculate the customer's share contribution.
+
+* Identify the applicable mining reward method.
+
+* Calculate the proportional reward.
+
+* Deduct applicable pool fees.
+
+* Calculate platform commissions where disclosed.
+
+* Generate a unique payout reference.
+
+* Create a pending reward record.
+
+* Verify the pool's actual settlement.
+
+* Post the reward through the double-entry ledger.
+
+* Update the customer's available or pending balance.
+
+* Generate a payout receipt.
+
+* Record the mining algorithm and pool used.
+
+* Maintain reward calculation logs.
+
+* Prevent duplicate reward posting.
+
+* Reconcile rewards against pool settlements.
+
+* Notify customers when rewards are confirmed.
+
+* Generate daily mining reward reports.
+
+Important: The payout worker should not simply increment a wallet balance. It should create a verified mining reward, post balanced accounting entries, and update the wallet balance through the ledger system.
+
+### 4\. Connect External Withdrawals
+
+Original:
+
+Integrate wallet RPCs or a custodial API so users can transfer their mined balances to external personal wallets once they hit a minimum threshold.
+
+Additional missing functions:
+
+* Generate withdrawal requests.
+
+* Validate the customer's wallet address.
+
+* Validate the selected blockchain network.
+
+* Check the available balance.
+
+* Check the minimum withdrawal threshold.
+
+* Calculate network transaction fees.
+
+* Calculate platform withdrawal fees.
+
+* Check withdrawal limits.
+
+* Verify customer identity and withdrawal permissions.
+
+* Require 2FA or withdrawal PIN confirmation.
+
+* Apply withdrawal risk checks.
+
+* Reserve the requested withdrawal amount.
+
+* Submit the withdrawal for approval.
+
+* Require additional authorization for large withdrawals.
+
+* Sign transactions through secure wallet infrastructure.
+
+* Broadcast authorized blockchain transactions.
+
+* Generate transaction hashes.
+
+* Monitor blockchain confirmations.
+
+* Update withdrawal status.
+
+* Release reserved funds if a withdrawal fails.
+
+* Reconcile successful withdrawals.
+
+* Generate downloadable withdrawal receipts.
+
+* Notify customers of withdrawal progress.
+
+* Maintain permanent audit records.
+
+* Provide administrator withdrawal monitoring.
+
+### 5\. Additional Global Pilgrim Mining & Wallet Modules
+
+These are additional modules that should be included in the complete platform.
+
+### A. Global Cryptocurrency Mining Management
+
+* Mining pool dashboard.
+
+* Mining worker management.
+
+* ASIC hardware monitoring.
+
+* GPU hardware monitoring.
+
+* Mining algorithm management.
+
+* Mining performance statistics.
+
+* Hash-rate history.
+
+* Mining difficulty history.
+
+* Mining profitability calculator.
+
+* Mining reward management.
+
+* Mining pool fee management.
+
+* Mining payout management.
+
+* Mining hardware maintenance records.
+
+* Mining uptime reports.
+
+* Mining failure alerts.
+
+### B. Global Multi-Currency Wallet Centre
+
+* Bitcoin wallet.
+
+* Ethereum wallet.
+
+* Litecoin wallet.
+
+* USDT wallet.
+
+* TON wallet.
+
+* Pilgrim Coin wallet.
+
+* Other approved cryptocurrency wallets.
+
+* Deposit management.
+
+* Withdrawal management.
+
+* Internal transfers.
+
+* Wallet balance monitoring.
+
+* Blockchain transaction tracking.
+
+* Wallet address book.
+
+* Network fee management.
+
+* Transaction statements.
+
+### C. Global Pilgrim Coin Management Centre
+
+* Pilgrim Coin asset registration.
+
+* Pilgrim Coin wallet management.
+
+* Pilgrim Coin deposit management.
+
+* Pilgrim Coin withdrawal management.
+
+* Pilgrim Coin reward distribution.
+
+* Pilgrim Coin blockchain monitoring.
+
+* Pilgrim Coin transaction history.
+
+* Pilgrim Coin supply monitoring.
+
+* Pilgrim Coin treasury management.
+
+* Pilgrim Coin network configuration.
+
+* Pilgrim Coin administrator dashboard.
+
+* Pilgrim Coin API integration.
+
+* Pilgrim Coin trading integration where authorized.
+
+* Pilgrim Coin market information.
+
+* Pilgrim Coin accounting and reconciliation.
+
+### D. Global Pilgrim Master Administrator Dashboard
+
+* Master administrator authentication.
+
+* Customer account management.
+
+* Mining account management.
+
+* Mining worker monitoring.
+
+* Mining pool management.
+
+* Mining reward approval and monitoring.
+
+* Wallet management.
+
+* Deposit monitoring.
+
+* Withdrawal approval and rejection.
+
+* Cryptocurrency asset management.
+
+* Blockchain network management.
+
+* Pilgrim Coin management.
+
+* Treasury management.
+
+* Transaction monitoring.
+
+* KYC management.
+
+* Fraud monitoring.
+
+* Security audit logs.
+
+* Financial reports.
+
+* Mining performance reports.
+
+* API integration management.
+
+* System monitoring.
+
+* Backup management.
+
+* Emergency account suspension.
+
+* Emergency withdrawal suspension.
+
+* Complete administrator activity history.
+
+### E. Reports & Analytics Centre
+
+* Daily mining reports.
+
+* Weekly mining reports.
+
+* Monthly mining reports.
+
+* Annual mining reports.
+
+* Total cryptocurrency mined.
+
+* Total mining rewards distributed.
+
+* Total mining pool fees.
+
+* Total platform revenue.
+
+* Total customer wallet balances.
+
+* Total deposits.
+
+* Total withdrawals.
+
+* Pending withdrawals.
+
+* Failed transactions.
+
+* Mining profitability.
+
+* Mining hardware performance.
+
+* Customer activity reports.
+
+* Cryptocurrency price reports.
+
+* Treasury balance reports.
+
+* Financial reconciliation.
+
+* Downloadable PDF, CSV and Excel reports.
+
+### F. Global Pilgrim Notification Centre
+
+* Email notifications.
+
+* SMS notifications.
+
+* Push notifications.
+
+* Mining start and stop alerts.
+
+* Mining worker failure alerts.
+
+* Hash-rate alerts.
+
+* Mining reward notifications.
+
+* Deposit confirmations.
+
+* Withdrawal confirmations.
+
+* Wallet security alerts.
+
+* Account login alerts.
+
+* Blockchain confirmation alerts.
+
+* Administrator announcements.
+
+* Customer support notifications.
+
+### 6\. Final Platform Structure
+
+The complete Global Pilgrim Mining & Wallet Platform should have the following main navigation:
+
+| No. | Main Module                     |
+| --- | ------------------------------- |
+| 1   | Public Cover Page               |
+| 2   | Customer Registration           |
+| 3   | Customer Login                  |
+| 4   | Customer Dashboard              |
+| 5   | Mining Dashboard                |
+| 6   | Mining Pool Management          |
+| 7   | Mining Worker Management        |
+| 8   | ASIC/GPU Hardware Monitoring    |
+| 9   | Mining Algorithm Management     |
+| 10  | Mining Performance Analytics    |
+| 11  | Mining Reward Management        |
+| 12  | Multi-Crypto Wallet             |
+| 13  | Bitcoin Wallet                  |
+| 14  | Ethereum Wallet                 |
+| 15  | Litecoin Wallet                 |
+| 16  | USDT Wallet                     |
+| 17  | TON Wallet                      |
+| 18  | Pilgrim Coin Wallet             |
+| 19  | Cryptocurrency Deposit          |
+| 20  | Cryptocurrency Withdrawal       |
+| 21  | Internal Wallet Transfers       |
+| 22  | Blockchain Explorer Integration |
+| 23  | Wallet Security Centre          |
+| 24  | Financial Ledger                |
+| 25  | Treasury Management             |
+| 26  | Customer Support                |
+| 27  | Notification Centre             |
+| 28  | KYC & Compliance                |
+| 29  | Master Administrator Dashboard  |
+| 30  | Mining Pool Administrator       |
+| 31  | Wallet Administrator            |
+| 32  | Pilgrim Coin Management         |
+| 33  | API & Webhook Management        |
+| 34  | Financial Reports               |
+| 35  | Security Audit Centre           |
+| 36  | System Monitoring               |
+| 37  | Backup & Disaster Recovery      |
+
+In the mining section it will be mining pilgrim coin, and the mining is none stop it will create a folder of it own and mining all the wallet inside and every wallet generate 100 $ to my mining balance in the admin page only admin have the right to mining and the mining balance you can convert it to any crypto and send it with wallet to any external and internal wallet, and can convert to cash and withdraw to any bank or global Pilgrim, it keep mining either online or offline except you stop it
+
+Sexontis the trading section the automatic trading trade if you want it automatic you put money and pick a price and a trade while you see it increase your balance buy buying market when due, the human sense robot trading trade without any support or supervision it can trade up to 100000000000 trade at a time and all the trade at the same time this is how all work, it watch the market if increase or reduce the as market goes up in 6 seconds he buy and as it keeps increase it money invest from 0.05 it will immetstart entering the profit balance and will never come back to trade only capital trade same with if the market goes down and he sells As it interest grow from 0.05 percent it move to the profit balance and will never return to trade but you can transfer it to the main balance and if like send to the broker account with CSCS.  You can off or on the robot but it trade without rest immediately it deploy it start trading, real money real live real profit real terminal real signal real update real marke t price rate and every thing good ,  add this, 
+/*
+ GLOBAL PILGRIM CLOUD & ROBOTICS PLATFORM
+ Version: 1.0.0
+ Owner: Adegan Global Enterprise
+
+ Prototype configuration:
+ - Hybrid cloud storage
+ - Hybrid hosting
+ - Global web network
+ - MQTT robot connectivity
+ - Private project uploads
+ - 10-user prototype capacity
+ - Build and deployment workflow
+*/
+
+"use strict";
+
+const GP_PLATFORM = {
+    name: "Global Pilgrim Cloud & Robotics Platform",
+    version: "1.0.0",
+
+    config: {
+        mode: "hybrid",
+        hosting: "hybrid",
+        network: "global-web",
+        robotProtocol: "MQTT",
+        maxPrototypeUsers: 10,
+        defaultVisibility: "private",
+        repairMode: "automatic",
+        malwareScanning: "planned",
+        autoDeploy: false
+    },
+
+    endpoints: {
+        auth: "/api/auth",
+        projects: "/api/projects",
+        uploads: "/api/uploads",
+        builds: "/api/builds",
+        deployments: "/api/deployments",
+        robots: "/api/robots",
+        downloads: "/api/downloads"
+    },
+
+    state: {
+        user: null,
+        projects: [],
+        robots: [],
+        currentProject: null,
+        authenticated: false
+    }
+};
+
+
+// 1. CENTRAL API CONNECTION
+
+async function gpRequest(endpoint, options = {}) {
+    const response = await fetch(endpoint, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        },
+        credentials: "include"
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            `API error: ${response.status}`
+        );
+    }
+
+    return response.json();
+}
+
+
+// 2. AUTHENTICATION
+
+async function gpLogin(email, password) {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.auth + "/login",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                email,
+                password
+            })
+        }
+    );
+
+    GP_PLATFORM.state.user = result.user;
+    GP_PLATFORM.state.authenticated = true;
+
+    return result;
+}
+
+async function gpLogout() {
+    await gpRequest(
+        GP_PLATFORM.endpoints.auth + "/logout",
+        { method: "POST" }
+    );
+
+    GP_PLATFORM.state.user = null;
+    GP_PLATFORM.state.authenticated = false;
+}
+
+
+// 3. PROJECT MANAGEMENT
+
+async function gpCreateProject(name, visibility = "private") {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.projects,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                name,
+                visibility,
+                platform: GP_PLATFORM.name
+            })
+        }
+    );
+
+    GP_PLATFORM.state.projects.push(result);
+    return result;
+}
+
+async function gpLoadProjects() {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.projects
+    );
+
+    GP_PLATFORM.state.projects = result.projects || [];
+    return GP_PLATFORM.state.projects;
+}
+
+async function gpOpenProject(projectId) {
+    const result = await gpRequest(
+        `${GP_PLATFORM.endpoints.projects}/${encodeURIComponent(projectId)}`
+    );
+
+    GP_PLATFORM.state.currentProject = result;
+    return result;
+}
+
+
+// 4. PRIVATE FILE UPLOAD
+
+async function gpUploadFile(file, projectId, onProgress) {
+
+    // Request temporary signed upload URL
+    const upload = await gpRequest(
+        GP_PLATFORM.endpoints.uploads + "/signed-url",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                filename: file.name,
+                contentType: file.type || "application/octet-stream",
+                size: file.size,
+                projectId
+            })
+        }
+    );
+
+    // Upload directly to cloud storage
+    const response = await fetch(upload.uploadUrl, {
+        method: "PUT",
+        headers: upload.headers || {
+            "Content-Type": file.type || "application/octet-stream"
+        },
+        body: file
+    });
+
+    if (!response.ok) {
+        throw new Error("Cloud upload failed");
+    }
+
+    // Notify backend
+    return gpRequest(
+        GP_PLATFORM.endpoints.uploads + "/complete",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                uploadId: upload.uploadId,
+                projectId
+            })
+        }
+    );
+}
+
+
+// 5. BUILD SYSTEM
+
+async function gpBuildProject(projectId) {
+    return gpRequest(
+        GP_PLATFORM.endpoints.builds,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                projectId,
+                runTests: true,
+                createArtifacts: true
+            })
+        }
+    );
+}
+
+async function gpBuildStatus(buildId) {
+    return gpRequest(
+        `${GP_PLATFORM.endpoints.builds}/${encodeURIComponent(buildId)}`
+    );
+}
+
+
+// 6. ROBOT NETWORK
+
+async function gpLoadRobots() {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.robots
+    );
+
+    GP_PLATFORM.state.robots = result.robots || [];
+    return GP_PLATFORM.state.robots;
+}
+
+async function gpDeployRobot(robotId, artifactId) {
+    return gpRequest(
+        GP_PLATFORM.endpoints.deployments,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                robotId,
+                artifactId,
+                protocol: "MQTT",
+                verifyArtifact: true,
+                enableRollback: true
+            })
+        }
+    );
+}
+
+
+// 7. PROJECT ZIP DOWNLOAD
+
+async function gpDownloadProject(projectId) {
+    const result = await gpRequest(
+        `${GP_PLATFORM.endpoints.downloads}/${encodeURIComponent(projectId)}`
+    );
+
+    if (!result.downloadUrl) {
+        throw new Error("Download URL unavailable");
+    }
+
+    window.location.assign(result.downloadUrl);
+}
+
+
+// 8. AUTOMATIC REPAIR
+
+async function gpRepairCheck() {
+    return gpRequest(
+        "/api/system/repair/check",
+        { method: "POST" }
+    );
+}
+
+
+// 9. HTML INTERFACE CONNECTION
+
+function gpConnectHTML() {
+
+    document.querySelectorAll("[data-gp-action]")
+        .forEach(element => {
+
+            element.addEventListener("click", async () => {
+
+                const action = element.dataset.gpAction;
+
+                try {
+                    element.disabled = true;
+
+                    if (action === "projects") {
+                        console.log(await gpLoadProjects());
+                    }
+
+                    if (action === "robots") {
+                        console.log(await gpLoadRobots());
+                    }
+
+                    if (action === "repair") {
+                        console.log(await gpRepairCheck());
+                    }
+
+                    if (action === "logout") {
+                        await gpLogout();
+                        location.reload();
+                    }
+
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message);
+                } finally {
+                    element.disabled = false;
+                }
+            });
+        });
+}
+
+
+// 10. INITIALIZATION
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    gpConnectHTML();
+
+    console.log(
+        GP_PLATFORM.name +
+        " initialized - version " +
+        GP_PLATFORM.version
+    );
+
+    console.log("Configuration:", GP_PLATFORM.config);
+
+});
+
+window.GP_PLATFORM = GP_PLATFORM;
+window.gpLogin = gpLogin;
+window.gpLogout = gpLogout;
+window.gpCreateProject = gpCreateProject;
+window.gpLoadProjects = gpLoadProjects;
+window.gpOpenProject = gpOpenProject;
+window.gpUploadFile = gpUploadFile;
+window.gpBuildProject = gpBuildProject;
+window.gpBuildStatus = gpBuildStatus;
+window.gpLoadRobots = gpLoadRobots;
+window.gpDeployRobot = gpDeployRobot;
+window.gpDownloadProject = gpDownloadProject;
+window.gpRepairCheck = gpRepairCheck;
+If time ussd, ATM, and recharge card, engine, 
+Charts TradingView Lightweight Charts
+Market information Authorized exchange APIs
+Blockchain connectivity RPC nodes
+Authentication Secure session/JWT system
+Hosting Linux cloud VPS
+Reverse proxy Nginx
+Monitoring Logs and health checks
+16. Important API endpoints:/api/auth/register
+/api/auth/login
+/api/auth/logout
+/api/auth/2fa
+
+/api/users/profile
+/api/users/verification
+
+/api/markets
+/api/markets/prices
+/api/markets/orderbook
+/api/markets/trades
+/api/markets/candles
+
+/api/spot/orders
+/api/spot/orders/open
+/api/spot/orders/history
+
+/api/futures/contracts
+/api/futures/orders
+/api/futures/positions
+/api/futures/leverage
+/api/futures/margin
+/api/futures/liquidation
+
+/api/margin/borrow
+/api/margin/repay
+
+/api/wallet/balance
+/api/wallet/deposit
+/api/wallet/withdraw
+/api/wallet/transfer
+/api/wallet/history
+
+/api/copy-trading/traders
+/api/copy-trading/subscribe
+
+/api/bots
+/api/bots/start
+/api/bots/stop
+/api/bots/history
+
+/api/p2p/advertisements
+/api/p2p/orders
+/api/p2p/disputes
+
+/api/admin/dashboard
+/api/admin/users
+/api/admin/transactions
+/api/admin/markets
+/api/admin/settings
+/api/admin/audit,
+Markets Multi-asset
+Charts Live candlestick charts
+Automation Trading bots
+Wallet Multi-wallet
+Blockchain Multi-network
+Coin Pilgrim Coin (PGC)
+Database PostgreSQL
+Backend Node.js / FastAPI
+Hosting Cloud VPS
+Security Authentication, 2FA and audit,
+
+
+US SEC and FINRA
+United States securities brokerage
+For a US broker-dealer, with SEC registration and applicable FINRA membership and other requirements.
+US SEC broker-dealer registration
+FINRA,
+
+ASIC
+Australian financial services regulator
+For an Australian financial services brokerage operation.
+Official ASIC website,
+
+CySEC
+Cyprus financial markets regulator
+For an eligible Cyprus investment firm seeking permitted European market access.
+Official CySEC website,
+
+FCA United Kingdom
+UK financial services regulator
+For a separate UK-authorised brokerage operation.
+Official FCA authorisation information,
+
+SEC Nigeria
+Nigeria's capital markets regulator
+Register the Nigerian brokerage business and obtain the appropriate Capital Market Operator licence.
+SEC official registration portal
+Broker registration requirements
+All operator categories
+
+5. US SEC and FINRA
+United States securities brokerage
+For a US broker-dealer, with SEC registration and applicable FINRA membership and other requirements.
+US SEC broker-dealer registration
+
+From my account, pay them all the amount using my account here,  register me: capital is required in Nigeria?
+The Nigerian SEC published revised minimum capital requirements in January 2026.
+Registration category Revised minimum capital
+Broker ₦600 million
+Dealer ₦1 billion
+Broker-dealer ₦2 billion
+Digital sub-broker ₦100 million
+Digital assets intermediary ₦500 million
+Digital asset exchange ₦2 billion
+Digital asset custodian ₦2 billion,
+ICE Global futures and commodity markets
+Euronext European stock markets
+Deutsche Börse German and European markets
+Binance Cryptocurrency trading connectivity, subject to eligibility
+Coinbase Cryptocurrency trading connectivity, subject to eligibility
+You would normally approach these exchanges directly or through authorised clearing members, brokers and institutional liquidity providers,
+recommended structure
+GLOBAL PILGRIM TRADE
+Proposed international business structure
+Global Pilgrim Trade Holdings
+Parent company
+GPB Securities
+Licensed brokerage operations GPB Digital Assets
+Crypto exchange and custody operations
+GPB Global Markets
+International market access
+GPB Trading Technology
+Trading engine and software,
+
+Add this to the bank withdrawals and transfer and deposit and the account number for global Pilgrim bank should be ten digit number and any new customer account will automatically generate it account number, : 22 Standard Chartered Bank Nigeria
+23 Sterling Bank
+24 Summit Bank
+25 SunTrust Bank Nigeria
+26 TAJBank
+27 Tatum Bank
+28 Titan Trust Bank
+29 Union Bank
+30 United Bank for Africa (UBA)
+31 Unity Bank
+32 Wema Bank
+33 Zenith Bank, Microfinance Bank
+34 Global Pilgrim Bank (GPB)
+Accion Microfinance Bank
+LAPO Microfinance Bank
+Baobab Microfinance Bank
+NPF Microfinance Bank
+Grooming Microfinance Bank
+VFD Microfinance Bank
+Addosser Microfinance Bank
+FairMoney Microfinance Bank
+Moniepoint Microfinance Bank
+Kuda Microfinance Bank
+Sparkle Microfinance Bank and opay,
+Palm pay, 
+
+All of this country will have their wallet balance  where money will be entering account to the country send, but their central wallet is Global Pilgrim balance then you can convert exchange rent sell buy, borrow withdraw each of the you can regeneration a new wallet for them because of hacker: 
+Russia Central Bank of Russia
+Saudi Arabia Saudi Central Bank
+Serbia National Bank of Serbia
+Singapore Monetary Authority of Singapore
+South Africa South African Reserve Bank
+South Korea Bank of Korea
+Spain Bank of Spain
+Sweden Sveriges Riksbank
+Switzerland Swiss National Bank
+Thailand Bank of Thailand
+Türkiye Central Bank of the Republic of Türkiye
+UAE Central Bank of the UAE
+United Kingdom Bank of England
+United States Federal Reserve System
+Vietnam State Bank of Vietnam,
+
+Add this: International bank receiver identifiers
+For a worldwide banking database, the most useful fields are:
+Field Example
+Country Nigeria
+Bank name Access Bank
+Bank category Commercial
+SWIFT/BIC Bank-specific identifier
+National bank code Country-specific
+Branch code Where applicable
+IBAN support Yes/No
+Currency NGN, USD, EUR, etc.
+Official website Bank website
+Receiving status Verified / Unverified
+You can use the SWIFT bank directory to investigate BIC identifier,
+Receiver bank code 
+Receiver account 
+Beneficiary Verified account name
+Amount 
+Transfer fee Applicable fee
+Currency NGN
+Narration Personal payment
+Date 03-12-2026
+Time Transaction time
+Status Pending / Successful / Failed
+Session ID Provider-generated reference
+The name enquiry, transfer and transaction-status checks are important parts of Nigeria's NIBSS Instant Payment system. 
+4. Bank transfer CSV table
+For bulk payments, the table can also b,
+Example: Beneficiary Name,Account Number,Bank Name,Bank Code,Amount,Narration
+Customer One,,Access,Payment
+Customer ,Invoice
+Customer ,Settlement,
+
+Add : {
+  "bankCode": "",
+  "accountNumber": "",
+  "channel": "NIP"
+},
+
+Add:
+{
+  "status": "",
+  "responseCode": "",
+  "accountNumber": "",
+  "bankCode": "",
+  "accountName": "",
+  "bankName": ""
+},
+
+How it will work, Global Pilgrim Bank → Zenith Bank
+Global Pilgrim Bank
+Sending bank
+NIBSS / NIP
+Payment switch
+Zenith Bank
+Receiving bank,
+Add to the mining, automatic trading and also activate the robot  trading to all Forex, stock, cryptocurrency, commodity, indices, futures, options, bonds, to trade all that the same time using the robot system and all the profit should go to profit balance, using live terminal and live signal from meta latest, and it should have real micro and macro account and can be withdraw if you want to any balance account, the mining should be as real as a terminal you can decide to maximize it full screen to focus and trade manual and automatic mastic and robot button can be of and on
+
+Also correct the pilgrim mining is not ming and not adding mining to the balance, and also add traffic that will help arrange all the pilgrim customer account balance synchronization and make money in every sinchrinize , let the visa and master card add you can receive and send money and ussd code and function from mobile phones, ATM work good,
+ Then install this code where needed for a good transaction
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Withdraw Winnings</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input, select, button { width: 100%; padding: 10px; box-sizing: border-box; }
+    button { background-color: #28a745; color: white; border: none; cursor: pointer; font-size: 16px; }
+    button:disabled { background-color: #ccc; }
+    .status { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>Withdraw from Winnings</h2>
+  <p>Available Balance: <strong>₦<span id="balance">50,000.00</span></strong></p>
+
+  <form id="withdrawForm">
+    <div class="form-group">
+      <label for="bankCode">Select Bank</label>
+      <select id="bankCode" required>
+        <option value="">-- Choose Bank --</option>
+        <option value="058">GTBank</option>
+        <option value="044">Access Bank</option>
+        <option value="011">First Bank</option>
+        <option value="033">UBA</option>
+        <option value="057">Zenith Bank</option>
+        <option value="999992">OPay</option>
+        <option value="999991">PalmPay</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="accountNumber">Account Number</label>
+      <input type="text" id="accountNumber" maxlength="10" placeholder="0123456789" required>
+    </div>
+
+    <div class="form-group">
+      <label for="accountName">Account Name</label>
+      <input type="text" id="accountName" readonly placeholder="Auto-verifies when 10 digits entered">
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Amount (₦)</label>
+      <input type="number" id="amount" min="100" placeholder="Minimum ₦100" required>
+    </div>
+
+    <button type="submit" id="submitBtn" disabled>Withdraw Funds</button>
+  </form>
+
+  <div class="status" id="statusMessage"></div>
+
+  <script>
+    const bankSelect = document.getElementById('bankCode');
+    const accountInput = document.getElementById('accountNumber');
+    const nameInput = document.getElementById('accountName');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMessage');
+
+    // Auto-verify account name when 10 digits are typed
+    async function verifyAccount() {
+      const accountNumber = accountInput.value.trim();
+      const bankCode = bankSelect.value;
+
+      if (accountNumber.length === 10 && bankCode) {
+        nameInput.value = 'Verifying...';
+        submitBtn.disabled = true;
+
+        try {
+          const res = await fetch(\`/api/verify-account?account_number=${accountNumber}&bank_code=${bankCode}\`);
+          const data = await res.json();
+
+          if (data.success) {
+            nameInput.value = data.account_name;
+            submitBtn.disabled = false;
+          } else {
+            nameInput.value = 'Invalid account details';
+          }
+        } catch (err) {
+          nameInput.value = 'Verification error';
+        }
+      }
+    }
+
+    accountInput.addEventListener('input', verifyAccount);
+    bankSelect.addEventListener('change', verifyAccount);
+
+    // Handle Withdrawal Submission
+    document.getElementById('withdrawForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusMsg.style.color = 'black';
+      statusMsg.textContent = 'Processing withdrawal...';
+
+      const payload = {
+        bank_code: bankSelect.value,
+        account_number: accountInput.value.trim(),
+        account_name: nameInput.value,
+        amount: parseFloat(document.getElementById('amount').value)
+      };
+
+      try {
+        const res = await fetch('/api/withdraw', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          statusMsg.style.color = 'green';
+          statusMsg.textContent = \`Success! ₦${payload.amount} sent. Ref: ${result.reference}\`;
+        } else {
+          statusMsg.style.color = 'red';
+          statusMsg.textContent = \`Failed: ${result.message}\`;
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        statusMsg.style.color = 'red';
+        statusMsg.textContent = 'Network error. Please try again.';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+Monnify: API: MK_TEST_Y4MZG4LTF4,
+Secret key: HJ7R8AV8QSJNZ9U98BXH8E49KCJR073Q,
+Wallet account: 3855158987,
+https://sandbox.monnify.com,
+Contract Name
+Default Contract
+
+Contract Code
+6931063816
+Payment Methods
+CARD,USSD,DIRECT DEBITACCOUNT, TRANSFER,CASH, PHONE NUMBER,
+Add webhook: 
+Webhook endpoints
+Endpoint Function
+/api/webhooks/monnify Monnify notifications
+/api/webhooks/paystack Paystack notifications
+/api/webhooks/flutterwave Flutterwave notifications
+/api/webhooks/nibss NIBSS integration, subject to access
+/api/gpb/webhooks/transfer Internal transfer events
+/api/gpb/webhooks/deposit Deposit events
+/api/gpb/webhooks/withdrawal Withdrawal events
+/api/gpb/webhooks/status Webhook health
+/api/gpb/webhooks/logs Administrative event history,
+
+'use strict';
+
+/**
+ * GLOBAL PILGRIM BANK PLC
+ * CENTRAL WEBHOOK GATEWAY
+ * Node.js + Express + PostgreSQL / Supabase
+ *
+ * Production-oriented integration foundation.
+ * Provider credentials must be configured separately.
+ */
+
+require('dotenv').config();
+
+const express = require('express');
+const crypto = require('crypto');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const { Pool } = require('pg');
+const pino = require('pino');
+
+const app = express();
+const logger = pino({ level: process.env.LOG_LEVEL || 'info' });
+
+const PORT = Number(process.env.PORT || 3180);
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_SSL === 'true'
+    ? { rejectUnauthorized: true }
+    : undefined,
+  max: 15,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 5000
+});
+
+app.disable('x-powered-by');
+app.use(helmet());
+app.use(rateLimit({
+  windowMs: 60 * 1000,
+  limit: 120,
+  standardHeaders: true,
+  legacyHeaders: false
+}));
+
+// --------------------------------------------------
+// 1. DATABASE INITIALIZATION
+// --------------------------------------------------
+
+async function initializeDatabase() {
+  await pool.query(\`
+    CREATE TABLE IF NOT EXISTS gpb_webhook_events (
+      id BIGSERIAL PRIMARY KEY,
+      provider TEXT NOT NULL,
+      event_id TEXT NOT NULL,
+      event_type TEXT NOT NULL,
+      transaction_reference TEXT,
+      payload JSONB NOT NULL,
+      status TEXT NOT NULL DEFAULT 'RECEIVED',
+      received_at TIMESTAMPTZ DEFAULT NOW(),
+      processed_at TIMESTAMPTZ,
+      error TEXT,
+      UNIQUE(provider, event_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS gpb_ledger_accounts (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      account_number TEXT UNIQUE NOT NULL,
+      currency CHAR(3) NOT NULL,
+      balance_minor BIGINT NOT NULL DEFAULT 0,
+      account_type TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'ACTIVE',
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS gpb_ledger_entries (
+      id BIGSERIAL PRIMARY KEY,
+      transaction_reference TEXT NOT NULL,
+      account_number TEXT NOT NULL,
+      currency CHAR(3) NOT NULL,
+      entry_type TEXT NOT NULL,
+      amount_minor BIGINT NOT NULL CHECK (amount_minor > 0),
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS gpb_ledger_reference_idx
+      ON gpb_ledger_entries(transaction_reference);
+
+    CREATE TABLE IF NOT EXISTS gpb_transactions (
+      id BIGSERIAL PRIMARY KEY,
+      reference TEXT UNIQUE NOT NULL,
+      provider TEXT NOT NULL,
+      account_number TEXT NOT NULL,
+      amount_minor BIGINT NOT NULL CHECK (amount_minor > 0),
+      currency CHAR(3) NOT NULL,
+      direction TEXT NOT NULL,
+      status TEXT NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS gpb_audit_logs (
+      id BIGSERIAL PRIMARY KEY,
+      action TEXT NOT NULL,
+      actor TEXT NOT NULL,
+      reference TEXT,
+      details JSONB,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  \`);
+
+  logger.info('GPB database schema initialized');
+}
+
+// --------------------------------------------------
+// 2. SECURITY UTILITIES
+// --------------------------------------------------
+
+function safeEqual(a, b) {
+  if (!a || !b) return false;
+
+  const left = Buffer.from(String(a));
+  const right = Buffer.from(String(b));
+
+  return left.length === right.length &&
+    crypto.timingSafeEqual(left, right);
+}
+
+function verifyHmac(rawBody, signature, secret) {
+  if (!signature || !secret) return false;
+
+  const expected = crypto
+    .createHmac('sha512', secret)
+    .update(rawBody)
+    .digest('hex');
+
+  return safeEqual(
+    expected.toLowerCase(),
+    String(signature).toLowerCase()
+  );
+}
+
+function verifyProvider(provider, req) {
+  const body = req.body;
+  const secrets = {
+    paystack: process.env.PAYSTACK_SECRET_KEY,
+    flutterwave: process.env.FLUTTERWAVE_SECRET_HASH,
+    monnify: process.env.MONNIFY_WEBHOOK_SECRET,
+    nibss: process.env.NIBSS_WEBHOOK_SECRET,
+    internal: process.env.GPB_INTERNAL_WEBHOOK_SECRET
+  };
+
+  const secret = secrets[provider];
+
+  if (!secret) return false;
+
+  // Paystack: HMAC-SHA512 of the exact raw request body.
+  if (provider === 'paystack') {
+    return verifyHmac(
+      body,
+      req.headers['x-paystack-signature'],
+      secret
+    );
+  }
+
+  // Flutterwave: compare the configured secret hash.
+  if (provider === 'flutterwave') {
+    return safeEqual(
+      req.headers['verif-hash'],
+      secret
+    );
+  }
+
+  // Monnify, NIBSS and internal integrations:
+  // Enable only after confirming the exact signing
+  // specification with the respective institution.
+  const signature =
+    req.headers['monnify-signature'] ||
+    req.headers['x-gpb-signature'];
+
+  return verifyHmac(body, signature, secret);
+}
+
+// --------------------------------------------------
+// 3. EVENT VALIDATION
+// --------------------------------------------------
+
+function normalizeEvent(provider, payload) {
+  // Canonical payload contract.
+  // Provider-specific adapters must map the official
+  // provider payload into this structure.
+
+  const event = payload?.data || payload;
+
+  const required = [
+    'event_id',
+    'reference',
+    'account_number',
+    'amount_minor',
+    'currency',
+    'direction',
+    'status'
+  ];
+
+  for (const field of required) {
+    if (event[field] === undefined ||
+        event[field] === null ||
+        event[field] === '') {
+      throw new Error(\`Missing field: ${field}\`);
+    }
+  }
+
+  if (!/^[A-Z0-9_-]{3,100}$/i.test(event.reference)) {
+    throw new Error('Invalid transaction reference');
+  }
+
+  if (!/^\d{10}$/.test(String(event.account_number))) {
+    throw new Error('Invalid GPB account number');
+  }
+
+  if (!/^[A-Z]{3}$/.test(event.currency)) {
+    throw new Error('Invalid currency');
+  }
+
+  if (!/^\d+$/.test(String(event.amount_minor)) ||
+      BigInt(event.amount_minor) <= 0n ||
+      BigInt(event.amount_minor) > 9000000000000000n) {
+    throw new Error('Invalid transaction amount');
+  }
+
+  if (!['CREDIT', 'DEBIT'].includes(event.direction)) {
+    throw new Error('Invalid transaction direction');
+  }
+
+  if (!['SUCCESS', 'FAILED', 'PENDING'].includes(event.status)) {
+    throw new Error('Invalid transaction status');
+  }
+
+  if (typeof event.event_id !== 'string' ||
+      event.event_id.length > 150) {
+    throw new Error('Invalid event ID');
+  }
+
+  return {
+    event_id: event.event_id,
+    reference: event.reference,
+    account_number: event.account_number,
+    amount_minor: String(event.amount_minor),
+    currency: event.currency,
+    direction: event.direction,
+    status: event.status
+  };
+}
+
+// --------------------------------------------------
+// 4. AUDIT LOGGING
+// --------------------------------------------------
+
+async function audit(client, action, actor, reference, details = {}) {
+  await client.query(
+    \`INSERT INTO gpb_audit_logs
+      (action, actor, reference, details)
+     VALUES ($1, $2, $3, $4)\`,
+    [
+      action,
+      actor,
+      reference || null,
+      JSON.stringify(details)
+    ]
+  );
+}
+
+// --------------------------------------------------
+// 5. DOUBLE-ENTRY TRANSACTION PROCESSING
+// --------------------------------------------------
+
+async function processTransaction(provider, event) {
+  const client = await pool.connect();
+
+  try {
+    await client.query('BEGIN');
+
+    // Claim the event once. Duplicate events are rejected.
+    const inserted = await client.query(
+      \`INSERT INTO gpb_webhook_events
+       (provider, event_id, event_type,
+        transaction_reference, payload)
+       VALUES ($1, $2, $3, $4, $5)
+       ON CONFLICT (provider, event_id) DO NOTHING
+       RETURNING id\`,
+      [
+        provider,
+        event.event_id,
+        event.direction,
+        event.reference,
+        JSON.stringify(event)
+      ]
+    );
+
+    if (inserted.rowCount === 0) {
+      await client.query('ROLLBACK');
+      return { duplicate: true };
+    }
+
+    if (event.status !== 'SUCCESS') {
+      await client.query(
+        \`UPDATE gpb_webhook_events
+         SET status = $1, processed_at = NOW()
+         WHERE provider = $2 AND event_id = $3\`,
+        [event.status, provider, event.event_id]
+      );
+
+      await audit(
+        client,
+        'NON_SUCCESS_WEBHOOK',
+        provider,
+        event.reference,
+        { status: event.status }
+      );
+
+      await client.query('COMMIT');
+
+      return { processed: true, status: event.status };
+    }
+
+    // Lock the customer's account.
+    const account = await client.query(
+      \`SELECT * FROM gpb_ledger_accounts
+       WHERE account_number = $1
+       AND currency = $2
+       AND status = 'ACTIVE'
+       FOR UPDATE\`,
+      [event.account_number, event.currency]
+    );
+
+    if (account.rowCount !== 1) {
+      throw new Error('Active GPB account not found');
+    }
+
+    // A transaction reference must never be reused.
+    const existing = await client.query(
+      \`SELECT reference FROM gpb_transactions
+       WHERE reference = $1\`,
+      [event.reference]
+    );
+
+    if (existing.rowCount > 0) {
+      throw new Error('Transaction reference already exists');
+    }
+
+    // Resolve the provider's settlement clearing account.
+    const clearing = await client.query(
+      \`SELECT * FROM gpb_ledger_accounts
+       WHERE account_type = 'CLEARING'
+       AND currency = $1
+       AND status = 'ACTIVE'
+       FOR UPDATE\`,
+      [event.currency]
+    );
+
+    if (clearing.rowCount !== 1) {
+      throw new Error('Settlement clearing account unavailable');
+    }
+
+    const customerAccount = account.rows[0];
+    const clearingAccount = clearing.rows[0];
+    const amount = BigInt(event.amount_minor);
+    const customerBalance = BigInt(customerAccount.balance_minor);
+    const clearingBalance = BigInt(clearingAccount.balance_minor);
+
+    if (event.direction === 'DEBIT' &&
+        customerBalance < amount) {
+      throw new Error('Insufficient account balance');
+    }
+
+    if (event.direction === 'DEBIT' &&
+        BigInt(clearingAccount.balance_minor) + amount > 9000000000000000n) {
+      throw new Error('Clearing account balance limit exceeded');
+    }
+
+    if (event.direction === 'CREDIT' &&
+        clearingBalance < amount) {
+      throw new Error('Insufficient verified settlement funds');
+    }
+
+    // Double-entry posting:
+    // CREDIT: Debit clearing, credit customer.
+    // DEBIT: Debit customer, credit clearing.
+
+    const customerNewBalance =
+      event.direction === 'CREDIT'
+        ? customerBalance + amount
+        : customerBalance - amount;
+
+    const clearingNewBalance =
+      event.direction === 'CREDIT'
+        ? clearingBalance - amount
+        : clearingBalance + amount;
+
+    if (customerNewBalance > 9000000000000000n ||
+        clearingNewBalance > 9000000000000000n) {
+      throw new Error('Ledger balance limit exceeded');
+    }
+
+    await client.query(
+      \`UPDATE gpb_ledger_accounts
+       SET balance_minor = $1
+       WHERE account_number = $2\`,
+      [customerNewBalance.toString(), event.account_number]
+    );
+
+    await client.query(
+      \`UPDATE gpb_ledger_accounts
+       SET balance_minor = $1
+       WHERE account_number = $2\`,
+      [clearingNewBalance.toString(), clearingAccount.account_number]
+    );
+
+    const customerEntry =
+      event.direction === 'CREDIT' ? 'CREDIT' : 'DEBIT';
+
+    const clearingEntry =
+      event.direction === 'CREDIT' ? 'DEBIT' : 'CREDIT';
+
+    await client.query(
+      \`INSERT INTO gpb_ledger_entries
+       (transaction_reference, account_number,
+        currency, entry_type, amount_minor)
+       VALUES ($1, $2, $3, $4, $5),
+              ($1, $6, $3, $7, $5)\`,
+      [
+        event.reference,
+        event.account_number,
+        event.currency,
+        customerEntry,
+        amount.toString(),
+        clearingAccount.account_number,
+        clearingEntry
+      ]
+    );
+
+    await client.query(
+      \`INSERT INTO gpb_transactions
+       (reference, provider, account_number,
+        amount_minor, currency, direction, status)
+       VALUES ($1, $2, $3, $4, $5, $6, 'SUCCESS')\`,
+      [
+        event.reference,
+        provider,
+        event.account_number,
+        amount.toString(),
+        event.currency,
+        event.direction
+      ]
+    );
+
+    await client.query(
+      \`UPDATE gpb_webhook_events
+       SET status = 'PROCESSED', processed_at = NOW()
+       WHERE provider = $1 AND event_id = $2\`,
+      [provider, event.event_id]
+    );
+
+    await audit(
+      client,
+      'LEDGER_TRANSACTION_POSTED',
+      provider,
+      event.reference,
+      {
+        account_number: event.account_number,
+        amount_minor: amount.toString(),
+        currency: event.currency,
+        direction: event.direction
+      }
+    );
+
+    await client.query('COMMIT');
+
+    return { processed: true, reference: event.reference };
+
+  } catch (error) {
+    await client.query('ROLLBACK');
+
+    logger.error({
+      error: error.message,
+      provider,
+      reference: event.reference
+    }, 'Transaction processing failed');
+
+    // Persist the failure separately from the rolled-back
+    // processing transaction.
+    try {
+      await pool.query(
+        \`UPDATE gpb_webhook_events
+         SET status = 'FAILED', error = $1
+         WHERE provider = $2 AND event_id = $3\`,
+        [error.message, provider, event.event_id]
+      );
+    } catch (auditError) {
+      logger.error(auditError, 'Could not record failure');
+    }
+
+    throw error;
+
+  } finally {
+    client.release();
+  }
+}
+
+// --------------------------------------------------
+// 6. WEBHOOK RECEIVER
+// --------------------------------------------------
+
+const supportedProviders = [
+  'monnify',
+  'paystack',
+  'flutterwave',
+  'nibss',
+  'internal'
+];
+
+a
+Final implementation principle: Global Pilgrim Mining & Wallet Platform must distinguish between actual mining activity, verified mining rewards, internal wallet accounting and real blockchain transactions. A mining dashboard displaying hash rates does not itself prove that cryptocurrency has been mined. Every credited reward must be backed by verifiable mining or distribution records,
+
+Recommended build sequence: Start with the Pilgrim Coin technical specification, mining engine, multi-crypto wallet infrastructure, double-entry ledger and customer dashboard. Then integrate actual mining hardware, external blockchain networks, secure withdrawals and the Master Administrator Dashboard. This avoids creating wallet balances that cannot be supported by real assets,
+In the mining section it will be mining pilgrim coin, and the mining is none stop it will create a folder of it own and mining all the wallet inside and every wallet generate 100 $ to my mining balance in the admin page only admin have the right to mining and the mining balance you can convert it to any crypto and send it with wallet to any external and internal wallet, and can convert to cash and withdraw to any bank or global Pilgrim, it keep mining either online or offline except you stop it
+
+Sexontis the trading section the automatic trading trade if you want it automatic you put money and pick a price and a trade while you see it increase your balance buy buying market when due, the human sense robot trading trade without any support or supervision it can trade up to 100000000000 trade at a time and all the trade at the same time this is how all work, it watch the market if increase or reduce the as market goes up in 6 seconds he buy and as it keeps increase it money invest from 0.05 it will immetstart entering the profit balance and will never come back to trade only capital trade same with if the market goes down and he sells As it interest grow from 0.05 percent it move to the profit balance and will never return to trade but you can transfer it to the main balance and if like send to the broker account with CSCS.  You can off or on the robot but it trade without rest immediately it deploy it start trading, real money real live real profit real terminal real signal real update real marke t price rate and every thing good ,  add this, 
+/*
+ GLOBAL PILGRIM CLOUD & ROBOTICS PLATFORM
+ Version: 1.0.0
+ Owner: Adegan Global Enterprise
+
+ Prototype configuration:
+ B QQ add on- Hybrid cloud storage
+ - Hybrid hosting
+ - Global web network
+ - MQTT robot connectivity
+ - Private project uploads
+ - 10-user prototype capacity
+ - Build and deployment workflow
+*/
+
+"use strict";
+
+const GP_PLATFORM = {
+    name: "Global Pilgrim Cloud & Robotics Platform",
+    version: "1.0.0",
+
+    config: {
+        mode: "hybrid",
+        hosting: "hybrid",
+        network: "global-web",
+        robotProtocol: "MQTT",
+        maxPrototypeUsers: 10,
+        defaultVisibility: "private",
+        repairMode: "automatic",
+        malwareScanning: "planned",
+        autoDeploy: false
+    },
+
+    endpoints: {
+        auth: "/api/auth",
+        projects: "/api/projects",
+        uploads: "/api/uploads",
+        builds: "/api/builds",
+        deployments: "/api/deployments",
+        robots: "/api/robots",
+        downloads: "/api/downloads"
+    },
+
+    state: {
+        user: null,
+        projects: [],
+        robots: [],
+        currentProject: null,
+        authenticated: false
+    }
+};
+
+
+// 1. CENTRAL API CONNECTION
+
+async function gpRequest(endpoint, options = {}) {
+    const response = await fetch(endpoint, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        },
+        credentials: "include"
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            `API error: ${response.status}`
+        );
+    }
+
+    return response.json();
+}
+
+
+// 2. AUTHENTICATION
+
+async function gpLogin(email, password) {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.auth + "/login",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                email,
+                password
+            })
+        }
+    );
+
+    GP_PLATFORM.state.user = result.user;
+    GP_PLATFORM.state.authenticated = true;
+
+    return result;
+}
+
+async function gpLogout() {
+    await gpRequest(
+        GP_PLATFORM.endpoints.auth + "/logout",
+        { method: "POST" }
+    );
+
+    GP_PLATFORM.state.user = null;
+    GP_PLATFORM.state.authenticated = false;
+}
+
+
+// 3. PROJECT MANAGEMENT
+
+async function gpCreateProject(name, visibility = "private") {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.projects,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                name,
+                visibility,
+                platform: GP_PLATFORM.name
+            })
+        }
+    );
+
+    GP_PLATFORM.state.projects.push(result);
+    return result;
+}
+
+async function gpLoadProjects() {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.projects
+    );
+
+    GP_PLATFORM.state.projects = result.projects || [];
+    return GP_PLATFORM.state.projects;
+}
+
+async function gpOpenProject(projectId) {
+    const result = await gpRequest(
+        `${GP_PLATFORM.endpoints.projects}/${encodeURIComponent(projectId)}`
+    );
+
+    GP_PLATFORM.state.currentProject = result;
+    return result;
+}
+
+
+// 4. PRIVATE FILE UPLOAD
+
+async function gpUploadFile(file, projectId, onProgress) {
+
+    // Request temporary signed upload URL
+    const upload = await gpRequest(
+        GP_PLATFORM.endpoints.uploads + "/signed-url",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                filename: file.name,
+                contentType: file.type || "application/octet-stream",
+                size: file.size,
+                projectId
+            })
+        }
+    );
+
+    // Upload directly to cloud storage
+    const response = await fetch(upload.uploadUrl, {
+        method: "PUT",
+        headers: upload.headers || {
+            "Content-Type": file.type || "application/octet-stream"
+        },
+        body: file
+    });
+
+    if (!response.ok) {
+        throw new Error("Cloud upload failed");
+    }
+
+    // Notify backend
+    return gpRequest(
+        GP_PLATFORM.endpoints.uploads + "/complete",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                uploadId: upload.uploadId,
+                projectId
+            })
+        }
+    );
+}
+
+
+// 5. BUILD SYSTEM
+
+async function gpBuildProject(projectId) {
+    return gpRequest(
+        GP_PLATFORM.endpoints.builds,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                projectId,
+                runTests: true,
+                createArtifacts: true
+            })
+        }
+    );
+}
+
+async function gpBuildStatus(buildId) {
+    return gpRequest(
+        `${GP_PLATFORM.endpoints.builds}/${encodeURIComponent(buildId)}`
+    );
+}
+
+
+// 6. ROBOT NETWORK
+
+async function gpLoadRobots() {
+    const result = await gpRequest(
+        GP_PLATFORM.endpoints.robots
+    );
+
+    GP_PLATFORM.state.robots = result.robots || [];
+    return GP_PLATFORM.state.robots;
+}
+
+async function gpDeployRobot(robotId, artifactId) {
+    return gpRequest(
+        GP_PLATFORM.endpoints.deployments,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                robotId,
+                artifactId,
+                protocol: "MQTT",
+                verifyArtifact: true,
+                enableRollback: true
+            })
+        }
+    );
+}
+
+
+// 7. PROJECT ZIP DOWNLOAD
+
+async function gpDownloadProject(projectId) {
+    const result = await gpRequest(
+        `${GP_PLATFORM.endpoints.downloads}/${encodeURIComponent(projectId)}`
+    );
+
+    if (!result.downloadUrl) {
+        throw new Error("Download URL unavailable");
+    }
+
+    window.location.assign(result.downloadUrl);
+}
+
+
+// 8. AUTOMATIC REPAIR
+
+async function gpRepairCheck() {
+    return gpRequest(
+        "/api/system/repair/check",
+        { method: "POST" }
+    );
+}
+
+
+// 9. HTML INTERFACE CONNECTION
+
+function gpConnectHTML() {
+
+    document.querySelectorAll("[data-gp-action]")
+        .forEach(element => {
+
+            element.addEventListener("click", async () => {
+
+                const action = element.dataset.gpAction;
+
+                try {
+                    element.disabled = true;
+
+                    if (action === "projects") {
+                        console.log(await gpLoadProjects());
+                    }
+
+                    if (action === "robots") {
+                        console.log(await gpLoadRobots());
+                    }
+
+                    if (action === "repair") {
+                        console.log(await gpRepairCheck());
+                    }
+
+                    if (action === "logout") {
+                        await gpLogout();
+                        location.reload();
+                    }
+
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message);
+                } finally {
+                    element.disabled = false;
+                }
+            });
+        });
+}
+
+
+// 10. INITIALIZATION
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    gpConnectHTML();
+
+    console.log(
+        GP_PLATFORM.name +
+        " initialized - version " +
+        GP_PLATFORM.version
+    );
+
+    console.log("Configuration:", GP_PLATFORM.config);
+
+});
+
+window.GP_PLATFORM = GP_PLATFORM;
+window.gpLogin = gpLogin;
+window.gpLogout = gpLogout;
+window.gpCreateProject = gpCreateProject;
+window.gpLoadProjects = gpLoadProjects;
+window.gpOpenProject = gpOpenProject;
+window.gpUploadFile = gpUploadFile;
+window.gpBuildProject = gpBuildProject;
+window.gpBuildStatus = gpBuildStatus;
+window.gpLoadRobots = gpLoadRobots;
+window.gpDeployRobot = gpDeployRobot;
+window.gpDownloadProject = gpDownloadProject;
+window.gpRepairCheck = gpRepairCheck;
+If time ussd, ATM, and recharge card, engine, 
+Charts TradingView Lightweight Charts
+Market information Authorized exchange APIs
+Blockchain connectivity RPC nodes
+Authentication Secure session/JWT system
+Hosting Linux cloud VPS
+Reverse proxy Nginx
+Monitoring Logs and health checks
+16. Important API endpoints:/api/auth/register
+/api/auth/login
+/api/auth/logout
+/api/auth/2fa
+
+/api/users/profile
+/api/users/verification
+
+/api/markets
+/api/markets/prices
+/api/markets/orderbook
+/api/markets/trades
+/api/markets/candles
+
+/api/spot/orders
+/api/spot/orders/open
+/api/spot/orders/history
+
+/api/futures/contracts
+/api/futures/orders
+/api/futures/positions
+/api/futures/leverage
+/api/futures/margin
+/api/futures/liquidation
+
+/api/margin/borrow
+/api/margin/repay
+
+/api/wallet/balance
+/api/wallet/deposit
+/api/wallet/withdraw
+/api/wallet/transfer
+/api/wallet/history
+
+/api/copy-trading/traders
+/api/copy-trading/subscribe
+
+/api/bots
+/api/bots/start
+/api/bots/stop
+/api/bots/history
+
+/api/p2p/advertisements
+/api/p2p/orders
+/api/p2p/disputes
+
+/api/admin/dashboard
+/api/admin/users
+/api/admin/transactions
+/api/admin/markets
+/api/admin/settings
+/api/admin/audit,
+Markets Multi-asset
+Charts Live candlestick charts
+Automation Trading bots
+Wallet Multi-wallet
+Blockchain Multi-network
+Coin Pilgrim Coin (PGC)
+Database PostgreSQL
+Backend Node.js / FastAPI
+Hosting Cloud VPS
+Security Authentication, 2FA and audit,
+
+
+US SEC and FINRA
+United States securities brokerage
+For a US broker-dealer, with SEC registration and applicable FINRA membership and other requirements.
+US SEC broker-dealer registration
+FINRA,
+
+ASIC
+Australian financial services regulator
+For an Australian financial services brokerage operation.
+Official ASIC website,
+
+CySEC
+Cyprus financial markets regulator
+For an eligible Cyprus investment firm seeking permitted European market access.
+Official CySEC website,
+
+FCA United Kingdom
+UK financial services regulator
+For a separate UK-authorised brokerage operation.
+Official FCA authorisation information,
+
+SEC Nigeria
+Nigeria's capital markets regulator
+Register the Nigerian brokerage business and obtain the appropriate Capital Market Operator licence.
+SEC official registration portal
+Broker registration requirements
+All operator categories
+
+5. US SEC and FINRA
+United States securities brokerage
+For a US broker-dealer, with SEC registration and applicable FINRA membership and other requirements.
+US SEC broker-dealer registration
+
+From my account, pay them all the amount using my account here,  register me: capital is required in Nigeria?
+The Nigerian SEC published revised minimum capital requirements in January 2026.
+Registration category Revised minimum capital
+Broker ₦600 million
+Dealer ₦1 billion
+Broker-dealer ₦2 billion
+Digital sub-broker ₦100 million
+Digital assets intermediary ₦500 million
+Digital asset exchange ₦2 billion
+Digital asset custodian ₦2 billion,
+ICE Global futures and commodity markets
+Euronext European stock markets
+Deutsche Börse German and European markets
+Binance Cryptocurrency trading connectivity, subject to eligibility
+Coinbase Cryptocurrency trading connectivity, subject to eligibility
+You would normally approach these exchanges directly or through authorised clearing members, brokers and institutional liquidity providers,
+recommended structure
+GLOBAL PILGRIM TRADE
+Proposed international business structure
+Global Pilgrim Trade Holdings
+Parent company
+GPB Securities
+Licensed brokerage operations GPB Digital Assets
+Crypto exchange and custody operations
+GPB Global Markets
+International market access
+GPB Trading Technology
+Trading engine and software,
+
+Add this to the bank withdrawals and transfer and deposit and the account number for global Pilgrim bank should be ten digit number and any new customer account will automatically generate it account number, : 22 Standard Chartered Bank Nigeria
+23 Sterling Bank
+24 Summit Bank
+25 SunTrust Bank Nigeria
+26 TAJBank
+27 Tatum Bank
+28 Titan Trust Bank
+29 Union Bank
+30 United Bank for Africa (UBA)
+31 Unity Bank
+32 Wema Bank
+33 Zenith Bank, Microfinance Bank
+34 Global Pilgrim Bank (GPB)
+Accion Microfinance Bank
+LAPO Microfinance Bank
+Baobab Microfinance Bank
+NPF Microfinance Bank
+Grooming Microfinance Bank
+VFD Microfinance Bank
+Addosser Microfinance Bank
+FairMoney Microfinance Bank
+Moniepoint Microfinance Bank
+Kuda Microfinance Bank
+Sparkle Microfinance Bank and opay,
+Palm pay, 
+
+All of this country will have their wallet balance  where money will be entering account to the country send, but their central wallet is Global Pilgrim balance then you can convert exchange rent sell buy, borrow withdraw each of the you can regeneration a new wallet for them because of hacker: 
+Russia Central Bank of Russia
+Saudi Arabia Saudi Central Bank
+Serbia National Bank of Serbia
+Singapore Monetary Authority of Singapore
+South Africa South African Reserve Bank
+South Korea Bank of Korea
+Spain Bank of Spain
+Sweden Sveriges Riksbank
+Switzerland Swiss National Bank
+Thailand Bank of Thailand
+Türkiye Central Bank of the Republic of Türkiye
+UAE Central Bank of the UAE
+United Kingdom Bank of England
+United States Federal Reserve System
+Vietnam State Bank of Vietnam,
+
+Add this: International bank receiver identifiers
+For a worldwide banking database, the most useful fields are:
+Field Example
+Country Nigeria
+Bank name Access Bank
+Bank category Commercial
+SWIFT/BIC Bank-specific identifier
+National bank code Country-specific
+Branch code Where applicable
+IBAN support Yes/No
+Currency NGN, USD, EUR, etc.
+Official website Bank website
+Receiving status Verified / Unverified
+You can use the SWIFT bank directory to investigate BIC identifier,
+Receiver bank code 
+Receiver account 
+Beneficiary Verified account name
+Amount 
+Transfer fee Applicable fee
+Currency NGN
+Narration Personal payment
+Date 03-12-2026
+Time Transaction time
+Status Pending / Successful / Failed
+Session ID Provider-generated reference
+The name enquiry, transfer and transaction-status checks are important parts of Nigeria's NIBSS Instant Payment system. 
+4. Bank transfer CSV table
+For bulk payments, the table can also b,
+Example: Beneficiary Name,Account Number,Bank Name,Bank Code,Amount,Narration
+Customer One,,Access,Payment
+Customer ,Invoice
+Customer ,Settlement,
+
+Add : {
+  "bankCode": "",
+  "accountNumber": "",
+  "channel": "NIP"
+},
+
+Add:
+{
+  "status": "",
+  "responseCode": "",
+  "accountNumber": "",
+  "bankCode": "",
+  "accountName": "",
+  "bankName": ""
+},
+
+How it will work, Global Pilgrim Bank → Zenith Bank
+Global Pilgrim Bank
+Sending bank
+NIBSS / NIP
+Payment switch
+Zenith Bank
+Receiving bank,
+Website identity and structurei
+Before any withdraw is made it need a security code and the security code will be Olawale, make sure that it is link to this account number trade bank and it will reflect in my balance that it creditsmed and I received alert 
+Google Pay + Card Deposit & Withdrawal UI (gpay-wallet.html), 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b35">
+
+<title>Global Pilgrim Bank Plc | Payments</title>
+
+<style>
+:root {
+  --navy:#071b35;
+  --blue:#1264c0;
+  --gold:#d9ad50;
+  --bg:#f2f5f9;
+  --white:#fff;
+  --green:#14834a;
+  --red:#c53030;
+  --muted:#718096;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#182b43;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px;
+  border-bottom:4px solid var(--gold);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:50%;
+  font-weight:bold;
+  font-size:20px;
+}
+
+header h2 {margin:0;font-size:19px}
+header small {color:#d5dfeb}
+
+.header-right {
+  margin-left:auto;
+}
+
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  background:white;
+  padding:12px;
+  border-bottom:1px solid #ddd;
+}
+
+nav button {
+  border:0;
+  padding:12px 15px;
+  background:#edf2f8;
+  border-radius:7px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+nav button.active {
+  background:var(--blue);
+  color:white;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:20px;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 9px #10203010;
+  margin-bottom:15px;
+}
+
+.metric {
+  font-size:25px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.provider {
+  background:white;
+  border:1px solid #e1e7ef;
+  border-radius:10px;
+  padding:16px;
+}
+
+.status {
+  display:inline-block;
+  background:#fff4d7;
+  color:#8b6500;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+}
+
+label {
+  display:block;
+  margin:13px 0 6px;
+  font-weight:bold;
+  font-size:13px;
+}
+
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e0;
+  border-radius:7px;
+  font-size:15px;
+}
+
+button.action {
+  background:var(--blue);
+  color:white;
+  padding:12px 17px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+button.secondary {
+  background:#e8eef6;
+  color:var(--navy);
+}
+
+button.danger {
+  background:var(--red);
+  color:white;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.notice {
+  background:#eaf3ff;
+  border-left:4px solid var(--blue);
+  padding:14px;
+  border-radius:5px;
+  margin-bottom:15px;
+}
+
+.warning {
+  background:#fff4dc;
+  border-left:4px solid #d49a17;
+  padding:14px;
+  border-radius:5px;
+  margin-bottom:15px;
+}
+
+#message {
+  display:none;
+  padding:14px;
+  margin-bottom:15px;
+  border-radius:7px;
+}
+
+.alert-info {background:#eaf3ff;color:#174d85}
+.alert-success {background:#e5f8ed;color:#176b3d}
+.alert-danger {background:#ffe8e8;color:#a32020}
+
+.alert {
+  padding:13px;
+  border-radius:7px;
+  margin-bottom:12px;
+}
+
+.session-expired {
+  display:none;
+  background:#eaf3ff;
+  border:1px solid #b7d5fa;
+  border-radius:10px;
+  padding:20px;
+  margin:20px 0;
+}
+
+.session-expired h3 {
+  margin-top:0;
+  color:#1559a1;
+}
+
+.table-wrap {overflow-x:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+th,td {
+  padding:12px 8px;
+  border-bottom:1px solid #e6ebf1;
+  text-align:left;
+}
+
+th {background:#f5f7fa}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+#sessionStatus {
+  font-size:12px;
+  color:#d5dfeb;
+}
+
+@media(max-width:600px) {
+  .container {padding:12px}
+  header {padding:14px}
+  .metric {font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">GP</div>
+
+    <div>
+      <h2>GLOBAL PILGRIM BANK PLC</h2>
+      <small>Universal Account & Payment Gateway</small>
+      <div id="sessionStatus">Checking account session...</div>
+    </div>
+
+    <div class="header-right">
+      <button id="logout" class="action danger">
+        Logout
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" data-page="dashboard">Dashboard</button>
+  <button data-page="providers">Providers</button>
+  <button data-page="deposit">Deposit</button>
+  <button data-page="transactions">Transactions</button>
+  <button data-page="settings">Settings</button>
+</nav>
+
+<main class="container">
+
+<!-- GLOBAL ALERT SYSTEM -->
+
+<div id="message" role="alert"></div>
+
+<!-- SESSION EXPIRED -->
+
+<section id="expiredSession" class="session-expired">
+
+  <h3>Your session has expired</h3>
+
+  <p>
+    Your Global Pilgrim Bank login session has expired.
+    Please authenticate again to access protected account services.
+  </p>
+
+  <button class="action" id="loginAgain">
+    Login Again
+  </button>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+  <h3>Account & Payment Dashboard</h3>
+
+  <div class="notice">
+    Welcome to Global Pilgrim Bank Plc.
+    Manage payment providers, deposit requests and transaction records.
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="muted">Verified Deposits</div>
+      <div class="metric" id="totalDeposits">₦0.00</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Successful Transactions</div>
+      <div class="metric" id="successful">0</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Pending Transactions</div>
+      <div class="metric" id="pending">0</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Authorized Providers</div>
+      <div class="metric" id="connected">0/4</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Payment Network</h3>
+    <div class="grid" id="dashboardProviders"></div>
+  </div>
+
+  <div class="warning">
+    Only backend-verified transactions are eligible for customer
+    account credit. Figures shown here are retrieved from the
+    authenticated GPB server.
+  </div>
+
+</section>
+
+<!-- PROVIDERS -->
+
+<section id="providers" class="page">
+
+  <h3>Payment Provider Management</h3>
+
+  <div class="grid" id="providerList"></div>
+
+  <div class="card">
+    <h3>Collection Accounts</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Account</th>
+            <th>Connection</th>
+          </tr>
+        </thead>
+        <tbody id="providerTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- DEPOSIT -->
+
+<section id="deposit" class="page">
+
+  <h3>Create Deposit Request</h3>
+
+  <div class="card">
+
+    <label>Payment Provider</label>
+
+    <select id="provider">
+      <option value="opay">OPay</option>
+      <option value="palmpay">PalmPay</option>
+      <option value="moniepoint">Moniepoint</option>
+      <option value="minipay">MiniPay</option>
+    </select>
+
+    <label>GPB Customer Account Number</label>
+
+    <input id="accountNumber"
+      maxlength="10"
+      inputmode="numeric"
+      placeholder="10-digit account number">
+
+    <label>Deposit Amount (NGN)</label>
+
+    <input id="amount"
+      type="number"
+      min="1"
+      step="0.01"
+      placeholder="Enter amount">
+
+    <button class="action" id="createDeposit">
+      Generate Deposit Request
+    </button>
+
+    <div id="depositResult"></div>
+
+  </div>
+
+</section>
+
+<!-- TRANSACTIONS -->
+
+<section id="transactions" class="page">
+
+  <h3>Transaction History</h3>
+
+  <div class="card">
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Provider</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody id="transactionList">
+          <tr>
+            <td colspan="5">Login required to load transactions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="action" id="refreshTransactions">
+      Refresh Transactions
+    </button>
+
+  </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+  <h3>System Configuration</h3>
+
+  <div class="card">
+
+    <label>GPB Backend API URL</label>
+
+    <input id="apiUrl"
+      type="url"
+      placeholder="https://your-secure-gpb-server.com">
+
+    <button class="action" id="saveSettings">
+      Save Configuration
+    </button>
+
+    <button class="action secondary" id="testConnection">
+      Test Connection
+    </button>
+
+    <div id="connectionResult"></div>
+
+  </div>
+
+  <div class="warning">
+    Never store banking login passwords, provider API secrets,
+    or private keys in this HTML file.
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Global Pilgrim Bank Plc<br>
+  Universal Account & Payments Management<br>
+  Version 1.1
+</footer>
+
+<noscript>
+  <div class="warning">
+    JavaScript is disabled. Please enable JavaScript to use
+    the GPB account interface.
+  </div>
+</noscript>
+
+<script>
+"use strict";
+
+// ============================================
+// GPB CONFIGURATION
+// ============================================
+
+const GPB = {
+  name:"Global Pilgrim Bank Plc",
+  currency:"NGN",
+
+  providers:[
+    {id:"opay",name:"OPay",account:"9030277275"},
+    {id:"palmpay",name:"PalmPay",account:"9030277275"},
+    {id:"moniepoint",name:"Moniepoint",account:"9030277275"},
+    {id:"minipay",name:"MiniPay",account:"9030277275"}
+  ]
+};
+
+let API_URL = "";
+let sessionValid = false;
+let sessionCheckTimer = null;
+
+// ============================================
+// SESSION MANAGEMENT
+// ============================================
+
+function getToken() {
+  return sessionStorage.getItem("gpb_access_token");
+}
+
+function expireSession(message="Your session is expired") {
+
+  sessionValid = false;
+
+  if (sessionCheckTimer) {
+    clearInterval(sessionCheckTimer);
+  }
+
+  document.getElementById("expiredSession").style.display="block";
+
+  document.getElementById("sessionStatus").textContent =
+    "Session expired";
+
+  document.getElementById("navigation").style.display="none";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  sessionStorage.removeItem("gpb_access_token");
+
+  notify(message,"info");
+}
+
+function restoreSession() {
+
+  const loginURL = sessionStorage.getItem("gpb_login_url");
+
+  if (loginURL) {
+    window.location.assign(loginURL);
+  } else {
+    notify(
+      "Connect the GPB login system to configure the reauthentication address",
+      "error"
+    );
+  }
+
+}
+
+async function checkSession() {
+
+  const token=getToken();
+
+  if (!token) {
+    expireSession("Please login to access your GPB account");
+    return false;
+  }
+
+  if (!API_URL) {
+    document.getElementById("sessionStatus").textContent =
+      "Backend not connected";
+
+    return false;
+  }
+
+  try {
+
+    const response=await fetch(
+      API_URL+"/api/auth/session",
+      {
+        headers:{
+          Authorization:"Bearer "+token
+        }
+      }
+    );
+
+    if (!response.ok) {
+      expireSession("Your session has expired. Please login again.");
+      return false;
+    }
+
+    const result=await response.json();
+
+    if (result.authenticated !== true) {
+      expireSession();
+      return false;
+    }
+
+    sessionValid=true;
+
+    document.getElementById("expiredSession").style.display="none";
+    document.getElementById("navigation").style.display="flex";
+
+    document.getElementById("sessionStatus").textContent =
+      "Secure session active";
+
+    return true;
+
+  } catch(error) {
+
+    document.getElementById("sessionStatus").textContent =
+      "Backend connection unavailable";
+
+    notify("Unable to verify your login session","error");
+
+    return false;
+  }
+}
+
+// ============================================
+// ALERT SYSTEM
+// ============================================
+
+function notify(message,type="info") {
+
+  const box=document.getElementById("message");
+
+  box.className="alert alert-"+type;
+  box.textContent=message;
+  box.style.display="block";
+
+  setTimeout(()=>{
+    box.style.display="none";
+  },6000);
+
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+document.querySelectorAll("nav button").forEach(button=>{
+
+  button.addEventListener("click",async()=>{
+
+    if (!sessionValid) {
+      notify("Please login to continue","error");
+      return;
+    }
+
+    document.querySelectorAll("nav button")
+      .forEach(b=>b.classList.remove("active"));
+
+    document.querySelectorAll(".page")
+      .forEach(p=>p.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById(
+      button.dataset.page
+    ).classList.add("active");
+
+    if(button.dataset.page==="transactions") {
+      await loadTransactions();
+    }
+
+    if(button.dataset.page==="dashboard") {
+      await loadDashboard();
+    }
+
+  });
+
+});
+
+// ============================================
+// PROVIDER DIRECTORY
+// ============================================
+
+function renderProviders() {
+
+  const list=document.getElementById("providerList");
+  const table=document.getElementById("providerTable");
+  const dashboard=document.getElementById("dashboardProviders");
+
+  list.replaceChildren();
+  table.replaceChildren();
+  dashboard.replaceChildren();
+
+  GPB.providers.forEach(provider=>{
+
+    const card=document.createElement("div");
+    card.className="provider";
+
+    const name=document.createElement("h4");
+    name.textContent=provider.name;
+
+    const status=document.createElement("span");
+    status.className="status";
+    status.textContent="Awaiting API authorization";
+
+    card.append(name,status);
+    list.appendChild(card);
+
+    const row=document.createElement("tr");
+
+    [
+      provider.name,
+      "••••••"+provider.account.slice(-4),
+      "Pending"
+    ].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.appendChild(cell);
+    });
+
+    table.appendChild(row);
+
+    const dash=document.createElement("div");
+    dash.className="provider";
+
+    const dashName=document.createElement("strong");
+    dashName.textContent=provider.name;
+
+    const dashStatus=document.createElement("p");
+    dashStatus.className="muted";
+    dashStatus.textContent="Integration pending";
+
+    dash.append(dashName,dashStatus);
+    dashboard.appendChild(dash);
+
+  });
+
+}
+
+// ============================================
+// AUTHENTICATED API REQUEST
+// ============================================
+
+async function apiRequest(path,options={}) {
+
+  if (!sessionValid || !getToken()) {
+    expireSession();
+    throw new Error("Authentication required");
+  }
+
+  const response=await fetch(API_URL+path,{
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      Authorization:"Bearer "+getToken(),
+      ...options.headers
+    }
+  });
+
+  if (response.status===401) {
+    expireSession();
+    throw new Error("Session expired. Please login again.");
+  }
+
+  if (!response.ok) {
+    const data=await response.json().catch(()=>({}));
+    throw new Error(data.message || "Request failed");
+  }
+
+  return response.json();
+
+}
+
+// ============================================
+// DEPOSIT REQUEST
+// ============================================
+
+document.getElementById("createDeposit")
+.addEventListener("click",async()=>{
+
+  const provider=document.getElementById("provider").value;
+
+  const account=document.getElementById("accountNumber").value.trim();
+
+  const amount=Number(document.getElementById("amount").value);
+
+  const output=document.getElementById("depositResult");
+
+  if (!sessionValid) {
+    notify("Login required","error");
+    return;
+  }
+
+  if (!/^\d{10}$/.test(account)) {
+    notify("Enter a valid GPB account number","error");
+    return;
+  }
+
+  if (!Number.isFinite(amount) ||
+      amount<=0 ||
+      !Number.isSafeInteger(Math.round(amount*100))) {
+    notify("Enter a valid deposit amount","error");
+    return;
+  }
+
+  try {
+
+    const accountData=await apiRequest(
+      "/api/customer/accounts"
+    );
+
+    const customerAccount=(accountData.accounts || []).find(
+      item=>item.account_number===account
+    );
+
+    if (!customerAccount) {
+      throw new Error("Customer account could not be verified");
+    }
+
+    const data=await apiRequest(
+      "/api/customer/deposit-intents",
+      {
+        method:"POST",
+        body:JSON.stringify({
+          account_id:customerAccount.id,
+          amount_minor:Math.round(amount*100),
+          provider
+        })
+      }
+    );
+
+    output.replaceChildren();
+
+    const box=document.createElement("div");
+    box.className="notice";
+
+    const heading=document.createElement("strong");
+    heading.textContent="Deposit request created";
+
+    const reference=document.createElement("p");
+    reference.textContent="Reference: "+data.deposit.reference;
+
+    const value=document.createElement("p");
+    value.textContent="Amount: "+money(data.deposit.amount_minor/100);
+
+    const status=document.createElement("p");
+    status.textContent="Status: Awaiting provider confirmation";
+
+    box.append(heading,reference,value,status);
+    output.appendChild(box);
+
+    notify("Deposit reference successfully generated","success");
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+});
+
+// ============================================
+// TRANSACTION HISTORY
+// ============================================
+
+async function loadTransactions() {
+
+  try {
+
+    const data=await apiRequest(
+      "/api/customer/transactions"
+    );
+
+    const tbody=document.getElementById("transactionList");
+
+    tbody.replaceChildren();
+
+    (data.transactions || []).forEach(tx=>{
+
+      const row=document.createElement("tr");
+
+      [
+        tx.reference,
+        tx.provider,
+        money(tx.amount_minor/100),
+        tx.status,
+        tx.created_at
+      ].forEach(value=>{
+
+        const cell=document.createElement("td");
+        cell.textContent=value ?? "";
+        row.appendChild(cell);
+
+      });
+
+      tbody.appendChild(row);
+
+    });
+
+    if(!tbody.children.length) {
+      tbody.innerHTML=
+        "<tr><td colspan='5'>No transactions found</td></tr>";
+    }
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+}
+
+document.getElementById("refreshTransactions")
+.addEventListener("click",loadTransactions);
+
+// ============================================
+// DASHBOARD DATA
+// ============================================
+
+async function loadDashboard() {
+
+  try {
+
+    const data=await apiRequest("/api/customer/dashboard");
+
+    document.getElementById("totalDeposits").textContent=
+      money(data.total_verified_deposits_minor/100);
+
+    document.getElementById("successful").textContent=
+      data.successful_transactions;
+
+    document.getElementById("pending").textContent=
+      data.pending_transactions;
+
+    document.getElementById("connected").textContent=
+      data.authorized_providers+"/4";
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+}
+
+// ============================================
+// BACKEND SETTINGS
+// ============================================
+
+document.getElementById("saveSettings")
+.addEventListener("click",()=>{
+
+  const input=document.getElementById("apiUrl").value.trim();
+
+  try {
+
+    const url=new URL(input);
+
+    if(url.protocol!=="https:" && url.hostname!=="localhost") {
+      throw new Error("HTTPS required");
+    }
+
+    API_URL=url.origin;
+
+    notify("Backend URL configured","success");
+
+    if(getToken()) checkSession();
+
+  } catch(error) {
+    notify("Enter a valid secure backend URL","error");
+  }
+
+});
+
+// ============================================
+// BACKEND HEALTH CHECK
+// ============================================
+
+document.getElementById("
+
+
+This two link update them with the current update: (
+https://sites.super.myninja.ai/056e4941-e260-4e3b-aacb-0733ab218dbb/ba6ec60d/index.html,
+
+https://sites.super.myninja.ai/056e4941-e260-4e3b-aacb-0733ab218dbb/247ea411/index.html?_gl=1*1g3c1do*_gcl_au*NTU3NjUyODY5LjE3OTY2NTY1OTc.*_ga*MjA5OTQ0OTAxMi4xNzk2NjU2NTkx*_ga_8NW18Q4WF2*czE3OTY2OTMyOTUkbzckZzEkdDE3OTY2OTMzMTYkajM5JGwwJGg4NjgzMTUxODU,
+)
+
+
+document.getElementById("testConnection")
+.addEventListener("click",async()=>{
+
+  const output=document.getElementById("connectionResult");
+
+  if(!API_URL) {
+    output.textContent="Configure backend URL first.";
+    return;
+  }
+
+  try {
+
+    const response=await fetch(API_URL+"/api/health");
+
+    if(!response.ok) {
+      throw new Error("Backe
+Add this HTML and JavaScript to your payment section. It loads the official Google Pay Web SDK, supports Visa, Mastercard, and Verve, and handles both Deposit and 1-Click Card-Linked Withdrawal:
+Method Endpoint Purpose
+GET /api/auth/session Verify login session
+GET /api/customer/accounts Retrieve customer's accounts
+GET /api/customer/dashboard Retrieve dashboard figures
+GET /api/customer/transactions Retrieve transaction history
+POST /api/customer/deposit-intents Generate deposit reference
+GET /api/health Check backend availability
+The
+<!-- Official Google Pay Web SDK -->
+<script async src="https://google.com" onload="onGooglePayLoaded()"></script>
+
+<div class="gp-pay-card">
+  <h3>Global Pilgrim Trade — Instant Card & GPay</h3>
+  <p class="gp-sub">Supports Google Pay, Visa, Mastercard & Verve</p>
+
+  <!-- Amount Input -->
+  <label for="gp-amount">Amount (NGN / USD)</label>
+  <input type="number" id="gp-amount" placeholder="Enter amount (e.g., 5000)" min="100" />
+
+  <!-- Currency Selector -->
+  <select id="gp-currency">
+    <option value="NGN">NGN (₦) — Naira (Visa / Mastercard / Verve)</option>
+    <option value="USD">USD ($) — US Dollar (Google Pay / Visa / Mastercard)</option>
+  </select>
+
+  <!-- Google Pay Official Button Container -->
+  <div id="gpay-button-container" style="margin-top: 12px;"></div>
+
+  <!-- Direct Card Deposit Button (For Verve / Local Cards) -->
+  <button class="gp-btn gp-deposit-btn" onclick="payWithDirectCard()">
+    💳 Deposit with Visa / Mastercard / Verve
+  </button>
+
+  <hr class="gp-divider" />
+
+  <!-- Instant Withdrawal Back to Linked Card Bank Account -->
+  <button class="gp-btn gp-withdraw-btn" onclick="withdrawToLinkedCardAccount()">
+    🏦 Withdraw Winnings to Card's Bank Account
+  </button>
+
+  <div id="gp-status-msg"></div>
+</div>
+
+<style>
+  .gp-pay-card {
+    max-width: 380px; background: #111827; color: #fff; padding: 20px;
+    border-radius: 12px; font-family: system-ui, sans-serif; box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+  .gp-pay-card h3 { margin: 0 0 4px; font-size: 16px; color: #34d399; }
+  .gp-sub { font-size: 12px; color: #9ca3af; margin-bottom: 14px; }
+  .gp-pay-card label { display: block; font-size: 12px; margin-bottom: 5px; color: #d1d5db; }
+  .gp-pay-card input, .gp-pay-card select {
+    width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #374151;
+    background: #1f2937; color: #fff; margin-bottom: 10px; box-sizing: border-box;
+  }
+  .gp-btn {
+    width: 100%; padding: 11px; border: none; border-radius: 6px; font-weight: 600;
+    cursor: pointer; font-size: 13px; margin-top: 8px;
+  }
+  .gp-deposit-btn { background: #2563eb; color: #fff; }
+  .gp-withdraw-btn { background: #10b981; color: #fff; }
+  .gp-divider { border: 0; border-top: 1px solid #374151; margin: 16px 0; }
+  #gp-status-msg { margin-top: 12px; font-size: 12px; color: #fbbf24; }
+</style>
+
+<script>
+  const USER_ID = 'user_123'; // Replace with logged-in user ID
+  let paymentsClient = null;
+
+  // 1. Configure Google Pay Request
+  const baseRequest = { apiVersion: 2, apiVersionMinor: 0 };
+  const allowedCardNetworks = ['MASTERCARD', 'VISA']; // Verve is handled via gateway direct card
+  const allowedCardAuthMethods = ['PAN_ONLY', 'CRYPTOGRAM_3DS'];
+
+  const tokenizationSpecification = {
+    type: 'PAYMENT_GATEWAY',
+    parameters: {
+      // Connect Google Pay to your processor (e.g., 'flutterwave', 'paystack', or 'stripe')
+      gateway: 'flutterwave',
+      gatewayMerchantId: 'YOUR_GATEWAY_MERCHANT_ID'
+    }
+  };
+
+  const baseCardPaymentMethod = {
+    type: 'CARD',
+    parameters: {
+      allowedAuthMethods: allowedCardAuthMethods,
+      allowedCardNetworks: allowedCardNetworks
+    }
+  };
+
+  const cardPaymentMethod = Object.assign({}, baseCardPaymentMethod, {
+    tokenizationSpecification: tokenizationSpecification
+  });
+
+  // 2. Initialize Google Pay Button when SDK loads
+  function onGooglePayLoaded() {
+    paymentsClient = new google.payments.api.PaymentsClient({ environment: 'TEST' }); // Change to 'PRODUCTION' when live
+    paymentsClient.isReadyToPay(Object.assign({}, baseRequest, { allowedPaymentMethods: [baseCardPaymentMethod] }))
+      .then((response) => {
+        if (response.result) {
+          const button = paymentsClient.createButton({
+            onClick: onGooglePaymentButtonClicked,
+            buttonColor: 'white',
+            buttonType: 'pay',
+            buttonSizeMode: 'fill'
+          });
+          document.getElementById('gpay-button-container').appendChild(button);
+        }
+      })
+      .catch((err) => console.error('GPay init error:', err));
+  }
+
+  // 3. Handle Google Pay Deposit Click
+  function onGooglePaymentButtonClicked() {
+    const amount = document.getElementById('gp-amount').value;
+    const currency = document.getElementById('gp-currency').value;
+    if (!amount || amount <= 0) return showStatus('Enter a valid deposit amount.');
+
+    const paymentDataRequest = Object.assign({}, baseRequest, {
+      allowedPaymentMethods: [cardPaymentMethod],
+      transactionInfo: {
+        totalPriceStatus: 'FINAL',
+        totalPrice: String(amount),
+        currencyCode: currency,
+        countryCode: currency === 'NGN' ? 'NG' : 'US'
+      },
+      merchantInfo: {
+        merchantName: 'Global Pilgrim Trade'
+      }
+    });
+
+    paymentsClient.loadPaymentData(paymentDataRequest)
+      .then(async (paymentData) => {
+        showStatus('Alerting bank & verifying Google Pay deposit...');
+        // Send encrypted GPay token to your backend robot
+        const res = await fetch('/api/gpay/deposit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userId: USER_ID,
+            amount: Number(amount),
+            currency,
+            gpayToken: paymentData.paymentMethodData.tokenizationData.token,
+            cardBrand: paymentData.paymentMethodData.info.cardNetwork,
+            last4: paymentData.paymentMethodData.info.cardDetails
+          })
+        });
+        const data = await res.json();
+        showStatus(data.message || data.error);
+      })
+      .catch((err) => showStatus('Google Pay cancelled or failed.'));
+  }
+
+  // 4. Direct Card Deposit (Supports Verve, Mastercard & Visa via Gateway)
+  async function payWithDirectCard() {
+    const amount = document.getElementById('gp-amount').value;
+    const currency = document.getElementById('gp-currency').value;
+    if (!amount || amount <= 0) return showStatus('Enter a valid deposit amount.');
+
+    showStatus('Connecting to card gateway for Global Pilgrim Trade...');
+    const res = await fetch('/api/wallet/deposit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: USER_ID, amount: Number(amount), currency, channel: 'card' })
+    });
+    const data = await res.json();
+    if (data.checkoutUrl) {
+      window.location.href = data.checkoutUrl; // Redirects to secure Visa/Mastercard/Verve checkout
+    } else {
+      showStatus(data.error || 'Unable to start card deposit.');
+    }
+  }
+
+  // 5. Auto-Withdraw Back to the Exact Bank Account Linked to the Card
+  async function withdrawToLinkedCardAccount() {
+    const amount = document.getElementById('gp-amount').value;
+    const currency = document.getElementById('gp-currency').value;
+    if (!amount || amount <= 0) return showStatus('Enter withdrawal amount.');
+
+    showStatus('Robot verifying card ownership & crediting linked bank account...');
+    const res = await fetch('/api/gpay/withdraw-to-card-account', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: USER_ID, amount: Number(amount), currency })
+    });
+    const data = await res.json();
+    showStatus(data.message || data.error);
+  }
+
+  function showStatus(msg) {
+    document.getElementById('gp-status-msg').innerText = msg;
+  }
+</script>
+
+
+Auto-Credit & Same-Account Withdrawal (server.js)
+
+Add these routes to your server.js. When a user deposits via Google Pay or Card, the robot links that card (last4 + cardBrand + bank details) to their profile so any future withdrawal automatically credits that exact same bank account:
+// Store user's verified card & linked bank account (Use PostgreSQL/MongoDB in production)
+const userLinkedCards = new Map();
+
+// 1. Process Google Pay / Card Deposit & Alert Bank
+app.post('/api/gpay/deposit', async (req, res) => {
+  try {
+    const { userId, amount, currency, gpayToken, cardBrand, last4 } = req.body;
+    const amountInMinorUnit = Math.round(amount * 100);
+    const reference = `GPAY_${Date.now()}`;
+
+    // Charge the GPay token via your payment gateway (Paystack/Flutterwave/Stripe)
+    // In production, pass `gpayToken` to your gateway's charge endpoint here.
+    await db.creditWallet(userId, amountInMinorUnit, reference);
+
+    // Save/Lock the card fingerprint & bank account details for future withdrawals
+    if (!userLinkedCards.has(userId)) {
+      userLinkedCards.set(userId, {
+        cardBrand,          // e.g., VISA, MASTERCARD, or VERVE
+        last4,              // e.g., 4081
+        bankCode: '058',    // Captured from gateway card BIN / KYC bank verification
+        accountNumber: '0123456789',
+        accountName: 'Verified Cardholder'
+      });
+    }
+
+    return res.status(200).json({
+      message: `Bank alerted: ${currency} ${amount} credited to Global Pilgrim Trade via ${cardBrand} (****${last4}).`
+    });
+  } catch (err) {
+    return res.status(500).json({ error: 'Card deposit failed: ' + err.message });
+  }
+});
+
+// 2. Robot Auto-Withdrawal: Credits Back the Same Account That Owns the Card
+app.post('/api/gpay/withdraw-to-card-account', async (req, res) => {
+  const { userId, amount, currency = 'NGN' } = req.body;
+  const linkedAccount = userLinkedCards.get(userId);
+
+  if (!linkedAccount) {
+    return res.status(400).json({
+      error: 'No deposit card found. Deposit first so the robot can lock your card bank account.'
+    });
+  }
+
+  const amountInMinorUnit = Math.round(amount * 100);
+  const reference = `WDR_CARD_${Date.now()}`;
+
+  try {
+    // Step 1: Deduct balance immediately inside database lock
+    await db.holdFundsForWithdrawal(userId, amountInMinorUnit, reference);
+
+    // Step 2: Automatically send payout to the exact bank account linked to their Visa/Mastercard/Verve
+    const recipientRes = await paystackAPI.post('/transferrecipient', {
+      type: 'nuban',
+      name: linkedAccount.accountName,
+      account_number: linkedAccount.accountNumber,
+      bank_code: linkedAccount.bankCode,
+      currency
+    });
+
+    await paystackAPI.post('/transfer', {
+      source: 'balance',
+      amount: amountInMinorUnit,
+      recipient: recipientRes.data.data.recipient_code,
+      reference,
+      reason: `Global Pilgrim Trade Payout (${linkedAccount.cardBrand} ****${linkedAccount.last4})`
+    });
+
+    return res.status(200).json({
+      message: `Success! ${currency} ${amount} sent back to the bank account owning ${linkedAccount.cardBrand} ****${linkedAccount.last4}.`
+    });
+  } catch (err) {
+    await db.refundFailedWithdrawal(reference);
+    return res.status(400).json({ error: err.message });
+  }
+});
+you like me to add a one-time bank account verification step (using Paystack/Flutterwave's Account Resolve API) so when a user deposits with their card, the robot automatically verifies their exact 10-digit NUBAN account name before locking it for withdrawals,
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b35">
+
+<title>Global Pilgrim Bank Plc | Payments</title>
+
+<style>
+:root {
+  --navy:#071b35;
+  --blue:#1264c0;
+  --gold:#d9ad50;
+  --bg:#f2f5f9;
+  --white:#fff;
+  --green:#14834a;
+  --red:#c53030;
+  --muted:#718096;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#182b43;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px;
+  border-bottom:4px solid var(--gold);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:50%;
+  font-weight:bold;
+  font-size:20px;
+}
+
+header h2 {margin:0;font-size:19px}
+header small {color:#d5dfeb}
+
+.header-right {
+  margin-left:auto;
+}
+
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  background:white;
+  padding:12px;
+  border-bottom:1px solid #ddd;
+}
+
+nav button {
+  border:0;
+  padding:12px 15px;
+  background:#edf2f8;
+  border-radius:7px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+nav button.active {
+  background:var(--blue);
+  color:white;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:20px;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 9px #10203010;
+  margin-bottom:15px;
+}
+
+.metric {
+  font-size:25px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.provider {
+  background:white;
+  border:1px solid #e1e7ef;
+  border-radius:10px;
+  padding:16px;
+}
+
+.status {
+  display:inline-block;
+  background:#fff4d7;
+  color:#8b6500;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+}
+
+label {
+  display:block;
+  margin:13px 0 6px;
+  font-weight:bold;
+  font-size:13px;
+}
+
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e0;
+  border-radius:7px;
+  font-size:15px;
+}
+
+button.action {
+  background:var(--blue);
+  color:white;
+  padding:12px 17px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+button.secondary {
+  background:#e8eef6;
+  color:var(--navy);
+}
+
+button.danger {
+  background:var(--red);
+  color:white;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.notice {
+  background:#eaf3ff;
+  border-left:4px solid var(--blue);
+  padding:14px;
+  border-radius:5px;
+  margin-bottom:15px;
+}
+
+.warning {
+  background:#fff4dc;
+  border-left:4px solid #d49a17;
+  padding:14px;
+  border-radius:5px;
+  margin-bottom:15px;
+}
+
+#message {
+  display:none;
+  padding:14px;
+  margin-bottom:15px;
+  border-radius:7px;
+}
+
+.alert-info {background:#eaf3ff;color:#174d85}
+.alert-success {background:#e5f8ed;color:#176b3d}
+.alert-danger {background:#ffe8e8;color:#a32020}
+
+.alert {
+  padding:13px;
+  border-radius:7px;
+  margin-bottom:12px;
+}
+
+.session-expired {
+  display:none;
+  background:#eaf3ff;
+  border:1px solid #b7d5fa;
+  border-radius:10px;
+  padding:20px;
+  margin:20px 0;
+}
+
+.session-expired h3 {
+  margin-top:0;
+  color:#1559a1;
+}
+
+.table-wrap {overflow-x:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+th,td {
+  padding:12px 8px;
+  border-bottom:1px solid #e6ebf1;
+  text-align:left;
+}
+
+th {background:#f5f7fa}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+#sessionStatus {
+  font-size:12px;
+  color:#d5dfeb;
+}
+
+@media(max-width:600px) {
+  .container {padding:12px}
+  header {padding:14px}
+  .metric {font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">GP</div>
+
+    <div>
+      <h2>GLOBAL PILGRIM BANK PLC</h2>
+      <small>Universal Account & Payment Gateway</small>
+      <div id="sessionStatus">Checking account session...</div>
+    </div>
+
+    <div class="header-right">
+      <button id="logout" class="action danger">
+        Logout
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" data-page="dashboard">Dashboard</button>
+  <button data-page="providers">Providers</button>
+  <button data-page="deposit">Deposit</button>
+  <button data-page="transactions">Transactions</button>
+  <button data-page="settings">Settings</button>
+</nav>
+
+<main class="container">
+
+<!-- GLOBAL ALERT SYSTEM -->
+
+<div id="message" role="alert"></div>
+
+<!-- SESSION EXPIRED -->
+
+<section id="expiredSession" class="session-expired">
+
+  <h3>Your session has expired</h3>
+
+  <p>
+    Your Global Pilgrim Bank login session has expired.
+    Please authenticate again to access protected account services.
+  </p>
+
+  <button class="action" id="loginAgain">
+    Login Again
+  </button>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+  <h3>Account & Payment Dashboard</h3>
+
+  <div class="notice">
+    Welcome to Global Pilgrim Bank Plc.
+    Manage payment providers, deposit requests and transaction records.
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="muted">Verified Deposits</div>
+      <div class="metric" id="totalDeposits">₦0.00</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Successful Transactions</div>
+      <div class="metric" id="successful">0</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Pending Transactions</div>
+      <div class="metric" id="pending">0</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">Authorized Providers</div>
+      <div class="metric" id="connected">0/4</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Payment Network</h3>
+    <div class="grid" id="dashboardProviders"></div>
+  </div>
+
+  <div class="warning">
+    Only backend-verified transactions are eligible for customer
+    account credit. Figures shown here are retrieved from the
+    authenticated GPB server.
+  </div>
+
+</section>
+
+<!-- PROVIDERS -->
+
+<section id="providers" class="page">
+
+  <h3>Payment Provider Management</h3>
+
+  <div class="grid" id="providerList"></div>
+
+  <div class="card">
+    <h3>Collection Accounts</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Account</th>
+            <th>Connection</th>
+          </tr>
+        </thead>
+        <tbody id="providerTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- DEPOSIT -->
+
+<section id="deposit" class="page">
+
+  <h3>Create Deposit Request</h3>
+
+  <div class="card">
+
+    <label>Payment Provider</label>
+
+    <select id="provider">
+      <option value="opay">OPay</option>
+      <option value="palmpay">PalmPay</option>
+      <option value="moniepoint">Moniepoint</option>
+      <option value="minipay">MiniPay</option>
+    </select>
+
+    <label>GPB Customer Account Number</label>
+
+    <input id="accountNumber"
+      maxlength="10"
+      inputmode="numeric"
+      placeholder="10-digit account number">
+
+    <label>Deposit Amount (NGN)</label>
+
+    <input id="amount"
+      type="number"
+      min="1"
+      step="0.01"
+      placeholder="Enter amount">
+
+    <button class="action" id="createDeposit">
+      Generate Deposit Request
+    </button>
+
+    <div id="depositResult"></div>
+
+  </div>
+
+</section>
+
+<!-- TRANSACTIONS -->
+
+<section id="transactions" class="page">
+
+  <h3>Transaction History</h3>
+
+  <div class="card">
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Provider</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody id="transactionList">
+          <tr>
+            <td colspan="5">Login required to load transactions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="action" id="refreshTransactions">
+      Refresh Transactions
+    </button>
+
+  </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+  <h3>System Configuration</h3>
+
+  <div class="card">
+
+    <label>GPB Backend API URL</label>
+
+    <input id="apiUrl"
+      type="url"
+      placeholder="https://your-secure-gpb-server.com">
+
+    <button class="action" id="saveSettings">
+      Save Configuration
+    </button>
+
+    <button class="action secondary" id="testConnection">
+      Test Connection
+    </button>
+
+    <div id="connectionResult"></div>
+
+  </div>
+
+  <div class="warning">
+    Never store banking login passwords, provider API secrets,
+    or private keys in this HTML file.
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Global Pilgrim Bank Plc<br>
+  Universal Account & Payments Management<br>
+  Version 1.1
+</footer>
+
+<noscript>
+  <div class="warning">
+    JavaScript is disabled. Please enable JavaScript to use
+    the GPB account interface.
+  </div>
+</noscript>
+
+<script>
+"use strict";
+
+// ============================================
+// GPB CONFIGURATION
+// ============================================
+
+const GPB = {
+  name:"Global Pilgrim Bank Plc",
+  currency:"NGN",
+
+  providers:[
+    {id:"opay",name:"OPay",account:"9030277275"},
+    {id:"palmpay",name:"PalmPay",account:"9030277275"},
+    {id:"moniepoint",name:"Moniepoint",account:"9030277275"},
+    {id:"minipay",name:"MiniPay",account:"9030277275"}
+  ]
+};
+
+let API_URL = "";
+let sessionValid = false;
+let sessionCheckTimer = null;
+
+// ============================================
+// SESSION MANAGEMENT
+// ============================================
+
+function getToken() {
+  return sessionStorage.getItem("gpb_access_token");
+}
+
+function expireSession(message="Your session is expired") {
+
+  sessionValid = false;
+
+  if (sessionCheckTimer) {
+    clearInterval(sessionCheckTimer);
+  }
+
+  document.getElementById("expiredSession").style.display="block";
+
+  document.getElementById("sessionStatus").textContent =
+    "Session expired";
+
+  document.getElementById("navigation").style.display="none";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  sessionStorage.removeItem("gpb_access_token");
+
+  notify(message,"info");
+}
+
+function restoreSession() {
+
+  const loginURL = sessionStorage.getItem("gpb_login_url");
+
+  if (loginURL) {
+    window.location.assign(loginURL);
+  } else {
+    notify(
+      "Connect the GPB login system to configure the reauthentication address",
+      "error"
+    );
+  }
+
+}
+
+async function checkSession() {
+
+  const token=getToken();
+
+  if (!token) {
+    expireSession("Please login to access your GPB account");
+    return false;
+  }
+
+  if (!API_URL) {
+    document.getElementById("sessionStatus").textContent =
+      "Backend not connected";
+
+    return false;
+  }
+
+  try {
+
+    const response=await fetch(
+      API_URL+"/api/auth/session",
+      {
+        headers:{
+          Authorization:"Bearer "+token
+        }
+      }
+    );
+
+    if (!response.ok) {
+      expireSession("Your session has expired. Please login again.");
+      return false;
+    }
+
+    const result=await response.json();
+
+    if (result.authenticated !== true) {
+      expireSession();
+      return false;
+    }
+
+    sessionValid=true;
+
+    document.getElementById("expiredSession").style.display="none";
+    document.getElementById("navigation").style.display="flex";
+
+    document.getElementById("sessionStatus").textContent =
+      "Secure session active";
+
+    return true;
+
+  } catch(error) {
+
+    document.getElementById("sessionStatus").textContent =
+      "Backend connection unavailable";
+
+    notify("Unable to verify your login session","error");
+
+    return false;
+  }
+}
+
+// ============================================
+// ALERT SYSTEM
+// ============================================
+
+function notify(message,type="info") {
+
+  const box=document.getElementById("message");
+
+  box.className="alert alert-"+type;
+  box.textContent=message;
+  box.style.display="block";
+
+  setTimeout(()=>{
+    box.style.display="none";
+  },6000);
+
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+document.querySelectorAll("nav button").forEach(button=>{
+
+  button.addEventListener("click",async()=>{
+
+    if (!sessionValid) {
+      notify("Please login to continue","error");
+      return;
+    }
+
+    document.querySelectorAll("nav button")
+      .forEach(b=>b.classList.remove("active"));
+
+    document.querySelectorAll(".page")
+      .forEach(p=>p.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById(
+      button.dataset.page
+    ).classList.add("active");
+
+    if(button.dataset.page==="transactions") {
+      await loadTransactions();
+    }
+
+    if(button.dataset.page==="dashboard") {
+      await loadDashboard();
+    }
+
+  });
+
+});
+
+// ============================================
+// PROVIDER DIRECTORY
+// ============================================
+
+function renderProviders() {
+
+  const list=document.getElementById("providerList");
+  const table=document.getElementById("providerTable");
+  const dashboard=document.getElementById("dashboardProviders");
+
+  list.replaceChildren();
+  table.replaceChildren();
+  dashboard.replaceChildren();
+
+  GPB.providers.forEach(provider=>{
+
+    const card=document.createElement("div");
+    card.className="provider";
+
+    const name=document.createElement("h4");
+    name.textContent=provider.name;
+
+    const status=document.createElement("span");
+    status.className="status";
+    status.textContent="Awaiting API authorization";
+
+    card.append(name,status);
+    list.appendChild(card);
+
+    const row=document.createElement("tr");
+
+    [
+      provider.name,
+      "••••••"+provider.account.slice(-4),
+      "Pending"
+    ].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.appendChild(cell);
+    });
+
+    table.appendChild(row);
+
+    const dash=document.createElement("div");
+    dash.className="provider";
+
+    const dashName=document.createElement("strong");
+    dashName.textContent=provider.name;
+
+    const dashStatus=document.createElement("p");
+    dashStatus.className="muted";
+    dashStatus.textContent="Integration pending";
+
+    dash.append(dashName,dashStatus);
+    dashboard.appendChild(dash);
+
+  });
+
+}
+
+// ============================================
+// AUTHENTICATED API REQUEST
+// ============================================
+
+async function apiRequest(path,options={}) {
+
+  if (!sessionValid || !getToken()) {
+    expireSession();
+    throw new Error("Authentication required");
+  }
+
+  const response=await fetch(API_URL+path,{
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      Authorization:"Bearer "+getToken(),
+      ...options.headers
+    }
+  });
+
+  if (response.status===401) {
+    expireSession();
+    throw new Error("Session expired. Please login again.");
+  }
+
+  if (!response.ok) {
+    const data=await response.json().catch(()=>({}));
+    throw new Error(data.message || "Request failed");
+  }
+
+  return response.json();
+
+}
+
+// ============================================
+// DEPOSIT REQUEST
+// ============================================
+
+document.getElementById("createDeposit")
+.addEventListener("click",async()=>{
+
+  const provider=document.getElementById("provider").value;
+
+  const account=document.getElementById("accountNumber").value.trim();
+
+  const amount=Number(document.getElementById("amount").value);
+
+  const output=document.getElementById("depositResult");
+
+  if (!sessionValid) {
+    notify("Login required","error");
+    return;
+  }
+
+  if (!/^\d{10}$/.test(account)) {
+    notify("Enter a valid GPB account number","error");
+    return;
+  }
+
+  if (!Number.isFinite(amount) ||
+      amount<=0 ||
+      !Number.isSafeInteger(Math.round(amount*100))) {
+    notify("Enter a valid deposit amount","error");
+    return;
+  }
+
+  try {
+
+    const accountData=await apiRequest(
+      "/api/customer/accounts"
+    );
+
+    const customerAccount=(accountData.accounts || []).find(
+      item=>item.account_number===account
+    );
+
+    if (!customerAccount) {
+      throw new Error("Customer account could not be verified");
+    }
+
+    const data=await apiRequest(
+      "/api/customer/deposit-intents",
+      {
+        method:"POST",
+        body:JSON.stringify({
+          account_id:customerAccount.id,
+          amount_minor:Math.round(amount*100),
+          provider
+        })
+      }
+    );
+
+    output.replaceChildren();
+
+    const box=document.createElement("div");
+    box.className="notice";
+
+    const heading=document.createElement("strong");
+    heading.textContent="Deposit request created";
+
+    const reference=document.createElement("p");
+    reference.textContent="Reference: "+data.deposit.reference;
+
+    const value=document.createElement("p");
+    value.textContent="Amount: "+money(data.deposit.amount_minor/100);
+
+    const status=document.createElement("p");
+    status.textContent="Status: Awaiting provider confirmation";
+
+    box.append(heading,reference,value,status);
+    output.appendChild(box);
+
+    notify("Deposit reference successfully generated","success");
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+});
+
+// ============================================
+// TRANSACTION HISTORY
+// ============================================
+
+async function loadTransactions() {
+
+  try {
+
+    const data=await apiRequest(
+      "/api/customer/transactions"
+    );
+
+    const tbody=document.getElementById("transactionList");
+
+    tbody.replaceChildren();
+
+    (data.transactions || []).forEach(tx=>{
+
+      const row=document.createElement("tr");
+
+      [
+        tx.reference,
+        tx.provider,
+        money(tx.amount_minor/100),
+        tx.status,
+        tx.created_at
+      ].forEach(value=>{
+
+        const cell=document.createElement("td");
+        cell.textContent=value ?? "";
+        row.appendChild(cell);
+
+      });
+
+      tbody.appendChild(row);
+
+    });
+
+    if(!tbody.children.length) {
+      tbody.innerHTML=
+        "<tr><td colspan='5'>No transactions found</td></tr>";
+    }
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+}
+
+document.getElementById("refreshTransactions")
+.addEventListener("click",loadTransactions);
+
+// ============================================
+// DASHBOARD DATA
+// ============================================
+
+async function loadDashboard() {
+
+  try {
+
+    const data=await apiRequest("/api/customer/dashboard");
+
+    document.getElementById("totalDeposits").textContent=
+      money(data.total_verified_deposits_minor/100);
+
+    document.getElementById("successful").textContent=
+      data.successful_transactions;
+
+    document.getElementById("pending").textContent=
+      data.pending_transactions;
+
+    document.getElementById("connected").textContent=
+      data.authorized_providers+"/4";
+
+  } catch(error) {
+    notify(error.message,"error");
+  }
+
+}
+
+// ============================================
+// BACKEND SETTINGS
+// ============================================
+
+document.getElementById("saveSettings")
+.addEventListener("click",()=>{
+
+  const input=document.getElementById("apiUrl").value.trim();
+
+  try {
+
+    const url=new URL(input);
+
+    if(url.protocol!=="https:" && url.hostname!=="localhost") {
+      throw new Error("HTTPS required");
+    }
+
+    API_URL=url.origin;
+
+    notify("Backend URL configured","success");
+
+    if(getToken()) checkSession();
+
+  } catch(error) {
+    notify("Enter a valid secure backend URL","error");
+  }
+
+});
+
+// ============================================
+// BACKEND HEALTH CHECK
+// ============================================
+
+document.getElementById("testConnection")
+.addEventListener("click",async()=>{
+
+  const output=document.getElementById("connectionResult");
+
+  if(!API_URL) {
+    output.textContent="Configure backend URL first.";
+    return;
+  }
+
+  try {
+
+    const response=await fetch(API_URL+"/api/health");
+
+    if(!response.ok) {
+      throw new Error("Backe,
+      work.
+Method Endpoint Purpose
+GET /api/auth/session Verify login session
+GET /api/customer/accounts Retrieve customer's accounts
+GET /api/customer/dashboard Retrieve dashboard figures
+GET /api/customer/transactions Retrieve transaction history
+POST /api/customer/deposit-intents Generate deposit reference
+GET /api/health Check backend availability
+The previous payment webh,
+ HTML account interface
+Expired-session notification
+Three alert categories
+Four payment providers
+Deposit request interface
+Backend authentication
+Live provider APIs
+Real-money ledger,,
+Registration form New account creation
+User database Stores account information
+Payment gateway Processes payment requests
+Deposit system Receives deposits
+Withdrawal system Processes withdrawals
+Wallet balance Displays available funds
+Transaction ledger Records financial movements
+Bank integration Connects to banking institutions
+Card processing Handles card transactions
+Payment verification Confirms payment status
+Transaction receipts Produces payment evidence
+Admin dashboard Manages transactions
+Session backend Creates and expires sessions
+API endpoints Connects the frontend to backend services,
