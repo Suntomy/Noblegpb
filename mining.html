@@ -3,301 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Section C · Global Pilgrim Mining — Pilgrim Coin (PGC)</title>
-<meta name="description" content="Global Pilgrim Mining: non-stop Pilgrim Coin mining, six digital-asset wallets, mining balance conversion and wallet regeneration.">
-<link rel="stylesheet" href="assets/css/styles.css">
-<link rel="stylesheet" href="assets/css/sections.css">
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
-<link rel="stylesheet" href="assets/css/support.css">
+<meta name="theme-color" content="#050d1a">
+<meta name="gp-build" content="GP-2026-CORE">
+<title>Global Pilgrim Mining — Operations</title>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="mining">
+<body data-page="mining" data-gate="on">
 
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="index.html">
-      <div class="brand-mark">GP</div>
-      <div class="brand-text"><b>Global Pilgrim Group</b><span>Section C · Mining</span></div>
-    </a>
-    <nav class="nav-links">
-      <a href="index.html" data-nav="home">Home</a>
-      <a href="bank.html" data-nav="bank">Section A · Bank</a>
-      <a href="trading.html" data-nav="trading">Section B · Trading</a>
-      <a href="mining.html" data-nav="mining">Section C · Mining</a>
-      <a href="gpay-wallet.html" data-nav="gpay">Pay & Crypto</a>
-      <a href="robot.html" data-nav="robot">Robot</a>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="brandline">
+      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
+        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
+        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
+      </svg>
+      <div>
+        <div class="nm">GLOBAL PILGRIM</div>
+        <div class="dv">Mining</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Cover</a>
+      <a href="bank.html">Banking</a>
+      <a href="trading.html">Trading</a>
+      <a href="mining.html" class="on">Mining</a>
+      <a href="regulatory.html">Regulatory</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="login.html">Sign in</a>
+      <a href="account.html">Account</a>
     </nav>
-    <div class="nav-cta">
-      <a class="btn btn-ghost btn-sm" href="bank.html" data-session-account>—</a>
-      <a class="btn btn-gold btn-sm" href="#" data-logout>Sign out</a>
-      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="right">
+      <span class="pill off" id="feedStatus"><span class="led"></span>Feed not connected</span>
+      <span class="pill" id="integrity">build</span>
     </div>
   </div>
-</header>
-
-<div class="mobile-bar">
-  <button class="btn btn-ghost btn-sm" id="sideToggle" type="button">☰ Menu</button>
-  <span class="mono" data-session-account>—</span>
-</div>
-
-<div class="wrap" id="gate" style="padding:60px 0 90px">
-  <div class="auth-card" style="max-width:520px;margin:0 auto;text-align:center">
-    <div class="eyebrow">Section C · Global Pilgrim Mining</div>
-    <h2 style="margin:10px 0">Sign in to open the mine</h2>
-    <p class="muted small">Mining rights, wallets and the mining balance are tied to your Global Pilgrim identity.</p>
-    <div class="row" style="justify-content:center;margin-top:18px">
-      <a class="btn btn-gold" href="bank.html?auth=login">Sign in</a>
-      <a class="btn btn-ghost" href="bank.html?auth=register">Open an account</a>
-    </div>
-  </div>
-</div>
-
-<div class="app-shell hidden" id="appShell">
-  <aside class="sidebar" id="sidebar">
-    <div class="side-group">
-      <div class="side-label">Mining</div>
-      <button class="side-link active" data-view="mine" type="button"><span class="si">⛏</span> Mining floor</button>
-      <button class="side-link" data-view="wallets" type="button"><span class="si">◎</span> Wallets</button>
-      <button class="side-link" data-view="convert" type="button"><span class="si">⇄</span> Convert</button>
-    </div>
-    <div class="side-group">
-      <div class="side-label">Records</div>
-      <button class="side-link" data-view="logs" type="button"><span class="si">▤</span> Mining log</button>
-      <button class="side-link" data-view="conversions" type="button"><span class="si">▥</span> Conversions</button>
-      <button class="side-link" data-view="rights" type="button"><span class="si">⛨</span> Mining rights</button>
-    </div>
-    <div class="side-group">
-      <div class="side-label">Reference</div>
-      <button class="side-link" data-view="coin" type="button"><span class="si">◆</span> Pilgrim Coin</button>
-      <button class="side-link" data-view="network" type="button"><span class="si">◈</span> Network</button>
-    </div>
-    <div class="side-foot">
-      <div data-session-name>Guest</div>
-      <div class="mono" data-session-account>—</div>
-      <div style="margin-top:8px"><a href="trading.html">← Section B · Trading</a></div>
-      <div><a href="bank.html">Section A · Bank →</a></div>
-    </div>
-  </aside>
 
   <main class="main">
+    <div class="wrap">
 
-    <!-- MINING FLOOR -->
-    <section class="tab-panel active" id="view-mine">
       <div class="page-head">
-        <div><h2>Pilgrim Coin mining floor</h2><p>Non-stop accrual. Mining continues while you are offline until you stop it.</p></div>
-        <div class="page-actions">
-          <span class="badge badge-gold" id="rightsBadge">Mining rights: checking…</span>
-          <button class="btn btn-ghost btn-sm" id="regenAll" type="button">Regenerate wallets</button>
+        <h1>Mining operations</h1>
+        <p>Production telemetry, site compliance and offtake settlement for mineral extraction. Operational data is supplied by the site telemetry API.</p>
+      </div>
+
+      <div class="reg-strip">
+        <span class="ic">▲</span>
+        <div>
+          <b>Regulatory disclosure.</b> Mineral extraction requires a title issued by the Nigerian Mining Cadastre Office under the Minerals and Mining Act. Any investment product linked to production is additionally a regulated collective investment scheme.
+          Title: <span data-lic="mining.licenceNumber"></span> · status <span data-lic-status="mining.status"></span>.
+          <a href="regulatory.html">Full regulatory statement →</a>
         </div>
       </div>
 
-      <div class="mine-hero" style="margin-bottom:16px">
-        <div class="row-between" style="position:relative;z-index:2;align-items:flex-start;gap:20px;flex-wrap:wrap">
-          <div>
-            <div class="eyebrow">Mining balance · USD</div>
-            <div style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums" id="mineBalance">$0.00</div>
-            <div class="muted small" style="margin-top:4px">Accrued from six active wallets · withdrawable to crypto, cash, bank or GPB</div>
-            <div class="row" style="margin-top:16px">
-              <button class="btn btn-gold" id="mineToggle" type="button">Start mining</button>
-              <button class="btn btn-ghost" id="minePause" type="button">Stop</button>
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="card metric">
+          <div class="k">Monthly output</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting telemetry</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Active sites</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting telemetry</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Recovery rate</div>
+          <div class="v mute">—</div>
+          <div class="d">Awaiting telemetry</div>
+        </div>
+        <div class="card metric">
+          <div class="k">Compliance</div>
+          <div class="v" style="font-size:19px">Under review</div>
+          <div class="d">Title &amp; environmental status</div>
+        </div>
+      </div>
+
+      <div class="grid g-2-1">
+
+        <div class="card">
+          <div class="card-h">
+            <h3>Production trend</h3>
+            <span class="tiny">Structure preview</span>
+          </div>
+          <div class="chartbox" style="height:260px"><canvas id="hashChart"></canvas></div>
+          <div class="chart-legend">
+            <span><i style="background:#e8c87a"></i>Indexed output</span>
+            <span class="mute">Illustrative axis only — not reported production.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Payout request</h3></div>
+          <form id="payoutForm" autocomplete="off">
+            <div class="field">
+              <label for="site">Site</label>
+              <select id="site">
+                <option>Select site</option>
+                <option>Site A — Solid minerals</option>
+                <option>Site B — Precious metals</option>
+              </select>
             </div>
-          </div>
-          <div style="min-width:240px">
-            <div class="kv"><span>Status</span><b id="mineStatus">Idle</b></div>
-            <div class="kv"><span>Hashrate</span><b class="mono" id="mineHash">0 H/s</b></div>
-            <div class="kv"><span>Active wallets</span><b id="mineWallets">6</b></div>
-            <div class="kv"><span>Rate per wallet</span><b id="mineRate">$100.00 / cycle</b></div>
-            <div class="kv"><span>Cycle</span><b id="mineCycle">10 seconds</b></div>
-          </div>
+            <div class="field">
+              <label for="wallet">Settlement account</label>
+              <input id="wallet" placeholder="Bank account or wallet reference">
+            </div>
+            <div class="field">
+              <label for="pamt">Amount</label>
+              <input id="pamt" inputmode="decimal" placeholder="0.00">
+            </div>
+            <button class="btn gold" type="submit" style="width:100%">Request payout</button>
+            <p class="tiny" style="margin-top:12px;line-height:1.7">
+              Payout eligibility, title verification and wallet binding are checked server-side.
+            </p>
+          </form>
         </div>
       </div>
 
-      <div class="grid g-4" style="margin-bottom:16px">
-        <div class="stat"><div class="k">Total mined</div><div class="v" id="statTotal">$0.00</div><div class="d">Lifetime accrual</div></div>
-        <div class="stat"><div class="k">Mined today</div><div class="v" id="statToday">$0.00</div><div class="d">Since midnight</div></div>
-        <div class="stat"><div class="k">Cycles completed</div><div class="v" id="statCycles">0</div><div class="d">Accrual rounds</div></div>
-        <div class="stat"><div class="k">Wallet value</div><div class="v" id="statWallet">$0.00</div><div class="d">Held in six wallets</div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h3 class="card-title">Mining wallets</h3><span class="badge badge-blue">6 networks</span></div>
-        <div class="wallet-grid" id="walletGrid"></div>
-      </div>
-
-      <div class="grid g-2" style="margin-top:16px;align-items:start">
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Live hash feed</h3><span class="badge badge-green"><span class="dot-live"></span> Streaming</span></div>
-          <div class="hash" id="hashFeed">Awaiting mining session…</div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Recent mining events</h3></div>
-          <div class="robot-log" id="mineLog" style="max-height:170px"><div>No events yet.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WALLETS -->
-    <section class="tab-panel" id="view-wallets">
-      <div class="page-head">
-        <div><h2>Wallets</h2><p>Six settlement wallets, each generating $100 per mining cycle.</p></div>
-        <div class="page-actions"><button class="btn btn-gold btn-sm" id="regenAll2" type="button">Regenerate all</button></div>
-      </div>
-      <div class="card">
-        <div class="table-wrap">
-          <table class="data">
-            <thead><tr><th>Coin</th><th>Network</th><th>Address</th><th>Algorithm</th><th>Balance</th><th>Actions</th></tr></thead>
-            <tbody id="walletBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONVERT -->
-    <section class="tab-panel" id="view-convert">
-      <div class="page-head"><div><h2>Convert mining balance</h2><p>Move accrued value into crypto, cash, a bank account or Global Pilgrim Bank.</p></div></div>
-      <div class="grid g-2" style="align-items:start">
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Conversion</h3><span class="badge badge-gold" id="convBal">$0.00</span></div>
-          <div class="field"><label for="convAmount">Amount (USD)</label>
-            <input class="input" id="convAmount" type="number" min="1" step="0.01" placeholder="0.00"></div>
-          <div class="field"><label for="convRoute">Destination</label>
-            <select class="select" id="convRoute">
-              <option value="main">Main account balance (NGN) \u2014 withdraw</option>
-              <option value="pgc">Pilgrim Coin wallet (PGC)</option>
-              <option value="btc">Bitcoin wallet (BTC)</option>
-              <option value="eth">Ethereum wallet (ETH)</option>
-              <option value="usdt">Tether wallet (USDT)</option>
-              <option value="ton">Toncoin wallet (TON)</option>
-              <option value="bank">Nigerian bank account (NGN)</option>
-              <option value="gpb">Global Pilgrim Bank (NGN)</option>
-              <option value="cash">Cash pickup (NGN)</option>
-            </select></div>
-          <div class="field" id="convBankField"><label for="convBank">Receiver bank</label>
-            <select class="select" id="convBank"></select></div>
-          <div class="field" id="convDestField"><label for="convDest">Receiver account number</label>
-            <input class="input mono" id="convDest" inputmode="numeric" maxlength="10" placeholder="10-digit account number">
-            <div class="hint" id="convHint">Account name is verified automatically.</div></div>
-          <div class="field" id="convNameField"><label for="convName">Receiver name</label>
-            <input class="input" id="convName" placeholder="Verified account name" readonly></div>
-          <div class="field" id="convWalletField" style="display:none"><label for="convWallet">Destination wallet address</label>
-            <input class="input mono" id="convWallet" placeholder="Wallet address"></div>
-          <button class="btn btn-gold btn-block" id="convSubmit" type="button">Convert now</button>
-          <div class="form-note">Crypto conversions credit the matching wallet at the reference rate. Bank, GPB and cash
-            conversions settle in naira at ₦1,500 per USD and post to the core ledger.</div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Reference rates</h3></div>
-          <div class="kv"><span>PGC / USD</span><b class="mono">1.2450</b></div>
-          <div class="kv"><span>BTC / USD</span><b class="mono" id="rBtc">68,420.50</b></div>
-          <div class="kv"><span>ETH / USD</span><b class="mono" id="rEth">3,562.40</b></div>
-          <div class="kv"><span>USDT / USD</span><b class="mono">1.0000</b></div>
-          <div class="kv"><span>TON / USD</span><b class="mono">7.4200</b></div>
-          <div class="kv"><span>NGN / USD</span><b class="mono">1,500.00</b></div>
-          <div class="form-note">Rates refresh with the Global Pilgrim Trade feed. Conversion is final once posted.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LOGS -->
-    <section class="tab-panel" id="view-logs">
-      <div class="page-head"><div><h2>Mining log</h2><p>Every accrual, start, stop and wallet event.</p></div></div>
-      <div class="card"><div class="table-wrap">
-        <table class="data"><thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Amount</th></tr></thead>
-        <tbody id="logBody"><tr><td colspan="4" class="empty">No mining events yet.</td></tr></tbody></table>
-      </div></div>
-    </section>
-
-    <!-- CONVERSIONS -->
-    <section class="tab-panel" id="view-conversions">
-      <div class="page-head"><div><h2>Conversions</h2><p>Mining balance converted to external value.</p></div></div>
-      <div class="card"><div class="table-wrap">
-        <table class="data"><thead><tr><th>Date</th><th>Route</th><th>Amount</th><th>Destination</th><th>Status</th></tr></thead>
-        <tbody id="convBody"><tr><td colspan="5" class="empty">No conversions yet.</td></tr></tbody></table>
-      </div></div>
-    </section>
-
-    <!-- RIGHTS -->
-    <section class="tab-panel" id="view-rights">
-      <div class="page-head"><div><h2>Mining rights</h2><p>Mining is an administratively controlled privilege.</p></div></div>
-      <div class="grid g-2" style="align-items:start">
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Your entitlement</h3><span class="badge badge-gold" id="rightsPill">—</span></div>
-          <div class="kv"><span>Account</span><b class="mono" id="rightsAccount">—</b></div>
-          <div class="kv"><span>Role</span><b id="rightsRole">—</b></div>
-          <div class="kv"><span>Mining rights</span><b id="rightsState">—</b></div>
-          <div class="kv"><span>Granted by</span><b id="rightsBy">—</b></div>
-          <div class="form-note">Only a master administrator can grant or revoke mining rights. Requests are recorded in
-            the audit trail. Without rights, wallets remain visible but no accrual is posted.</div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">How accrual works</h3></div>
-          <p class="small muted" style="line-height:1.8">
-            Each of the six wallets contributes its cycle rate to the mining balance. Accrual is time-based: the engine
-            records the last settlement timestamp, so any period spent offline is reconciled the next time the mine is
-            opened. Mining does not stop when the browser closes — it stops only when an operator presses Stop, or when
-            an administrator revokes the right. Every cycle writes a mining event and a ledger reference so the balance
-            can be reconciled to the second.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- COIN -->
-    <section class="tab-panel" id="view-coin">
-      <div class="page-head"><div><h2>Pilgrim Coin (PGC)</h2><p>The group's native digital asset.</p></div></div>
-      <div class="grid g-2" style="align-items:start">
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Specification</h3><span class="badge badge-gold">PGC</span></div>
-          <div class="kv"><span>Name</span><b>Pilgrim Coin</b></div>
-          <div class="kv"><span>Ticker</span><b class="mono">PGC</b></div>
-          <div class="kv"><span>Consensus</span><b>Proof of Stake with RandomX fallback</b></div>
-          <div class="kv"><span>Total supply</span><b>21,000,000,000 PGC</b></div>
-          <div class="kv"><span>Block time</span><b>6 seconds</b></div>
-          <div class="kv"><span>Decimals</span><b>8</b></div>
-          <div class="kv"><span>Networks</span><b>PGC native · BEP-20 · ERC-20</b></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Utility</h3></div>
-          <p class="small muted" style="line-height:1.8">
-            PGC settles mining rewards, fee discounts across the group, and collateral within Global Pilgrim Trade.
-            Mining rewards are denominated in USD for accounting clarity and settled into the wallet of the operator's
-            choosing. Digital-asset activity is subject to the SEC Nigeria digital-asset framework and to the rules of
-            the jurisdiction in which the customer is resident.
-          </p>
-          <div class="legal-note">Digital assets are volatile and are not covered by deposit insurance. Hold only what
-            you can afford to lose.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NETWORK -->
-    <section class="tab-panel" id="view-network">
-      <div class="page-head"><div><h2>Network</h2><p>Pool, stratum and settlement status.</p></div></div>
-      <div class="grid g-4">
-        <div class="stat"><div class="k">Stratum</div><div class="v">V1 / V2</div><div class="d">Pool endpoint online</div></div>
-        <div class="stat"><div class="k">Pool latency</div><div class="v" id="netLatency">18 ms</div><div class="d">Abuja region</div></div>
-        <div class="stat"><div class="k">Uptime</div><div class="v">99.98%</div><div class="d">Trailing 30 days</div></div>
-        <div class="stat"><div class="k">Settlement</div><div class="v">Instant</div><div class="d">Per cycle</div></div>
-      </div>
       <div class="card" style="margin-top:16px">
-        <div class="card-head"><h3 class="card-title">Pool endpoints</h3></div>
-        <div class="endpoint"><span class="method post">STRATUM</span><span class="code">stratum+tcp://pool.globalpilgrimmining.com:3333</span></div>
-        <div class="endpoint"><span class="method post">STRATUM</span><span class="code">stratum+ssl://pool.globalpilgrimmining.com:3443</span></div>
-        <div class="endpoint"><span class="method post">API</span><span class="code">https://api.globalpilgrimmining.com/v1/status</span></div>
+        <div class="card-h"><h3>Sites</h3><span class="tiny">Awaiting telemetry</span></div>
+        <table>
+          <thead>
+            <tr><th>Site</th><th>Commodity</th><th>Title</th><th class="num">Output</th><th class="num">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Site A</td><td class="mute">Solid minerals</td><td class="mono mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+            <tr><td>Site B</td><td class="mute">Precious metals</td><td class="mono mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
+          </tbody>
+        </table>
       </div>
-    </section>
 
+    </div>
   </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div style="letter-spacing:.24em;color:#d9ad50;font-size:12px;margin-bottom:10px">GLOBAL PILGRIM</div>
+          <p class="mute" style="font-size:11.5px;line-height:1.8;margin:0;max-width:300px">
+            A Global Pilgrim Group institution, in association with Adegan Global Enterprise.
+          </p>
+        </div>
+        <div>
+          <h5>Divisions</h5>
+          <a href="bank.html">Banking</a>
+          <a href="trading.html">Trading</a>
+          <a href="mining.html">Mining</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="regulatory.html">Regulatory</a>
+          <a href="regulatory.html#terms">Terms</a>
+          <a href="regulatory.html#privacy">Privacy</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="regulatory.html#contact">Compliance desk</a>
+          <a href="regulatory.html#contact">Media</a>
+        </div>
+      </div>
+      <div class="legal">
+        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
+        Nothing here constitutes an offer of investment or a solicitation of funds.
+        Services are provided only where the relevant licence is held and disclosed on the Regulatory page.
+      </div>
+    </div>
+  </footer>
 </div>
 
-<footer class="site-footer">
-  <div class="wrap footer-bottom" style="border-top:0;padding-top:0">
-    <span>© <span id="year">2026</span> Global Pilgrim Group · Global Pilgrim Mining.</span>
-    <span><a href="index.html">Home</a> · <a href="bank.html">Bank</a> · <a href="trading.html">Trading</a> · <a href="admin.html">Admin</a></span>
-  </div>
-</footer>
-
-<script src="assets/js/core.js"></script>
-<script src="assets/js/mining.js"></script>
-<script src="assets/js/support.js"></script>
+<script src="guard.js"></script>
+<script src="console.ninja.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 </body>
 </html>
