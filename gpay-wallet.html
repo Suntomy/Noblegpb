@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay &amp; Crypto · Global Pilgrim Trade — Google Pay, Cards &amp; Wallets</title>
+<meta name="description" content="Global Pilgrim Trade instant card and Google Pay deposits, 1-click withdrawal to the bank account linked to your Visa, Mastercard or Verve card, and a multi-chain crypto wallet engine.">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/gpay.css">
+<link rel="stylesheet" href="assets/css/support.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+<!-- Official Google Pay Web SDK -->
+<script async src="https://pay.google.com/gp/p/js/pay.js" onload="window.onGooglePayLoaded && window.onGooglePayLoaded()"></script>
+<!-- Ethers.js v6 for blockchain interactions -->
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+</head>
+<body data-page="gpay">
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">GP</div>
+      <div class="brand-text">
+        <b>Global Pilgrim Group</b>
+        <span>Pay &amp; Crypto</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="bank.html" data-nav="bank">Section A · Bank</a>
+      <a href="trading.html" data-nav="trading">Section B · Trading</a>
+      <a href="mining.html" data-nav="mining">Section C · Mining</a>
+      <a href="gpay-wallet.html" data-nav="gpay">Pay &amp; Crypto</a>
+      <a href="admin.html" data-nav="admin">Admin</a>
+      <a href="robot.html" data-nav="robot">Robot</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#" data-logout>Sign out</a>
+      <a class="btn btn-gold btn-sm" href="bank.html?auth=register">Open account</a>
+      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-bar">
+  <div class="wrap">
+    <span class="mb-label">Global Pilgrim Trade</span>
+    <a class="btn btn-gold btn-sm" href="trading.html">Trading desk</a>
+  </div>
+</div>
+
+<main class="wrap" style="padding:28px 0 60px">
+
+  <div class="page-head" style="margin-bottom:20px">
+    <div>
+      <div class="eyebrow">Section B · Settlement</div>
+      <h1 style="margin:6px 0 4px">Instant card, Google Pay &amp; crypto</h1>
+      <p class="muted" style="max-width:720px;margin:0">
+        Fund your Global Pilgrim Trade account with Google Pay, Visa, Mastercard or Verve, and withdraw
+        straight back to the bank account linked to your card. Every withdrawal is authorised with the
+        Global Pilgrim security code and settled into the trade bank account.
+      </p>
+    </div>
+  </div>
+
+  <!-- Settlement banner -->
+  <div class="gp-settle">
+    <div class="ico">⚖</div>
+    <div>
+      Withdrawals settle to <b id="settleAcct">1000000001</b> · <b id="settleBank">Global Pilgrim Trade Bank</b>
+      — <b id="settleName">Olawale Abdul-ganiyu Adeshina</b>.
+      A security code is required before any withdrawal leaves your account, and you receive an alert the moment it posts.
+    </div>
+  </div>
+
+  <!-- Signed-out gate -->
+  <div id="payGate" class="gp-card" style="display:none;max-width:520px;margin:0 auto 20px;text-align:center">
+    <h3>Sign in required</h3>
+    <p class="gp-sub">Sign in to your Global Pilgrim account to deposit, withdraw or move crypto.</p>
+    <a class="gp-btn gp-btn-gold" style="display:block;text-decoration:none;text-align:center" href="bank.html?auth=login">Sign in</a>
+  </div>
+
+  <div id="payBody" class="gp-pay-grid" style="display:none">
+
+    <!-- ================= GOOGLE PAY + CARDS ================= -->
+    <section class="gp-card" aria-labelledby="gpPayTitle">
+      <h3 id="gpPayTitle">Global Pilgrim Trade — Instant Card &amp; GPay</h3>
+      <p class="gp-sub">Supports Google Pay, Visa, Mastercard &amp; Verve.</p>
+
+      <div class="gp-field">
+        <label for="gp-amount">Amount (NGN / USD)</label>
+        <input class="gp-input" type="number" id="gp-amount" placeholder="Enter amount (e.g. 5000)" min="100" step="0.01">
+      </div>
+
+      <div class="gp-field">
+        <label for="gp-currency">Currency</label>
+        <select class="gp-select" id="gp-currency">
+          <option value="NGN">NGN (₦) — Naira (Visa / Mastercard / Verve)</option>
+          <option value="USD">USD ($) — US Dollar (Google Pay / Visa / Mastercard)</option>
+        </select>
+      </div>
+
+      <!-- Google Pay official button -->
+      <div id="gpay-button-container"></div>
+
+      <button class="gp-btn gp-btn-blue" type="button" id="gpDirectCard">
+        💳 Deposit with Visa / Mastercard / Verve
+      </button>
+
+      <hr class="gp-divider">
+
+      <button class="gp-btn gp-btn-green" type="button" id="gpWithdraw">
+        🏦 Withdraw winnings to card's bank account
+      </button>
+
+      <div id="gp-status-msg" class="gp-status"></div>
+
+      <div class="gp-linked" id="gpLinked">
+        No card linked yet. Your first successful deposit locks the card and its bank account for 1-click withdrawals.
+      </div>
+
+      <div class="gp-trust">
+        <span>PCI-DSS gateway</span><span>3-D Secure</span><span>NIBSS NIP</span><span>No card data stored</span>
+      </div>
+    </section>
+
+    <!-- ================= CRYPTO ENGINE ================= -->
+    <section class="gp-card" aria-labelledby="gpCryptoTitle">
+      <div class="gp-crypto-head">
+        <h3 id="gpCryptoTitle">Global Pilgrim Crypto Wallet Engine</h3>
+        <span id="gp-net-badge" class="gp-net-badge">Disconnected</span>
+      </div>
+
+      <button id="gp-connect-btn" class="gp-btn gp-btn-blue" type="button" onclick="connectCryptoWallet()">
+        🔗 Connect wallet (MetaMask / Trust / Web3)
+      </button>
+
+      <div id="gp-wallet-info">
+        <div class="gp-info-row"><span>Connected address</span><strong id="gp-user-address">0x000…0000</strong></div>
+        <div class="gp-info-row"><span>Native balance</span><strong id="gp-native-bal">0.0000</strong></div>
+
+        <hr class="gp-divider">
+
+        <div class="gp-field">
+          <label for="gp-token-select">Select token / currency</label>
+          <select class="gp-select" id="gp-token-select" onchange="updateTokenBalance()">
+            <option value="NATIVE">Native coin (ETH / BNB / POL)</option>
+            <option value="USDT">USDT (ERC-20 / BEP-20)</option>
+            <option value="USDC">USDC (USD Coin)</option>
+          </select>
+        </div>
+
+        <div class="gp-field">
+          <label for="gp-to-address">Recipient wallet address</label>
+          <input class="gp-input mono" type="text" id="gp-to-address" placeholder="Paste destination address (0x…)" spellcheck="false">
+        </div>
+
+        <div class="gp-field">
+          <label for="gp-send-amount">Amount to send</label>
+          <input class="gp-input" type="number" id="gp-send-amount" placeholder="0.00" step="any" min="0">
+        </div>
+
+        <button class="gp-btn gp-btn-green" type="button" onclick="sendCryptoToWallet()">
+          🚀 Withdraw / transfer to external wallet
+        </button>
+      </div>
+
+      <div id="gp-crypto-log" class="gp-crypto-log"></div>
+
+      <p class="gp-note">
+        Non-custodial: your private keys never leave MetaMask, Trust Wallet or your Web3 browser.
+        Supports Ethereum (ERC-20), BNB Smart Chain (BEP-20) and Polygon. Addresses are validated
+        before any transaction is signed.
+      </p>
+    </section>
+
+  </div>
+
+  <!-- Activity -->
+  <section id="payActivity" class="gp-card" style="margin-top:22px;display:none">
+    <h3>Recent card, GPay &amp; crypto activity</h3>
+    <p class="gp-sub">Every entry is posted to your double-entry ledger and appears on your statement.</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Date</th><th>Channel</th><th>Type</th><th class="ta-r">Amount</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody id="payActivityBody"><tr><td colspan="6" class="empty">No activity yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border-top:0;padding-top:0">
+    <span>© <span id="year">2026</span> Global Pilgrim Group. Global Pilgrim Bank Plc · RC 0000000.</span>
+    <span><a href="index.html">Home</a> · <a href="trading.html">Trading</a> · <a href="mining.html">Mining</a> · <a href="admin.html">Admin</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/gpay.js"></script>
+<script src="assets/js/support.js"></script>
+</body>
+</html>

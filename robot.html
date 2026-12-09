@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync Robot · Global Pilgrim Group</title>
+<meta name="description" content="Global Pilgrim sync robot: carries the full platform state, updates online whenever there is internet, queues offline and keeps versioned backups.">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+<link rel="stylesheet" href="assets/css/support.css">
+</head>
+<body data-page="robot">
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">GP</div>
+      <div class="brand-text"><b>Global Pilgrim Group</b><span>Sync Robot</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="bank.html" data-nav="bank">Section A · Bank</a>
+      <a href="trading.html" data-nav="trading">Section B · Trading</a>
+      <a href="mining.html" data-nav="mining">Section C · Mining</a>
+      <a href="gpay-wallet.html" data-nav="gpay">Pay & Crypto</a>
+      <a href="robot.html" data-nav="robot">Robot</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="bank.html" data-session-account>—</a>
+      <a class="btn btn-gold btn-sm" href="#" data-logout>Sign out</a>
+      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-bar">
+  <button class="btn btn-ghost btn-sm" id="sideToggle" type="button">☰ Menu</button>
+  <span class="mono" data-session-account>—</span>
+</div>
+
+<div class="app-shell" id="appShell" style="margin-top:0">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <div class="side-label">Robot</div>
+      <button class="side-link active" data-view="status" type="button"><span class="si">◉</span> Live status</button>
+      <button class="side-link" data-view="sync" type="button"><span class="si">⇅</span> Sync &amp; backup</button>
+      <button class="side-link" data-view="versions" type="button"><span class="si">▤</span> Versions</button>
+      <button class="side-link" data-view="manifest" type="button"><span class="si">▦</span> Material carried</button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Platform</div>
+      <button class="side-link" data-view="robots" type="button"><span class="si">⚙</span> Robot fleet</button>
+      <button class="side-link" data-view="hosting" type="button"><span class="si">☁</span> Hybrid hosting</button>
+      <button class="side-link" data-view="log" type="button"><span class="si">≡</span> Robot log</button>
+    </div>
+    <div class="side-foot">
+      <div data-session-name>Guest</div>
+      <div class="mono" data-session-account>—</div>
+      <div style="margin-top:8px"><a href="index.html">← Platform home</a></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="tab-panel active" id="view-status">
+      <div class="page-head">
+        <div><h2>Sync robot</h2><p>Carries the entire platform — customers, ledger, trading, mining, credentials and audit — and updates online whenever there is internet.</p></div>
+        <div class="page-actions">
+          <span class="badge" id="netBadge">Checking network…</span>
+          <button class="btn btn-gold btn-sm" id="pushNow" type="button">Sync now</button>
+        </div>
+      </div>
+
+      <div class="mine-hero" style="margin-bottom:16px">
+        <div class="row-between" style="position:relative;z-index:2;align-items:flex-start;gap:20px;flex-wrap:wrap">
+          <div>
+            <div class="eyebrow">Robot state</div>
+            <div style="font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.02em" id="robotState">Standby</div>
+            <div class="muted small" id="robotSub">Waiting for the first sync cycle.</div>
+            <div class="row" style="margin-top:14px">
+              <label class="switch"><input type="checkbox" id="autoSync"><span></span> Automatic sync</label>
+              <button class="btn btn-ghost btn-sm" id="checkUpdate" type="button">Check for update</button>
+            </div>
+          </div>
+          <div style="min-width:250px">
+            <div class="kv"><span>Last push</span><b id="lastPush">—</b></div>
+            <div class="kv"><span>Last pull</span><b id="lastPull">—</b></div>
+            <div class="kv"><span>Local version</span><b class="mono" id="localVersion">v0</b></div>
+            <div class="kv"><span>Queued payloads</span><b id="queueCount">0</b></div>
+            <div class="kv"><span>Snapshot size</span><b id="snapSize">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g-4" style="margin-bottom:16px">
+        <div class="stat"><div class="k">Records carried</div><div class="v" id="statRecords">0</div><div class="d">Customers, transactions, ledger</div></div>
+        <div class="stat"><div class="k">Checksum</div><div class="v mono" style="font-size:.95rem" id="statChecksum">—</div><div class="d">SHA-256 of the payload</div></div>
+        <div class="stat"><div class="k">Sync interval</div><div class="v" id="statInterval">60s</div><div class="d">Configurable below</div></div>
+        <div class="stat"><div class="k">Next cycle</div><div class="v" id="statNext">—</div><div class="d">Countdown to next push</div></div>
+      </div>
+
+      <div class="grid g-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Connection</h3><span class="badge badge-blue" id="connBadge">—</span></div>
+          <div class="kv"><span>Browser online</span><b id="connOnline">—</b></div>
+          <div class="kv"><span>Remote endpoint</span><b class="mono small" id="connEndpoint">not configured</b></div>
+          <div class="kv"><span>Last status</span><b id="connStatus">idle</b></div>
+          <div class="kv"><span>Last error</span><b class="small" id="connError">—</b></div>
+          <div class="form-note">While offline the robot keeps working: every change is packaged and queued, then delivered automatically the moment connectivity returns.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Quick actions</h3><span class="badge badge-gold">Backup</span></div>
+          <div class="quick-grid">
+            <button class="quick" id="qaExport" type="button"><b>Export backup</b><span>Full JSON snapshot</span></button>
+            <button class="quick" id="qaImport" type="button"><b>Restore backup</b><span>Load a JSON snapshot</span></button>
+            <button class="quick" id="qaArchive" type="button"><b>Download archive</b><span>Snapshot + manifest</span></button>
+            <button class="quick" id="qaPull" type="button"><b>Pull remote</b><span>Restore from endpoint</span></button>
+          </div>
+          <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="view-sync">
+      <div class="page-head"><div><h2>Sync &amp; backup configuration</h2><p>Point the robot at your own storage endpoint. Any HTTPS endpoint that accepts JSON works.</p></div></div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Remote endpoint</h3><span class="pill info">HTTPS</span></div>
+          <form id="syncForm" class="form-grid">
+            <div class="field span-2"><label for="syEndpoint">Endpoint URL</label>
+              <input id="syEndpoint" type="url" placeholder="https://api.yourdomain.com/gpb/snapshot"></div>
+            <div class="field span-2"><label for="syToken">Bearer token</label>
+              <input id="syToken" type="password" placeholder="Optional bearer token"></div>
+            <div class="field"><label for="syInterval">Interval (seconds)</label>
+              <input id="syInterval" type="number" min="15" max="3600" step="5"></div>
+            <div class="field"><label for="syRetry">Retry (seconds)</label>
+              <input id="syRetry" type="number" min="10" max="600" step="5"></div>
+            <div class="field span-2"><label for="syMethod">Method</label>
+              <select id="syMethod"><option value="POST">POST snapshot</option><option value="PUT">PUT snapshot</option></select></div>
+            <div class="span-2"><button class="btn btn-gold" type="submit" style="width:100%">Save configuration</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">What the robot carries</h3><span class="badge badge-blue">Complete</span></div>
+          <div id="carryList"></div>
+          <div class="form-note" style="margin-top:10px">The payload is the full platform state object, versioned and checksummed. Restoring it reproduces every customer, balance, posting, credential and audit line exactly.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="view-versions">
+      <div class="page-head">
+        <div><h2>Version history</h2><p>Every snapshot the robot has taken, newest first.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="clearVersions" type="button">Clear history</button></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data"><thead><tr><th>Version</th><th>Taken</th><th>Records</th><th>Size</th><th>Checksum</th><th>Action</th></tr></thead><tbody id="verBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="view-manifest">
+      <div class="page-head">
+        <div><h2>Material carried</h2><p>Every file that makes up the platform, with size and integrity state.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="verifyManifest" type="button">Verify availability</button></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data"><thead><tr><th>File</th><th>Role</th><th class="ta-r">Size</th><th>State</th></tr></thead><tbody id="manifestBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="view-robots">
+      <div class="page-head"><div><h2>Robot fleet</h2><p>Physical and software robots reporting over MQTT.</p></div><div class="page-actions"><span class="badge badge-gold" id="fleetCount">0</span></div></div>
+      <div class="grid g-3" id="fleetGrid"></div>
+    </section>
+
+    <section class="tab-panel" id="view-hosting">
+      <div class="page-head"><div><h2>Hybrid hosting</h2><p>Edge nodes in front, private cloud core behind, automatic failover.</p></div><div class="page-actions"><span class="badge badge-blue" id="hostMode">—</span></div></div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Topology</h3></div>
+          <div id="hostList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">MQTT broker</h3><span class="pill info">WSS</span></div>
+          <div id="mqttList"></div>
+          <div class="form-note">Topic map used by the fleet. Telemetry is published at QoS 1 with retained status messages.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="view-log">
+      <div class="page-head">
+        <div><h2>Robot log</h2><p>Every sync attempt, queue event and restore.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="clearLog" type="button">Clear log</button></div>
+      </div>
+      <div class="card"><div class="table-wrap"><table class="data"><thead><tr><th>Time</th><th>Event</th><th>Detail</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/robot.js"></script>
+<script src="assets/js/support.js"></script>
+</body>
+</html>

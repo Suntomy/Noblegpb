@@ -3,229 +3,392 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050d1a">
-<meta name="gp-build" content="GP-2026-CORE">
-<title>Global Pilgrim Trading — Terminal</title>
-<link rel="stylesheet" href="styles.css">
+<title>Section B · Global Pilgrim Trade — Multi-Asset Terminal</title>
+<meta name="description" content="Global Pilgrim Trade multi-asset terminal: crypto, forex, stocks, commodities, indices, futures, options and bonds with manual and robot execution.">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+<link rel="stylesheet" href="assets/css/support.css">
 </head>
-<body data-page="trading" data-gate="on">
+<body data-page="trading">
 
-<div class="shell">
-
-  <div class="topbar">
-    <div class="brandline">
-      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
-        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
-        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
-      </svg>
-      <div>
-        <div class="nm">GLOBAL PILGRIM</div>
-        <div class="dv">Trading</div>
-      </div>
-    </div>
-    <nav class="tabs">
-      <a href="index.html">Cover</a>
-      <a href="bank.html">Banking</a>
-      <a href="trading.html" class="on">Trading</a>
-      <a href="mining.html">Mining</a>
-      <a href="regulatory.html">Regulatory</a>
-      <a href="assistant.html">Assistant</a>
-      <a href="login.html">Sign in</a>
-      <a href="account.html">Account</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">GP</div>
+      <div class="brand-text"><b>Global Pilgrim Group</b><span>Section B · Trading</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="bank.html" data-nav="bank">Section A · Bank</a>
+      <a href="trading.html" data-nav="trading">Section B · Trading</a>
+      <a href="mining.html" data-nav="mining">Section C · Mining</a>
+      <a href="gpay-wallet.html" data-nav="gpay">Pay & Crypto</a>
+      <a href="robot.html" data-nav="robot">Robot</a>
     </nav>
-    <div class="right">
-      <span class="pill off" id="feedStatus"><span class="led"></span>Feed not connected</span>
-      <span class="pill" id="integrity">build</span>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="bank.html" data-session-account>—</a>
+      <a class="btn btn-gold btn-sm" href="#" data-logout>Sign out</a>
+      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+</header>
+
+<div class="mobile-bar">
+  <button class="btn btn-ghost btn-sm" id="sideToggle" type="button">☰ Menu</button>
+  <span class="mono" data-session-account>—</span>
+</div>
+
+<div class="wrap" id="gate" style="padding:60px 0 90px">
+  <div class="auth-card" style="max-width:520px;margin:0 auto;text-align:center">
+    <div class="eyebrow">Section B · Global Pilgrim Trade</div>
+    <h2 style="margin:10px 0">Sign in to open the terminal</h2>
+    <p class="muted small">Trading capital, profit balances and positions are tied to your Global Pilgrim identity.</p>
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <a class="btn btn-gold" href="bank.html?auth=login">Sign in</a>
+      <a class="btn btn-ghost" href="bank.html?auth=register">Open an account</a>
+    </div>
+  </div>
+</div>
+
+<div class="app-shell hidden" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <div class="side-label">Trading desk</div>
+      <button class="side-link active" data-view="terminal" type="button"><span class="si">▤</span> Terminal</button>
+      <button class="side-link" data-view="positions" type="button"><span class="si">▥</span> Positions</button>
+      <button class="side-link" data-view="robot" type="button"><span class="si">⚙</span> Robot desk</button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Funds</div>
+      <button class="side-link" data-view="deposit" type="button"><span class="si">↓</span> Deposit</button>
+      <button class="side-link" data-view="withdraw" type="button"><span class="si">↑</span> Withdraw profit</button>
+      <button class="side-link" data-view="history" type="button"><span class="si">▦</span> History</button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Markets</div>
+      <button class="side-link" data-view="markets" type="button"><span class="si">◎</span> Market watch</button>
+      <button class="side-link" data-view="risk" type="button"><span class="si">⛨</span> Risk &amp; leverage</button>
+      <button class="side-link" data-view="licensing" type="button"><span class="si">§</span> Licensing &amp; venues</button>
+    </div>
+    <div class="side-foot">
+      <div data-session-name>Guest</div>
+      <div class="mono" data-session-account>—</div>
+      <div style="margin-top:8px"><a href="bank.html">← Section A · Bank</a></div>
+      <div><a href="mining.html">Section C · Mining →</a></div>
+    </div>
+  </aside>
 
   <main class="main">
-    <div class="wrap">
 
+    <!-- TERMINAL -->
+    <section class="tab-panel active" id="view-terminal">
       <div class="page-head">
-        <h1>Trading terminal</h1>
-        <p>Multi-asset execution interface for equities, FX, commodities and digital assets. Market data, order matching and settlement are provided by the trading gateway.</p>
-      </div>
-
-      <div class="reg-strip">
-        <span class="ic">▲</span>
-        <div>
-          <b>Regulatory disclosure.</b> Dealing in securities and operating a market require registration with the Securities and Exchange Commission, Nigeria, and exchange membership where applicable.
-          Licence: <span data-lic="trading.licenceNumber"></span> · status <span data-lic-status="trading.status"></span>.
-          <a href="regulatory.html">Full regulatory statement →</a>
+        <div><h2>Multi-asset terminal</h2><p>Live prices, candlesticks from one second to one year, manual and robot execution.</p></div>
+        <div class="page-actions">
+          <button class="btn btn-ghost btn-sm" id="addTerminal" type="button">+ Add terminal</button>
+          <button class="btn btn-ghost btn-sm" id="maxTerminal" type="button">⛶ Maximise</button>
+          <span class="badge badge-green"><span class="dot-live"></span> Live feed</span>
         </div>
       </div>
 
-      <div class="grid g-2-1">
-
-        <!-- chart -->
-        <div class="card">
-          <div class="card-h">
-            <div class="row" style="gap:16px">
-              <h3 style="margin:0">GPX / NGN</h3>
-              <span class="tiny">Composite index</span>
-            </div>
-            <div class="row" style="gap:14px">
-              <span class="mono" id="lastPrice" style="font-size:19px;font-weight:600">—</span>
-              <span id="priceChange" class="d mute" style="font-size:12px">—</span>
-            </div>
-          </div>
-          <div class="chartbox"><canvas id="priceChart"></canvas></div>
-          <div class="chart-legend">
-            <span><i style="background:#e8c87a"></i>Structure preview</span>
-            <span class="mute">Not live market data — connect a gateway to stream real prices.</span>
-          </div>
-        </div>
-
-        <!-- order ticket -->
-        <div class="card">
-          <div class="card-h"><h3>Order ticket</h3></div>
-          <form id="orderTicket" autocomplete="off">
-            <div class="field">
-              <label for="side">Side</label>
-              <select id="side">
-                <option>Buy</option>
-                <option>Sell</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="sym">Instrument</label>
-              <select id="sym">
-                <option>GPX / NGN — Composite</option>
-                <option>USD / NGN — Spot</option>
-                <option>XAU / USD — Gold</option>
-                <option>BTC / USD — Digital asset</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="otype">Order type</label>
-              <select id="otype">
-                <option>Limit</option>
-                <option>Market</option>
-                <option>Stop</option>
-              </select>
-            </div>
-            <div class="row" style="gap:10px">
-              <div class="field" style="flex:1">
-                <label for="qty">Quantity</label>
-                <input id="qty" inputmode="decimal" placeholder="0">
-              </div>
-              <div class="field" style="flex:1">
-                <label for="px">Price</label>
-                <input id="px" inputmode="decimal" placeholder="0.00">
-              </div>
-            </div>
-            <div class="field">
-              <label for="tif">Time in force</label>
-              <select id="tif">
-                <option>Day</option>
-                <option>IOC</option>
-                <option>GTC</option>
-              </select>
-            </div>
-            <button class="btn gold" type="submit" style="width:100%">Submit order</button>
-            <p class="tiny" style="margin-top:12px;line-height:1.7">
-              Orders are validated, risk-checked and matched server-side. The browser never holds balances or settlement authority.
-            </p>
-          </form>
-        </div>
+      <div class="grid g-4" style="margin-bottom:16px">
+        <div class="stat"><div class="k">Trading capital</div><div class="v" id="capMain">$0.00</div><div class="d">Funded capital</div></div>
+        <div class="stat"><div class="k">Profit balance</div><div class="v gold" id="capProfit">$0.00</div><div class="d">Withdrawable · never returns to capital</div></div>
+        <div class="stat"><div class="k">Equity</div><div class="v" id="capEquity">$0.00</div><div class="d">Capital + open P&amp;L</div></div>
+        <div class="stat"><div class="k">Open positions</div><div class="v" id="capPositions">0</div><div class="d">Across all terminals</div></div>
       </div>
 
-      <div class="grid g-1-2" style="margin-top:16px">
+      <div class="symbol-tabs" id="assetTabs"></div>
+      <div class="symbol-tabs" id="symbolTabs" style="margin-top:8px"></div>
 
-        <!-- order book -->
-        <div class="card">
-          <div class="card-h"><h3>Order book</h3></div>
-          <div id="orderBook"></div>
-        </div>
+      <div id="terminalGrid" class="grid" style="grid-template-columns:1fr;gap:16px;margin-top:14px"></div>
 
-        <!-- positions -->
+      <div class="term-bottom" style="margin-top:16px">
         <div class="card">
-          <div class="card-h">
-            <h3>Positions &amp; orders</h3>
-            <span class="tiny">Session</span>
+          <div class="card-head"><h3 class="card-title">Open positions</h3><span class="badge badge-blue" id="posCount">0</span></div>
+          <div class="table-wrap">
+            <table class="data pos-table">
+              <thead><tr><th>Symbol</th><th>Side</th><th>Size</th><th>Entry</th><th>Mark</th><th>P&amp;L</th><th></th></tr></thead>
+              <tbody id="posBody"><tr><td colspan="7" class="empty">No open positions.</td></tr></tbody>
+            </table>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Instrument</th>
-                <th>Side</th>
-                <th class="num">Qty</th>
-                <th class="num">Avg price</th>
-                <th class="num">P&amp;L</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td colspan="5" class="center mute" style="padding:34px 0;font-size:12.5px">
-                  No open positions. Positions appear once the trading gateway is connected and orders are filled.
-                </td>
-              </tr>
-            </tbody>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Trade tape</h3><span class="badge badge-muted">Live</span></div>
+          <div class="robot-log" id="tape" style="max-height:220px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSITIONS -->
+    <section class="tab-panel" id="view-positions">
+      <div class="page-head">
+        <div><h2>Positions</h2><p>Every open exposure, marked to the live feed.</p></div>
+        <div class="page-actions"><button class="btn btn-red btn-sm" id="closeAll" type="button">Close all positions</button></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Opened</th><th>Symbol</th><th>Side</th><th>Size</th><th>Leverage</th><th>Entry</th><th>Mark</th><th>P&amp;L</th><th>Action</th></tr></thead>
+            <tbody id="posBodyFull"><tr><td colspan="9" class="empty">No open positions.</td></tr></tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- markets -->
+    <!-- ROBOT -->
+    <section class="tab-panel" id="view-robot">
+      <div class="page-head">
+        <div><h2>Robot desk</h2><p>Automated execution with profit sweeping to a protected profit balance.</p></div>
+        <div class="page-actions"><span class="badge badge-gold">Up to 500,000,000 concurrent trades</span></div>
+      </div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Robot control</h3>
+            <button class="switch" id="robotSwitch" type="button" aria-label="Toggle robot"></button></div>
+          <div class="metric-row" style="margin-bottom:14px">
+            <div class="metric"><div class="k">Status</div><div class="v" id="robotStatus">Stopped</div></div>
+            <div class="metric"><div class="k">Trades executed</div><div class="v" id="robotTrades">0</div></div>
+            <div class="metric"><div class="k">Profit swept</div><div class="v" id="robotProfit">$0.00</div></div>
+          </div>
+          <div class="field">
+            <label for="robotMax">Maximum concurrent trades</label>
+            <input class="input" id="robotMax" type="number" min="1" max="500000000" step="1" value="500000000">
+            <div class="hint">The engine is provisioned for up to 500,000,000 simultaneous trade threads.</div>
+          </div>
+          <div class="field">
+            <label for="robotBatch">Execution batch per cycle</label>
+            <input class="input" id="robotBatch" type="number" min="100" max="200000" step="100" value="5000">
+          </div>
+          <div class="field">
+            <label>Profit sweep threshold</label>
+            <div class="leverage-row"><input type="range" id="sweepRange" min="0.05" max="5" step="0.05" value="0.05">
+              <b class="mono" id="sweepVal">$0.05</b></div>
+            <div class="hint">Any profit at or above this amount is swept to the profit balance immediately and cannot return to trading capital.</div>
+          </div>
+          <button class="btn btn-gold btn-block" id="robotSave" type="button">Save robot configuration</button>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Robot activity</h3><span class="badge badge-muted" id="robotMode">Idle</span></div>
+            <div class="robot-log" id="robotLog" style="max-height:300px"><div>Robot idle. Start the robot to begin execution.</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Profit protection</h3><span class="badge badge-green">Enforced</span></div>
+            <div class="kv"><span>Profit balance</span><b class="gold" id="robotProfit2">$0.00</b></div>
+            <div class="kv"><span>Sweep rule</span><b>Profit ≥ threshold → profit balance</b></div>
+            <div class="kv"><span>Return to capital</span><b>Never permitted</b></div>
+            <div class="form-note">Realised profit is booked to a separate liability account. Withdrawals are paid from that
+              balance only; trading capital can only be increased by a new deposit.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOSIT -->
+    <section class="tab-panel" id="view-deposit">
+      <div class="page-head"><div><h2>Fund trading capital</h2><p>ATM, Visa, Mastercard, USSD or Global Pilgrim Bank.</p></div></div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Deposit</h3><span class="badge badge-green">Instant</span></div>
+          <div class="channel-grid" id="tradeChannels"></div>
+          <div class="field" style="margin-top:14px"><label for="tradeAmount">Amount (USD)</label>
+            <input class="input" id="tradeAmount" type="number" min="10" step="0.01" placeholder="0.00"></div>
+          <div id="tradeCardFields">
+            <div class="field"><label for="tradeCardName">Name on card</label>
+              <input class="input" id="tradeCardName" autocomplete="cc-name" placeholder="As printed on the card"></div>
+            <div class="field"><label for="tradeCardNumber">Card number</label>
+              <input class="input mono" id="tradeCardNumber" inputmode="numeric" maxlength="19" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+              <div class="hint" id="tradeCardHint">Masked as you type — only the last four are retained.</div></div>
+            <div class="grid g-2">
+              <div class="field"><label for="tradeCardExpiry">Expiry</label>
+                <input class="input mono" id="tradeCardExpiry" maxlength="5" autocomplete="cc-exp" placeholder="MM/YY"></div>
+              <div class="field"><label for="tradeCardCvv">CVV</label>
+                <input class="input mono" id="tradeCardCvv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="•••"></div>
+            </div>
+            <div class="field" id="tradeCardPinField"><label for="tradeCardPin">Card PIN (ATM / POS)</label>
+              <input class="input mono" id="tradeCardPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+          </div>
+          <div class="form-note" id="tradeNote">Card and USSD deposits settle through the group gateway.</div>
+          <button class="btn btn-gold btn-block" id="tradeDeposit" type="button">Deposit to trading capital</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Funding rules</h3></div>
+          <div class="kv"><span>Minimum deposit</span><b>$10.00</b></div>
+          <div class="kv"><span>Deposit fee</span><b>0.00%</b></div>
+          <div class="kv"><span>Profit withdrawal minimum</span><b>$0.05</b></div>
+          <div class="kv"><span>Settlement</span><b>Instant to profit balance</b></div>
+          <div class="form-note">Deposits increase trading capital only. They never increase the profit balance, and the
+            profit balance can never be re-used as trading capital.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WITHDRAW -->
+    <section class="tab-panel" id="view-withdraw">
+      <div class="page-head"><div><h2>Withdraw profit</h2><p>Pay realised profit to a bank, crypto wallet, GPB account or CSCS broker.</p></div></div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Profit balance</h3><span class="badge badge-gold" id="wdProfitPill">$0.00</span></div>
+          <div class="channel-grid" id="payoutChannels"></div>
+          <div class="field" style="margin-top:14px"><label for="payoutAmount">Amount (USD)</label>
+            <input class="input" id="payoutAmount" type="number" min="0.05" step="0.01" placeholder="0.00"></div>
+          <div class="field" id="payoutBankField"><label for="payoutBank">Receiver bank</label>
+            <select class="select" id="payoutBank"></select></div>
+          <div class="field" id="payoutDestField"><label for="payoutDest">Receiver account number</label>
+            <input class="input mono" id="payoutDest" inputmode="numeric" maxlength="10" placeholder="10-digit account number">
+            <div class="hint" id="payoutHint">Account name is verified automatically.</div></div>
+          <div class="field" id="payoutNameField"><label for="payoutName">Receiver name</label>
+            <input class="input" id="payoutName" placeholder="Verified account name" readonly></div>
+          <button class="btn btn-gold btn-block" id="payoutSubmit" type="button">Withdraw profit</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Payout history</h3></div>
+          <div class="table-wrap">
+            <table class="data" style="min-width:0">
+              <thead><tr><th>Date</th><th>Route</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="payoutBody"><tr><td colspan="4" class="empty">No payouts yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="tab-panel" id="view-history">
+      <div class="page-head">
+        <div><h2>Trade history</h2><p>Closed trades and realised results.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="exportTrades" type="button">Export CSV</button></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Closed</th><th>Symbol</th><th>Side</th><th>Size</th><th>Entry</th><th>Exit</th><th>P&amp;L</th><th>Booked to</th></tr></thead>
+            <tbody id="histBody"><tr><td colspan="8" class="empty">No closed trades yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETS -->
+    <section class="tab-panel" id="view-markets">
+      <div class="page-head"><div><h2>Market watch</h2><p>Every instrument carried on the terminal.</p></div></div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Symbol</th><th>Class</th><th>Bid</th><th>Ask</th><th>Change</th><th>Spread</th><th></th></tr></thead>
+            <tbody id="marketBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISK -->
+    <section class="tab-panel" id="view-risk">
+      <div class="page-head"><div><h2>Risk &amp; leverage</h2><p>Margin rules, liquidation levels and disclosures.</p></div></div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Leverage schedule</h3></div>
+          <div class="table-wrap">
+            <table class="data" style="min-width:0">
+              <thead><tr><th>Asset class</th><th>Max leverage</th><th>Maintenance margin</th></tr></thead>
+              <tbody>
+                <tr><td>Crypto majors</td><td>1:100</td><td>0.50%</td></tr>
+                <tr><td>Forex majors</td><td>1:500</td><td>0.30%</td></tr>
+                <tr><td>Stocks &amp; ETFs</td><td>1:20</td><td>5.00%</td></tr>
+                <tr><td>Commodities</td><td>1:50</td><td>1.00%</td></tr>
+                <tr><td>Indices</td><td>1:100</td><td>1.00%</td></tr>
+                <tr><td>Futures</td><td>1:50</td><td>2.00%</td></tr>
+                <tr><td>Options</td><td>1:10</td><td>Premium paid</td></tr>
+                <tr><td>Bonds</td><td>1:10</td><td>2.00%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Liquidation warning</h3><span class="badge badge-red">Read carefully</span></div>
+          <div class="alert alert-warn">Leveraged trading can result in the loss of your entire trading capital. Positions are
+            liquidated automatically when equity falls below the maintenance margin. Profit already swept to the profit
+            balance is not used to support margin and is not at risk from subsequent trading losses.</div>
+          <div class="form-note">Global Pilgrim Trade operates under the securities rules of the Securities and Exchange
+            Commission, Nigeria, with international market access subject to SEC, FINRA, ASIC, CySEC and FCA requirements
+            in the relevant jurisdiction. Nothing here is investment advice.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LICENSING & VENUES -->
+    <section class="tab-panel" id="view-licensing">
+      <div class="page-head"><div><h2>Licensing &amp; venues</h2><p>SEC Nigeria minimum capital requirements and the international exchanges reachable from this desk.</p></div></div>
+
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">SEC Nigeria — minimum capital</h3><span class="badge badge-gold">Rule 3.1</span></div>
+          <div class="table-wrap">
+            <table class="data" style="min-width:0">
+              <thead><tr><th>Licence category</th><th class="ta-r">Minimum capital</th></tr></thead>
+              <tbody>
+                <tr><td>Broker</td><td class="ta-r mono">₦600,000,000</td></tr>
+                <tr><td>Dealer</td><td class="ta-r mono">₦1,000,000,000</td></tr>
+                <tr><td>Broker-dealer</td><td class="ta-r mono">₦2,000,000,000</td></tr>
+                <tr><td>Digital sub-broker</td><td class="ta-r mono">₦100,000,000</td></tr>
+                <tr><td>Digital assets intermediary</td><td class="ta-r mono">₦500,000,000</td></tr>
+                <tr><td>Digital asset exchange</td><td class="ta-r mono">₦2,000,000,000</td></tr>
+                <tr><td>Digital asset custodian</td><td class="ta-r mono">₦2,000,000,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="form-note">Minimum paid-up capital under the Securities and Exchange Commission, Nigeria rules for
+            capital-market operators, as amended. Capital is held in a designated account and verified by the Commission
+            before a licence is issued or renewed.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">International venues</h3><span class="badge badge-blue">Market access</span></div>
+          <div class="table-wrap">
+            <table class="data" style="min-width:0">
+              <thead><tr><th>Venue</th><th>Region</th><th>Asset classes</th></tr></thead>
+              <tbody>
+                <tr><td>ICE</td><td>US · UK · EU</td><td>Futures, energy, FX</td></tr>
+                <tr><td>Euronext</td><td>Europe</td><td>Equities, ETFs, derivatives</td></tr>
+                <tr><td>Deutsche Börse</td><td>Germany</td><td>Equities, derivatives, clearing</td></tr>
+                <tr><td>Binance</td><td>Global</td><td>Spot crypto, futures</td></tr>
+                <tr><td>Coinbase</td><td>US · Global</td><td>Spot crypto, custody</td></tr>
+                <tr><td>NASDAQ / NYSE</td><td>United States</td><td>Equities, ETFs, options</td></tr>
+                <tr><td>LSE</td><td>United Kingdom</td><td>Equities, bonds, derivatives</td></tr>
+                <tr><td>NGX</td><td>Nigeria</td><td>Equities, bonds, ETFs</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="form-note">Access to each venue is granted through the corresponding licensed intermediary and is
+            subject to the rules of that exchange, the SEC Nigeria, and the regulator of the venue's home jurisdiction.</div>
+        </div>
+      </div>
+
       <div class="card" style="margin-top:16px">
-        <div class="card-h"><h3>Markets</h3><span class="tiny">Awaiting price feed</span></div>
-        <table>
-          <thead>
-            <tr><th>Instrument</th><th>Class</th><th class="num">Bid</th><th class="num">Ask</th><th class="num">Change</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>GPX / NGN</td><td class="mute">Index</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
-            <tr><td>USD / NGN</td><td class="mute">FX</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
-            <tr><td>XAU / USD</td><td class="mute">Commodity</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
-            <tr><td>BTC / USD</td><td class="mute">Digital asset</td><td class="num mute">—</td><td class="num mute">—</td><td class="num mute">—</td></tr>
-          </tbody>
-        </table>
+        <div class="card-head"><h3 class="card-title">Regulatory footprint</h3></div>
+        <div class="grid g-4">
+          <div class="kv"><div class="k">Nigeria</div><div class="v">SEC Nigeria · CBN · NIBSS · NGX</div></div>
+          <div class="kv"><div class="k">United States</div><div class="v">SEC · FINRA · CFTC</div></div>
+          <div class="kv"><div class="k">Europe</div><div class="v">ESMA · CySEC · FCA</div></div>
+          <div class="kv"><div class="k">Asia-Pacific</div><div class="v">ASIC · MAS</div></div>
+        </div>
       </div>
+    </section>
 
-    </div>
   </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="cols">
-        <div>
-          <div style="letter-spacing:.24em;color:#d9ad50;font-size:12px;margin-bottom:10px">GLOBAL PILGRIM</div>
-          <p class="mute" style="font-size:11.5px;line-height:1.8;margin:0;max-width:300px">
-            A Global Pilgrim Group institution, in association with Adegan Global Enterprise.
-          </p>
-        </div>
-        <div>
-          <h5>Divisions</h5>
-          <a href="bank.html">Banking</a>
-          <a href="trading.html">Trading</a>
-          <a href="mining.html">Mining</a>
-        </div>
-        <div>
-          <h5>Company</h5>
-          <a href="regulatory.html">Regulatory</a>
-          <a href="regulatory.html#terms">Terms</a>
-          <a href="regulatory.html#privacy">Privacy</a>
-        </div>
-        <div>
-          <h5>Contact</h5>
-          <a href="regulatory.html#contact">Compliance desk</a>
-          <a href="regulatory.html#contact">Media</a>
-        </div>
-      </div>
-      <div class="legal">
-        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
-        Trading involves risk of loss. Nothing here is investment advice or an offer of securities.
-        Services are provided only where the relevant licence is held and disclosed on the Regulatory page.
-      </div>
-    </div>
-  </footer>
 </div>
 
-<script src="guard.js"></script>
-<script src="console.ninja.js"></script>
-<script src="auth.js"></script>
-<script src="app.js"></script>
-<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border-top:0;padding-top:0">
+    <span>© <span id="year">2026</span> Global Pilgrim Group · Global Pilgrim Trade.</span>
+    <span><a href="index.html">Home</a> · <a href="bank.html">Bank</a> · <a href="mining.html">Mining</a> · <a href="admin.html">Admin</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/trading.js"></script>
+<script src="assets/js/support.js"></script>
 </body>
 </html>

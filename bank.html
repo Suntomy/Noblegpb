@@ -3,242 +3,677 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050d1a">
-<meta name="gp-build" content="GP-2026-CORE">
-<title>Global Pilgrim Bank — Banking</title>
-<link rel="stylesheet" href="styles.css">
+<title>Section A · Global Pilgrim Bank Plc — Core Banking</title>
+<meta name="description" content="Global Pilgrim Bank Plc core banking: ten-digit accounts, double-entry ledger, NIP interbank transfers, deposits, withdrawals, statements and cards.">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+<link rel="stylesheet" href="assets/css/support.css">
 </head>
-<body data-page="bank" data-gate="on">
+<body data-page="bank">
 
-<div class="shell">
-
-  <!-- top bar -->
-  <div class="topbar">
-    <div class="brandline">
-      <svg class="emblem sm" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="30" fill="none" stroke="#d9ad50" stroke-width="1.6"/>
-        <path d="M50 20a30 30 0 000 60 30 30 0 000-60zm0 3c5 0 9 12 9 27s-4 27-9 27-9-12-9-27 4-27 9-27z" fill="none" stroke="#d9ad50" stroke-width="1.1"/>
-        <path d="M21 42h58M21 58h58" stroke="#d9ad50" stroke-width="1.1" fill="none"/>
-      </svg>
-      <div>
-        <div class="nm">GLOBAL PILGRIM</div>
-        <div class="dv">Bank</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">GP</div>
+      <div class="brand-text">
+        <b>Global Pilgrim Group</b>
+        <span>Section A · Banking</span>
       </div>
-    </div>
-    <nav class="tabs">
-      <a href="index.html">Cover</a>
-      <a href="bank.html" class="on">Banking</a>
-      <a href="trading.html">Trading</a>
-      <a href="mining.html">Mining</a>
-      <a href="regulatory.html">Regulatory</a>
-      <a href="assistant.html">Assistant</a>
-      <a href="login.html">Sign in</a>
-      <a href="account.html">Account</a>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="bank.html" data-nav="bank">Section A · Bank</a>
+      <a href="trading.html" data-nav="trading">Section B · Trading</a>
+      <a href="mining.html" data-nav="mining">Section C · Mining</a>
+      <a href="gpay-wallet.html" data-nav="gpay">Pay & Crypto</a>
+      <a href="robot.html" data-nav="robot">Robot</a>
     </nav>
-    <div class="right">
-      <span class="pill off" id="feedStatus"><span class="led"></span>Feed not connected</span>
-      <span class="pill" id="integrity">build</span>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#" data-logout>Sign out</a>
+      <a class="btn btn-gold btn-sm" href="bank.html?auth=register">Open account</a>
+      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+</header>
 
-  <main class="main">
-    <div class="wrap">
-
-      <div class="page-head">
-        <h1>Banking</h1>
-        <p>Deposit accounts, corporate treasury and settlement. Account data is served by the banking core; this interface is the presentation and instruction layer.</p>
-      </div>
-
-      <div class="reg-strip">
-        <span class="ic">▲</span>
-        <div>
-          <b>Regulatory disclosure.</b> Banking services may only be offered under a licence issued by the Central Bank of Nigeria, with deposits covered by the NDIC.
-          Licence details for this entity: <span data-lic="bank.licenceNumber"></span> ·
-          status <span data-lic-status="bank.status"></span>.
-          <a href="regulatory.html">Full regulatory statement →</a>
-        </div>
-      </div>
-
-      <!-- metrics -->
-      <div class="grid g4" style="margin-bottom:16px">
-        <div class="card metric">
-          <div class="k">Available balance</div>
-          <div class="v mute">—</div>
-          <div class="d">Awaiting banking core</div>
-        </div>
-        <div class="card metric">
-          <div class="k">Ledger balance</div>
-          <div class="v mute">—</div>
-          <div class="d">Awaiting banking core</div>
-        </div>
-        <div class="card metric">
-          <div class="k">Pending settlements</div>
-          <div class="v mute">—</div>
-          <div class="d">Awaiting banking core</div>
-        </div>
-        <div class="card metric">
-          <div class="k">KYC tier</div>
-          <div class="v" style="font-size:19px">Not verified</div>
-          <div class="d">Complete verification to transact</div>
-        </div>
-      </div>
-
-      <div class="grid g-2-1">
-
-        <!-- accounts -->
-        <div class="card">
-          <div class="card-h">
-            <h3>Accounts</h3>
-            <button class="btn ghost sm" data-nofeed>Open new account</button>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Account</th>
-                <th>Number</th>
-                <th>Currency</th>
-                <th class="num">Balance</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Current — Corporate</td>
-                <td class="mono mute">•••• ••••</td>
-                <td>NGN</td>
-                <td class="num mute">—</td>
-              </tr>
-              <tr>
-                <td>Domiciliary</td>
-                <td class="mono mute">•••• ••••</td>
-                <td>USD</td>
-                <td class="num mute">—</td>
-              </tr>
-              <tr>
-                <td>Settlement — Trading</td>
-                <td class="mono mute">•••• ••••</td>
-                <td>NGN</td>
-                <td class="num mute">—</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="empty" style="margin-top:16px">
-            <div class="ic">⛁</div>
-            <h4>Banking core not connected</h4>
-            <p>Account numbers and balances are issued and held by the core banking system. Configure <code>FEED.bankBase</code> in <code>app.js</code> to bind this interface to it. Balances are never computed in the browser.</p>
-          </div>
-        </div>
-
-        <!-- transfer -->
-        <div class="card">
-          <div class="card-h"><h3>Transfer</h3></div>
-          <form id="transferForm" autocomplete="off">
-            <div class="field">
-              <label for="from">From account</label>
-              <select id="from">
-                <option>Current — Corporate (NGN)</option>
-                <option>Domiciliary (USD)</option>
-                <option>Settlement — Trading (NGN)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ben">Beneficiary bank</label>
-              <select id="ben">
-                <option>Select institution</option>
-                <option>Same bank — internal</option>
-                <option>Other Nigerian bank (NIP)</option>
-                <option>International (SWIFT)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="acct">Beneficiary account</label>
-              <input id="acct" inputmode="numeric" placeholder="10-digit account number" maxlength="10">
-            </div>
-            <div class="field">
-              <label for="amt">Amount</label>
-              <input id="amt" inputmode="decimal" placeholder="0.00">
-            </div>
-            <div class="field">
-              <label for="nar">Narration</label>
-              <input id="nar" placeholder="Purpose of payment">
-            </div>
-            <button class="btn gold" type="submit" style="width:100%">Authorise transfer</button>
-            <p class="tiny" style="margin-top:12px;line-height:1.7">
-              Transfers require server-side authorisation, limit checks and, above threshold, dual approval.
-            </p>
-          </form>
-        </div>
-      </div>
-
-      <!-- cards / services -->
-      <div class="grid g3" style="margin-top:16px">
-        <div class="card">
-          <div class="card-h"><h3>Cards</h3></div>
-          <p class="dim" style="font-size:13px;margin:0 0 14px">Corporate debit and prepaid cards issued against an approved account.</p>
-          <button class="btn ghost sm" data-nofeed>Request card</button>
-        </div>
-        <div class="card">
-          <div class="card-h"><h3>Trade finance</h3></div>
-          <p class="dim" style="font-size:13px;margin:0 0 14px">Letters of credit, guarantees and invoice discounting for cross-border commerce.</p>
-          <button class="btn ghost sm" data-nofeed>Enquire</button>
-        </div>
-        <div class="card">
-          <div class="card-h"><h3>Statements</h3></div>
-          <p class="dim" style="font-size:13px;margin:0 0 14px">Audited statements and transaction history, exportable for accounting.</p>
-          <button class="btn ghost sm" data-nofeed>Generate</button>
-        </div>
-      </div>
-
-    </div>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="cols">
-        <div>
-          <div style="letter-spacing:.24em;color:#d9ad50;font-size:12px;margin-bottom:10px">GLOBAL PILGRIM</div>
-          <p class="mute" style="font-size:11.5px;line-height:1.8;margin:0;max-width:300px">
-            A Global Pilgrim Group institution, in association with Adegan Global Enterprise.
-          </p>
-        </div>
-        <div>
-          <h5>Divisions</h5>
-          <a href="bank.html">Banking</a>
-          <a href="trading.html">Trading</a>
-          <a href="mining.html">Mining</a>
-        </div>
-        <div>
-          <h5>Company</h5>
-          <a href="regulatory.html">Regulatory</a>
-          <a href="regulatory.html#terms">Terms</a>
-          <a href="regulatory.html#privacy">Privacy</a>
-        </div>
-        <div>
-          <h5>Contact</h5>
-          <a href="regulatory.html#contact">Compliance desk</a>
-          <a href="regulatory.html#contact">Media</a>
-        </div>
-      </div>
-      <div class="legal">
-        © <span class="yr"></span> Global Pilgrim Group. Owner: Olawale Abdul-Ganiyu Adeshina. All rights reserved.
-        Nothing on this platform constitutes an offer of securities, a solicitation of deposits, or investment advice.
-        Services are provided only where the relevant licence is held and disclosed on the Regulatory page.
-      </div>
-    </div>
-  </footer>
+<div class="mobile-bar">
+  <button class="btn btn-ghost btn-sm" id="sideToggle" type="button">☰ Menu</button>
+  <span class="mono" data-session-account>—</span>
 </div>
 
-<script src="guard.js"></script>
-<script src="console.ninja.js"></script>
-<script src="auth.js"></script>
-<script src="app.js"></script>
-<script>
-  document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
-  document.querySelectorAll('[data-nofeed]').forEach(function(b){
-    b.addEventListener('click', function(){
-      GP.modal('Service not yet live',
-        'This service is part of the platform build and becomes available once the banking core and the relevant licence are in place. See the Regulatory page for current status.','');
-    });
-  });
-</script>
+<!-- ============================== AUTH ============================== -->
+<div class="wrap" id="authWrap" style="padding:38px 0 70px">
+  <div class="auth-split">
+    <div class="auth-side">
+      <div>
+        <div class="eyebrow">Global Pilgrim Bank Plc · Licensed deposit-taking</div>
+        <h2>Banking built on a<br><span class="grad-text">single source of truth.</span></h2>
+        <p>Every account is issued a ten-digit number generated by the core. Every movement posts a
+           double-entry ledger pair. Every transfer carries a session ID, a status and a receipt.</p>
+      </div>
+      <div class="mini-list">
+        <div><i>◆</i> Ten-digit accounts issued automatically on registration</div>
+        <div><i>◆</i> NIP / NIBSS routing to every Nigerian bank and microfinance bank</div>
+        <div><i>◆</i> Maker–checker approvals on high-value instructions</div>
+        <div><i>◆</i> Statements, receipts and audit trail on demand</div>
+      </div>
+      <div class="legal-note">Deposits are held in the customer ledger of Global Pilgrim Bank Plc.
+        Regulatory disclosures are published in the Security &amp; Compliance view.</div>
+    </div>
+    <div class="auth-main">
+      <div class="auth-tabs">
+        <button type="button" data-auth-tab="login" class="active">Sign in</button>
+        <button type="button" data-auth-tab="register">Open an account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginId">Email, phone or 10-digit account number</label>
+          <input class="input" id="loginId" autocomplete="username" placeholder="e.g. 1000000001" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <button class="btn btn-gold btn-block btn-lg" type="submit">Sign in securely</button>
+        <div class="form-note">Demonstration administrator: <b>1000000001</b> · password <b>Pilgrim@2026</b>.
+          Create your own customer account to receive a freshly generated ten-digit number.</div>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="regName">Full legal name</label>
+            <input class="input" id="regName" placeholder="As it appears on your government ID" required>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email address</label>
+            <input class="input" id="regEmail" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="regPhone">Phone number</label>
+            <input class="input" id="regPhone" placeholder="+234 800 000 0000" required>
+          </div>
+          <div class="field">
+            <label for="regBvn">BVN (optional)</label>
+            <input class="input" id="regBvn" inputmode="numeric" maxlength="11" placeholder="11 digits">
+          </div>
+          <div class="field">
+            <label for="regDob">Date of birth</label>
+            <input class="input" id="regDob" type="date">
+          </div>
+          <div class="field">
+            <label for="regPass">Password</label>
+            <input class="input" id="regPass" type="password" placeholder="Minimum 8 characters" required>
+          </div>
+          <div class="field">
+            <label for="regPin">Transaction PIN (4 digits)</label>
+            <input class="input" id="regPin" inputmode="numeric" maxlength="4" placeholder="0000">
+          </div>
+          <div class="field full">
+            <label for="regAddress">Residential address</label>
+            <input class="input" id="regAddress" placeholder="Street, city, state">
+          </div>
+        </div>
+        <label class="check" style="display:flex;gap:9px;align-items:flex-start;font-size:.76rem;color:var(--muted);margin:6px 0 16px">
+          <input type="checkbox" id="regTerms" required>
+          <span>I accept the account terms, the NDPC data-processing notice and the CBN consumer protection framework.</span>
+        </label>
+        <button class="btn btn-gold btn-block btn-lg" type="submit">Create my ten-digit account</button>
+        <div class="form-note">Your account number is generated by the core at the moment of creation and cannot be chosen.</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== APP ============================== -->
+<div class="app-shell hidden" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <div class="side-label">Banking</div>
+      <button class="side-link active" data-view="overview" type="button"><span class="si">▦</span> Overview</button>
+      <button class="side-link" data-view="transfer" type="button"><span class="si">⇄</span> Transfer</button>
+      <button class="side-link" data-view="deposit" type="button"><span class="si">↓</span> Deposit</button>
+      <button class="side-link" data-view="withdraw" type="button"><span class="si">↑</span> Withdraw</button>
+      <button class="side-link" data-view="statement" type="button"><span class="si">▤</span> Statement</button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Instruments</div>
+      <button class="side-link" data-view="cards" type="button"><span class="si">▭</span> Cards</button>
+      <button class="side-link" data-view="ussd" type="button"><span class="si">#</span> USSD &amp; ATM</button>
+      <button class="side-link" data-view="wallets" type="button"><span class="si">◎</span> Country wallets</button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Account</div>
+      <button class="side-link" data-view="notifications" type="button"><span class="si">◔</span> Notifications</button>
+      <button class="side-link" data-view="security" type="button"><span class="si">⛨</span> Security centre</button>
+      <button class="side-link" data-view="support" type="button"><span class="si">?</span> Support &amp; compliance</button>
+    </div>
+    <div class="side-foot">
+      <div data-session-name>Guest</div>
+      <div class="mono" data-session-account>—</div>
+      <div style="margin-top:8px"><a href="trading.html">Section B · Trading →</a></div>
+      <div><a href="mining.html">Section C · Mining →</a></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section class="tab-panel active" id="view-overview">
+      <div class="page-head">
+        <div>
+          <h2>Good day, <span data-session-first>customer</span>.</h2>
+          <p>Your Global Pilgrim Bank Plc account at a glance.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost btn-sm" data-goto="statement" type="button">Statement</button>
+          <button class="btn btn-gold btn-sm" data-goto="transfer" type="button">New transfer</button>
+        </div>
+      </div>
+
+      <div class="grid g-2" style="align-items:stretch">
+        <div class="balance-card">
+          <div class="label">Available balance</div>
+          <div class="amount" id="ovBalance">₦0.00</div>
+          <div class="acct"><span id="ovAccount">—</span> · <span id="ovBank">Global Pilgrim Bank</span></div>
+          <div class="foot">
+            <div>
+              <div class="tiny muted">Account holder</div>
+              <div style="font-weight:650" id="ovName">—</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tiny muted">Tier / KYC</div>
+              <div style="font-weight:650" id="ovTier">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Account details</h3><span class="badge badge-green">Active</span></div>
+          <div class="kv"><span>Account number</span><b class="mono" id="ovAccount2">—</b></div>
+          <div class="kv"><span>Bank</span><b>Global Pilgrim Bank Plc</b></div>
+          <div class="kv"><span>Bank code</span><b class="mono">999</b></div>
+          <div class="kv"><span>SWIFT / BIC</span><b class="mono">GPBBNGLA</b></div>
+          <div class="kv"><span>Currency</span><b>NGN — Nigerian Naira</b></div>
+          <div class="kv"><span>Opened</span><b id="ovOpened">—</b></div>
+        </div>
+      </div>
+
+      <div class="quick-grid" style="margin:18px 0">
+        <button class="quick" data-goto="transfer" type="button"><span class="qi">⇄</span><b>Transfer</b><span>Internal &amp; NIP interbank</span></button>
+        <button class="quick" data-goto="deposit" type="button"><span class="qi">↓</span><b>Deposit</b><span>Card, transfer, USSD, crypto</span></button>
+        <button class="quick" data-goto="withdraw" type="button"><span class="qi">↑</span><b>Withdraw</b><span>To any Nigerian bank</span></button>
+        <button class="quick" data-goto="statement" type="button"><span class="qi">▤</span><b>Statement</b><span>Download or print</span></button>
+      </div>
+
+      <div class="grid g-4" style="margin-bottom:18px">
+        <div class="stat"><div class="k">Total credits</div><div class="v" id="ovIn">₦0.00</div><div class="d">Inflow on this account</div></div>
+        <div class="stat"><div class="k">Total debits</div><div class="v" id="ovOut">₦0.00</div><div class="d">Outflow on this account</div></div>
+        <div class="stat"><div class="k">Transactions</div><div class="v" id="ovCount">0</div><div class="d">Posted to the ledger</div></div>
+        <div class="stat"><div class="k">Ledger entries</div><div class="v" id="ovLedger">0</div><div class="d">Double-entry pairs</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Recent activity</h3><button class="btn btn-ghost btn-sm" data-goto="statement" type="button">View all</button></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Date</th><th>Reference</th><th>Description</th><th>Channel</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="ovRecent"><tr><td colspan="6" class="empty">No transactions yet. Make a deposit to begin.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSFER -->
+    <section class="tab-panel" id="view-transfer">
+      <div class="page-head">
+        <div><h2>Transfer money</h2><p>Move funds inside Global Pilgrim Bank or to any Nigerian bank over NIP.</p></div>
+        <div class="page-actions"><span class="badge badge-gold">Fee ₦25.00 per interbank transfer</span></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-transfer-mode="internal" type="button">Global Pilgrim internal</button>
+        <button class="tab" data-transfer-mode="external" type="button">Interbank · NIP / NIBSS</button>
+      </div>
+
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <form id="transferForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="trFromName">Sender name</label>
+                <input class="input" id="trFromName" readonly>
+              </div>
+              <div class="field">
+                <label for="trFromAccount">Sender account</label>
+                <input class="input mono" id="trFromAccount" readonly>
+              </div>
+              <div class="field full">
+                <label for="trBank">Destination bank</label>
+                <select class="select" id="trBank"></select>
+              </div>
+              <div class="field">
+                <label for="trAccount">Receiver account number</label>
+                <input class="input mono" id="trAccount" inputmode="numeric" maxlength="10" placeholder="10 digits" required>
+                <div class="hint" id="trVerifyHint">Enter 10 digits to run name enquiry.</div>
+              </div>
+              <div class="field">
+                <label for="trName">Receiver name</label>
+                <input class="input" id="trName" placeholder="Auto-filled by name enquiry" required>
+              </div>
+              <div class="field">
+                <label for="trAmount">Amount (NGN)</label>
+                <input class="input" id="trAmount" type="number" min="1" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="field">
+                <label for="trDate">Value date</label>
+                <input class="input" id="trDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="trTime">Time</label>
+                <input class="input" id="trTime" type="time" required>
+              </div>
+              <div class="field">
+                <label for="trChannel">Rail</label>
+                <select class="select" id="trChannel">
+                  <option value="NIP">NIP — instant payments</option>
+                  <option value="NEFT">NEFT — batch</option>
+                  <option value="RTGS">RTGS — large value</option>
+                  <option value="BOOK">Book transfer</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="trNarration">Narration</label>
+                <input class="input" id="trNarration" maxlength="80" placeholder="Purpose of payment">
+              </div>
+              <div class="field full">
+                <label for="trSession">Session ID</label>
+                <input class="input mono" id="trSession" readonly>
+              </div>
+            </div>
+            <div class="row-between" style="margin-top:6px">
+              <div class="muted small">Debit total: <b id="trTotal" class="gold">₦0.00</b></div>
+              <button class="btn btn-gold" type="submit">Authorise transfer</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Routing preview</h3><span class="badge badge-blue">NIP</span></div>
+            <div class="endpoint"><span class="method post">POST</span><span class="code">/api/gpb/webhooks/transfer</span></div>
+            <div class="kv"><span>Originating institution</span><b>Global Pilgrim Bank · 999</b></div>
+            <div class="kv"><span>Destination institution</span><b id="trPreviewBank">—</b></div>
+            <div class="kv"><span>Name enquiry</span><b id="trPreviewName">—</b></div>
+            <div class="kv"><span>Response code</span><b class="mono" id="trPreviewCode">—</b></div>
+            <div class="kv"><span>Session ID</span><b class="mono" id="trPreviewSession">—</b></div>
+            <div class="form-note">Global Pilgrim Bank → NIBSS / NIP → destination bank. Name enquiry results are
+              resolved against the core ledger for internal accounts and against the NIP directory for external accounts.</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Recent transfers</h3></div>
+            <div class="table-wrap">
+              <table class="data" style="min-width:0">
+                <thead><tr><th>Beneficiary</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="trRecent"><tr><td colspan="3" class="empty">No transfers yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOSIT -->
+    <section class="tab-panel" id="view-deposit">
+      <div class="page-head">
+        <div><h2>Fund your account</h2><p>Every supported collection channel, in one place.</p></div>
+        <div class="page-actions"><span class="badge badge-green">Instant posting</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3 class="card-title">Choose a channel</h3></div>
+        <div class="channel-grid" id="depositChannels"></div>
+      </div>
+
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title" id="depTitle">Card deposit</h3><span class="pill info" id="depPill">Visa · Mastercard · Verve</span></div>
+          <form id="depositForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="depAmount">Amount (NGN)</label>
+                <input class="input" id="depAmount" type="number" min="100" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="field" id="depRefField">
+                <label for="depRef">Payment reference / hash</label>
+                <input class="input mono" id="depRef" placeholder="Generated on submit">
+              </div>
+              <div class="field full" id="depExtraWrap">
+                <label for="depExtra">Channel detail</label>
+                <input class="input" id="depExtra" placeholder="Card last 4, wallet address, voucher code…">
+              </div>
+
+              <!-- Card details: shown for Visa, Mastercard, Verve and ATM -->
+              <div class="field full" id="cardFields" style="display:none">
+                <label for="cardName">Name on card</label>
+                <input class="input" id="cardName" autocomplete="cc-name" placeholder="As printed on the card">
+              </div>
+              <div class="field full" id="cardNumberField" style="display:none">
+                <label for="cardNumber">Card number</label>
+                <input class="input mono" id="cardNumber" inputmode="numeric" maxlength="19" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+                <div class="hint" id="cardHint">Full card number is masked as you type and never stored in full.</div>
+              </div>
+              <div class="field" id="cardExpField" style="display:none">
+                <label for="cardExpiry">Expiry</label>
+                <input class="input mono" id="cardExpiry" maxlength="5" autocomplete="cc-exp" placeholder="MM/YY">
+              </div>
+              <div class="field" id="cardCvvField" style="display:none">
+                <label for="cardCvv">CVV</label>
+                <input class="input mono" id="cardCvv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="•••">
+              </div>
+              <div class="field full" id="cardPinField" style="display:none">
+                <label for="cardPin">Card PIN (ATM / POS)</label>
+                <input class="input mono" id="cardPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+              </div>
+            </div>
+            <div class="form-note" id="depNote">Card collections are processed through the Monnify live gateway.</div>
+            <button class="btn btn-gold btn-block" type="submit">Post deposit</button>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Collection account</h3><span class="badge badge-gold">Monnify</span></div>
+            <div class="kv"><span>Wallet account</span><b class="mono">3855158987</b></div>
+            <div class="kv"><span>Contract code</span><b class="mono">6931063816</b></div>
+            <div class="kv"><span>Environment</span><b>Live · https://api.monnify.com</b></div>
+            <div class="kv"><span>API key</span><b class="mono">MK_PROD_Y4MZG4LTF4</b></div>
+            <div class="kv"><span>Payment methods</span><b>CARD · USSD · DIRECT DEBIT · ACCOUNT TRANSFER · CASH · PHONE</b></div>
+            <div class="form-note">To fund by bank transfer, send to the collection wallet above and quote your ten-digit
+              Global Pilgrim account number as the narration.</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Deposit history</h3></div>
+            <div class="table-wrap">
+              <table class="data" style="min-width:0">
+                <thead><tr><th>Channel</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="depRecent"><tr><td colspan="3" class="empty">No deposits yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WITHDRAW -->
+    <section class="tab-panel" id="view-withdraw">
+      <div class="page-head">
+        <div><h2>Withdraw funds</h2><p>Send money from your Global Pilgrim account to any Nigerian bank.</p></div>
+        <div class="page-actions"><span class="badge badge-gold">Fee ₦25.00</span></div>
+      </div>
+
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <form id="withdrawForm">
+            <div class="field">
+              <label for="wdBank">Select bank</label>
+              <select class="select" id="wdBank" required></select>
+            </div>
+            <div class="field">
+              <label for="wdAccount">Account number</label>
+              <input class="input mono" id="wdAccount" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit account number" required>
+              <div class="hint" id="wdHint">Auto-verify account name when 10 digits are typed.</div>
+            </div>
+            <div class="field">
+              <label for="wdName">Account name</label>
+              <input class="input" id="wdName" placeholder="Verified account name" readonly>
+            </div>
+            <div class="field">
+              <label for="wdAmount">Amount (NGN)</label>
+              <input class="input" id="wdAmount" type="number" min="100" step="0.01" placeholder="0.00" required>
+              <div class="hint">Available: <b id="wdAvailable">₦0.00</b> · Fee ₦25.00</div>
+            </div>
+            <div class="field">
+              <label for="wdNarration">Narration</label>
+              <input class="input" id="wdNarration" maxlength="80" placeholder="Optional">
+            </div>
+            <div class="field">
+              <label for="wdPin">Transaction PIN</label>
+              <input class="input" id="wdPin" type="password" maxlength="4" inputmode="numeric" placeholder="4 digits" required>
+            </div>
+            <button class="btn btn-gold btn-block btn-lg" type="submit">Submit withdrawal</button>
+            <div class="form-note">Withdrawals are posted to the ledger immediately and dispatched over NIP. A voice
+              confirmation announces the beneficiary and destination once the instruction is accepted.</div>
+          </form>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Withdrawal limits</h3><span class="badge badge-blue" id="wdTier">Tier 1</span></div>
+            <div class="kv"><span>Single transaction</span><b id="wdLimitSingle">₦50,000.00</b></div>
+            <div class="kv"><span>Daily cumulative</span><b id="wdLimitDaily">₦300,000.00</b></div>
+            <div class="kv"><span>Today withdrawn</span><b id="wdToday">₦0.00</b></div>
+            <div class="kv"><span>Remaining today</span><b id="wdRemaining">₦300,000.00</b></div>
+            <div class="form-note">Limits follow the CBN three-tier KYC framework. Upgrade to Tier 3 in a branch or
+              through the admin console to lift the ceiling.</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Recent withdrawals</h3></div>
+            <div class="table-wrap">
+              <table class="data" style="min-width:0">
+                <thead><tr><th>Beneficiary</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="wdRecent"><tr><td colspan="3" class="empty">No withdrawals yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="tab-panel" id="view-statement">
+      <div class="page-head">
+        <div><h2>Account statement</h2><p>Every posted entry, with running balance and ledger reference.</p></div>
+        <div class="page-actions">
+          <button class="btn btn-ghost btn-sm" id="stmtCsv" type="button">Download CSV</button>
+          <button class="btn btn-ghost btn-sm" id="stmtPrint" type="button">Print</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="form-grid">
+          <div class="field"><label for="stmtFrom">From</label><input class="input" id="stmtFrom" type="date"></div>
+          <div class="field"><label for="stmtTo">To</label><input class="input" id="stmtTo" type="date"></div>
+        </div>
+        <div class="row-between">
+          <div class="muted small">Opening balance for period: <b id="stmtOpening" class="gold">₦0.00</b></div>
+          <button class="btn btn-gold btn-sm" id="stmtApply" type="button">Apply range</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Statement of account</h3><span class="badge badge-muted" id="stmtPeriod">All time</span></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Date &amp; time</th><th>Reference</th><th>Details</th><th>Channel</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead>
+            <tbody id="stmtBody"><tr><td colspan="7" class="empty">No entries in this period.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section class="tab-panel" id="view-cards">
+      <div class="page-head">
+        <div><h2>Cards</h2><p>Virtual Visa, Mastercard and Verve cards issued against your account.</p></div>
+        <div class="page-actions"><button class="btn btn-gold btn-sm" id="issueCard" type="button">Issue a card</button></div>
+      </div>
+      <div class="grid g-3" id="cardList"></div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><h3 class="card-title">Card controls</h3></div>
+        <div class="form-note">Cards are tokenised. The full PAN is never stored in the browser; only the last four
+          digits and the expiry are shown. Freeze and unfreeze instantly from the card controls.</div>
+      </div>
+    </section>
+
+    <!-- USSD -->
+    <section class="tab-panel" id="view-ussd">
+      <div class="page-head">
+        <div><h2>USSD &amp; ATM</h2><p>Bank without data. Dial the short code from any phone on your account.</p></div>
+        <div class="page-actions"><span class="badge badge-gold" id="ussdCode">*347*44#</span></div>
+      </div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">USSD simulator</h3><span class="badge badge-blue">Live session</span></div>
+          <div class="ussd-phone">
+            <div class="ussd-screen" id="ussdScreen">Global Pilgrim Bank
+Dial *347*44#
+1. Check balance
+2. Transfer
+3. Buy airtime
+4. Mini statement
+5. Change PIN
+0. Exit</div>
+            <div class="ussd-keys" id="ussdKeys">
+              <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+              <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+              <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+              <button type="button" data-key="*">*</button><button type="button" data-key="0">0</button><button type="button" data-key="#">#</button>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn btn-green btn-sm" id="ussdSend" type="button" style="flex:1">Send</button>
+              <button class="btn btn-ghost btn-sm" id="ussdReset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">ATM network</h3><span class="badge badge-green">24/7</span></div>
+            <div class="kv"><span>Withdrawal per transaction</span><b>₦20,000 · ₦40,000</b></div>
+            <div class="kv"><span>Daily ATM limit</span><b>₦150,000</b></div>
+            <div class="kv"><span>Interbank ATM fee</span><b>₦35 after 3 free withdrawals</b></div>
+            <div class="kv"><span>Cardless withdrawal</span><b>Enabled via USSD token</b></div>
+            <div class="form-note">Global Pilgrim cards are accepted on Interswitch, NIBSS and Verve switches nationwide.</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Recharge &amp; bills</h3></div>
+            <div class="form-grid">
+              <div class="field"><label for="billType">Service</label>
+                <select class="select" id="billType">
+                  <option>Airtime — MTN</option><option>Airtime — Airtel</option><option>Airtime — Glo</option>
+                  <option>Airtime — 9mobile</option><option>Electricity</option><option>Cable TV</option><option>Internet</option>
+                </select></div>
+              <div class="field"><label for="billTarget">Phone or bill number</label>
+                <input class="input mono" id="billTarget" inputmode="numeric" placeholder="08030000000 / meter or smartcard no.">
+                <div class="hint" id="billHint">Airtime uses an 11-digit phone number. Utilities use the meter, smartcard or bill number.</div></div>
+              <div class="field"><label for="billAmount">Amount</label><input class="input" id="billAmount" type="number" min="50" placeholder="0.00"></div>
+            </div>
+            <button class="btn btn-gold btn-block btn-sm" id="billPay" type="button">Pay bill</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLETS -->
+    <section class="tab-panel" id="view-wallets">
+      <div class="page-head">
+        <div><h2>Country wallets</h2><p>Multi-currency settlement balances held with partner central banks and correspondents.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="regenWallets" type="button">Regenerate wallets</button></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Central bank directory</h3><span class="badge badge-gold">24 jurisdictions</span></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Country</th><th>Central bank</th><th>Currency</th><th>SWIFT / BIC</th><th>Wallet balance</th></tr></thead>
+            <tbody id="walletBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section class="tab-panel" id="view-notifications">
+      <div class="page-head">
+        <div><h2>Notifications</h2><p>Credit alerts, debit alerts and security notices.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="notifRead" type="button">Mark all read</button></div>
+      </div>
+      <div class="card"><div class="timeline" id="notifList"><div class="empty">No notifications.</div></div></div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="tab-panel" id="view-security">
+      <div class="page-head">
+        <div><h2>Security centre</h2><p>Sessions, telemetry and credentials.</p></div>
+        <div class="page-actions"><span class="badge badge-green">Voice alerts on</span></div>
+      </div>
+      <div class="sec-grid">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Recent sign-ins</h3></div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Time</th><th>Account</th><th>Device</th><th>IP address</th><th>Status</th></tr></thead>
+              <tbody id="loginBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Change credentials</h3></div>
+            <div class="field"><label for="secOld">Current password</label><input class="input" id="secOld" type="password"></div>
+            <div class="field"><label for="secNew">New password</label><input class="input" id="secNew" type="password"></div>
+            <div class="field"><label for="secPin">New 4-digit PIN</label><input class="input" id="secPin" maxlength="4" inputmode="numeric"></div>
+            <button class="btn btn-gold btn-block btn-sm" id="secSave" type="button">Update credentials</button>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Voice announcements</h3><button class="switch on" id="voiceSwitch" type="button" aria-label="Toggle voice"></button></div>
+            <div class="form-note">When enabled, the platform announces “money has been received” or “money has been sent”
+              with the customer name and destination after each posted transaction.</div>
+            <button class="btn btn-ghost btn-block btn-sm" id="voiceTest" type="button">Play test announcement</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="tab-panel" id="view-support">
+      <div class="page-head"><div><h2>Support &amp; compliance</h2><p>Contact channels and regulatory disclosures.</p></div></div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Talk to us</h3></div>
+          <div class="kv"><span>Email</span><b id="supEmail">support@globalpilgrimbank.com</b></div>
+          <div class="kv"><span>Phone</span><b id="supPhone">+234 800 000 0000</b></div>
+          <div class="kv"><span>USSD</span><b class="mono">*347*44#</b></div>
+          <div class="kv"><span>Head office</span><b>Global Pilgrim House, Central Business District, Abuja</b></div>
+          <div class="form-note">Support operates 24 hours a day for card blocking, disputed transactions and
+            account restrictions.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Regulatory notices</h3></div>
+          <p class="small muted" style="line-height:1.75">
+            Global Pilgrim Bank Plc is a deposit-taking institution operating under the supervisory framework of the
+            Central Bank of Nigeria. Interbank payments are routed through the Nigeria Inter-Bank Settlement System
+            (NIBSS) under the NIP instant-payment scheme. Customer data is processed in line with the Nigeria Data
+            Protection Commission (NDPC) regime. Securities and investment activity in Section B is conducted under
+            the rules of the Securities and Exchange Commission, Nigeria, with international market access subject to
+            SEC, FINRA, ASIC, CySEC and FCA requirements in the relevant jurisdiction. Deposit insurance coverage is
+            limited to the statutory ceiling per depositor per institution.
+          </p>
+          <div class="legal-note">Nothing on this platform constitutes an offer of securities or a guarantee of
+            investment returns. Trading and digital-asset mining carry risk of loss.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border-top:0;padding-top:0">
+    <span>© <span id="year">2026</span> Global Pilgrim Group. Global Pilgrim Bank Plc · RC 0000000.</span>
+    <span><a href="index.html">Home</a> · <a href="trading.html">Trading</a> · <a href="mining.html">Mining</a> · <a href="admin.html">Admin</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/bank.js"></script>
+<script src="assets/js/support.js"></script>
 </body>
 </html>

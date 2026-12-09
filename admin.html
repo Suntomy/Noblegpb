@@ -1,287 +1,478 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Global Pilgrim Trader</title>
-    <meta name="theme-color" content="#050b14">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="admin.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration · Global Pilgrim Bank Plc</title>
+<meta name="description" content="Global Pilgrim Bank Plc master administration: customer balances, maker–checker approvals, ledger inspection, API and secret vault, security telemetry and audit.">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+<link rel="stylesheet" href="assets/css/support.css">
 </head>
-<body>
-    <!-- Admin Navigation -->
-    <nav class="admin-nav">
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-chart-line"></i>
-                <span>Global Pilgrim<small>Admin</small></span>
-                <span class="admin-badge">ADMIN</span>
-            </div>
-            <ul class="nav-menu" id="adminNavMenu">
-                <li><a href="#dashboard" class="active">Dashboard</a></li>
-                <li><a href="#users">Users</a></li>
-                <li><a href="#trades">Trades</a></li>
-                <li><a href="#payments">Payments</a></li>
-                <li><a href="#settings">Settings</a></li>
-            </ul>
-            <div class="nav-buttons">
-                <span id="adminName">Admin</span>
-                <button class="btn-logout" onclick="logout()">Logout</button>
-                <button class="nav-toggle" id="adminNavToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
-            </div>
-        </div>
+<body data-page="admin">
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">GP</div>
+      <div class="brand-text"><b>Global Pilgrim Group</b><span>Administration</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="bank.html" data-nav="bank">Section A · Bank</a>
+      <a href="trading.html" data-nav="trading">Section B · Trading</a>
+      <a href="mining.html" data-nav="mining">Section C · Mining</a>
+      <a href="gpay-wallet.html" data-nav="gpay">Pay & Crypto</a>
+      <a href="robot.html" data-nav="robot">Robot</a>
     </nav>
-
-    <!-- Admin Dashboard Content -->
-    <div class="admin-content">
-        <!-- Dashboard Overview -->
-        <section id="dashboard" class="admin-section active">
-            <h1>Admin Dashboard</h1>
-            <p class="owner-info">Owner: Olawale Abdul-Ganiyu | Account: 0022345678</p>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="stat-info">
-                        <h3>Total Users</h3>
-                        <p id="totalUsers">0</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-user-check"></i>
-                    </div>
-                    <div class="stat-info">
-                        <h3>Active Users</h3>
-                        <p id="activeUsers">0</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-user-clock"></i>
-                    </div>
-                    <div class="stat-info">
-                        <h3>Pending Users</h3>
-                        <p id="pendingUsers">0</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-dollar-sign"></i>
-                    </div>
-                    <div class="stat-info">
-                        <h3>Total Balance</h3>
-                        <p id="totalBalance">$0</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="stat-info">
-                        <h3>Total Profit</h3>
-                        <p id="totalProfit">$0</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-exchange-alt"></i>
-                    </div>
-                    <div class="stat-info">
-                        <h3>Active Trades</h3>
-                        <p id="activeTrades">0</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Terminal Display -->
-            <div class="terminal-section">
-                <h2>System Terminal</h2>
-                <div class="terminal-display">
-                    <div class="terminal-header">
-                        <span class="terminal-title">Global Pilgrim Trader Terminal</span>
-                        <span class="terminal-status online">● Online</span>
-                    </div>
-                    <div class="terminal-content" id="adminTerminal">
-                        <div class="terminal-line">[SYSTEM] Initializing Global Pilgrim Trader Admin Panel...</div>
-                        <div class="terminal-line">[SYSTEM] Owner: Olawale Abdul-Ganiyu</div>
-                        <div class="terminal-line">[SYSTEM] Account: 0022345678</div>
-                        <div class="terminal-line">[SYSTEM] Contact: adeganglobal@gmail.com</div>
-                        <div class="terminal-line">[SYSTEM] Phone: +2349030277275</div>
-                        <div class="terminal-line">[SYSTEM] Environment: PRODUCTION (local ledger)</div>
-                        <div class="terminal-line">[NETWORK] No market feed connected</div>
-                        <div class="terminal-line">[API] No payment provider connected</div>
-                        <div class="terminal-line">[SYSTEM] Balances are local and reset with browser storage</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- User Management -->
-        <section id="users" class="admin-section">
-            <div class="section-header">
-                <h1>User Management</h1>
-                <button class="btn-add-user" onclick="showAddUserModal()">
-                    <i class="fas fa-plus"></i> Add New User
-                </button>
-            </div>
-
-            <!-- Pending Approvals -->
-            <div class="pending-section">
-                <h2>Pending Approvals</h2>
-                <div class="user-list" id="pendingUsersList">
-                    <!-- Pending users will be loaded here -->
-                </div>
-            </div>
-
-            <!-- All Users -->
-            <div class="all-users-section">
-                <h2>All Users</h2>
-                <div class="user-list" id="allUsersList">
-                    <!-- All users will be loaded here -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Trade Management -->
-        <section id="trades" class="admin-section">
-            <h1>Trade Management</h1>
-            <div class="trade-list" id="tradeList">
-                <!-- Trades will be loaded here -->
-            </div>
-        </section>
-
-        <!-- Payment Management -->
-        <section id="payments" class="admin-section">
-            <h1>Payment Management</h1>
-            <div class="payment-list" id="paymentList">
-                <!-- Payments will be loaded here -->
-            </div>
-        </section>
-
-        <!-- Settings -->
-        <section id="settings" class="admin-section">
-            <h1>System Settings</h1>
-            <div class="settings-grid">
-                <div class="setting-card">
-                    <h3>Platform Settings</h3>
-                    <div class="setting-item">
-                        <label>Platform Name</label>
-                        <input type="text" value="Global Pilgrim Trader" readonly>
-                    </div>
-                    <div class="setting-item">
-                        <label>Owner Name</label>
-                        <input type="text" value="Olawale Abdul-Ganiyu" readonly>
-                    </div>
-                    <div class="setting-item">
-                        <label>Admin Account</label>
-                        <input type="text" value="0022345678" readonly>
-                    </div>
-                </div>
-                <div class="setting-card">
-                    <h3>Contact Information</h3>
-                    <div class="setting-item">
-                        <label>Email</label>
-                        <input type="email" value="adeganglobal@gmail.com" readonly>
-                    </div>
-                    <div class="setting-item">
-                        <label>Phone</label>
-                        <input type="tel" value="+2349030277275" readonly>
-                    </div>
-                </div>
-                <div class="setting-card">
-                    <h3>Trading Settings</h3>
-                    <div class="setting-item">
-                        <label>Maximum Lot Size</label>
-                        <input type="number" value="500" readonly>
-                    </div>
-                    <div class="setting-item">
-                        <label>Robot Trading Interval</label>
-                        <input type="number" value="6" readonly>
-                        <span>seconds</span>
-                    </div>
-                    <div class="setting-item">
-                        <label>Profit Threshold</label>
-                        <input type="number" value="0.02" readonly>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="bank.html" data-session-account>—</a>
+      <a class="btn btn-gold btn-sm" href="#" data-logout>Sign out</a>
+      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
+  </div>
+</header>
 
-    <!-- Add User Modal -->
-    <div id="addUserModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal('addUserModal')">&times;</span>
-            <h2>Add New User</h2>
-            <form id="addUserForm" onsubmit="handleAddUser(event)">
-                <div class="form-group">
-                    <label>Full Name</label>
-                    <input type="text" id="newUserName" required>
-                </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="newUserEmail" required>
-                </div>
-                <div class="form-group">
-                    <label>Phone Number</label>
-                    <input type="tel" id="newUserPhone" required>
-                </div>
-                <div class="form-group">
-                    <label>Initial Balance</label>
-                    <input type="number" id="newUserBalance" value="0" min="0">
-                </div>
-                <div class="form-group">
-                    <label>Auto-generate Password</label>
-                    <input type="checkbox" id="autoGeneratePassword" checked>
-                </div>
-                <div class="form-group" id="passwordGroup" style="display: none;">
-                    <label>Password</label>
-                    <input type="password" id="newUserPassword">
-                </div>
-                <button type="submit" class="btn-submit">Create User</button>
-            </form>
+<div class="mobile-bar">
+  <button class="btn btn-ghost btn-sm" id="sideToggle" type="button">☰ Menu</button>
+  <span class="mono" data-session-account>—</span>
+</div>
+
+<div class="wrap" id="gate" style="padding:60px 0 90px">
+  <div class="auth-card" style="max-width:560px;margin:0 auto">
+    <div class="eyebrow">Restricted · Maker–checker control</div>
+    <h2 style="margin:10px 0">Master administration sign-in</h2>
+    <p class="muted small">This console controls customer balances, the general ledger, the API vault and mining rights. Administrator credentials are required.</p>
+    <form id="adminLogin" style="margin-top:18px">
+      <div class="field"><label for="admId">Administrator ID, email or account</label>
+        <input id="admId" type="text" autocomplete="username" placeholder="admin@globalpilgrimbank.com" required></div>
+      <div class="field"><label for="admPass">Password</label>
+        <input id="admPass" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
+      <button class="btn btn-gold" type="submit" style="width:100%">Enter administration</button>
+      <p class="muted small" style="margin-top:12px">Seeded administrator: <b class="mono">1000000001</b> · password <b class="mono">Pilgrim@2026</b> · transaction PIN <b class="mono">2026</b>. Change these in Settings immediately after first sign-in.</p>
+    </form>
+  </div>
+</div>
+
+<div class="app-shell hidden" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <div class="side-label">Command</div>
+      <button class="side-link active" data-view="overview" type="button"><span class="si">▤</span> Overview</button>
+      <button class="side-link" data-view="customers" type="button"><span class="si">◍</span> Customers</button>
+      <button class="side-link" data-view="newacct" type="button"><span class="si">＋</span> New account</button>
+      <button class="side-link" data-view="money" type="button"><span class="si">⇅</span> Debit / credit</button>
+      <button class="side-link" data-view="wallets" type="button"><span class="si">◎</span> Wallets &amp; FX</button>
+      <button class="side-link" data-view="approvals" type="button"><span class="si">✓</span> Approvals <span class="badge badge-gold" id="apprCount" style="margin-left:auto">0</span></button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Ledger</div>
+      <button class="side-link" data-view="transactions" type="button"><span class="si">≡</span> Transactions</button>
+      <button class="side-link" data-view="ledger" type="button"><span class="si">⊞</span> General ledger</button>
+      <button class="side-link" data-view="kyc" type="button"><span class="si">◎</span> KYC &amp; limits</button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Integrations</div>
+      <button class="side-link" data-view="vault" type="button"><span class="si">⚿</span> API &amp; secret vault</button>
+      <button class="side-link" data-view="webhooks" type="button"><span class="si">⇢</span> Webhooks</button>
+      <button class="side-link" data-view="mining" type="button"><span class="si">⛏</span> Mining rights</button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">Governance</div>
+      <button class="side-link" data-view="security" type="button"><span class="si">◈</span> Security centre</button>
+      <button class="side-link" data-view="audit" type="button"><span class="si">▦</span> Audit trail</button>
+      <button class="side-link" data-view="settings" type="button"><span class="si">⚙</span> Settings</button>
+    </div>
+    <div class="side-foot">
+      <div data-session-name>Guest</div>
+      <div class="mono" data-session-account>—</div>
+      <div style="margin-top:8px"><a href="trading.html">⌁ Trading terminal</a></div>
+      <div><a href="mining.html">⛏ Mining floor</a></div>
+      <div><a href="robot.html">⇄ Sync robot</a></div>
+      <div style="margin-top:8px"><a href="index.html">← Platform home</a></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section class="tab-panel active" id="view-overview">
+      <div class="page-head">
+        <div><h2>Group command centre</h2><p>Live position across the bank, trading and mining books.</p></div>
+        <div class="page-actions">
+          <button class="btn btn-ghost btn-sm" id="ovRefresh" type="button">Refresh</button>
+          <button class="btn btn-gold btn-sm" id="ovExport" type="button">Export snapshot</button>
         </div>
-    </div>
-
-    <!-- Edit Balance Modal -->
-    <div id="editBalanceModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal('editBalanceModal')">&times;</span>
-            <h2>Edit User Balance</h2>
-            <form id="editBalanceForm" onsubmit="handleEditBalance(event)">
-                <input type="hidden" id="editUserId">
-                <div class="form-group">
-                    <label>User</label>
-                    <input type="text" id="editUserName" readonly>
-                </div>
-                <div class="form-group">
-                    <label>Current Balance</label>
-                    <input type="text" id="editCurrentBalance" readonly>
-                </div>
-                <div class="form-group">
-                    <label>Action</label>
-                    <select id="balanceAction" required>
-                        <option value="credit">Credit (Add)</option>
-                        <option value="debit">Debit (Remove)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Amount</label>
-                    <input type="number" id="balanceAmount" required min="0">
-                </div>
-                <button type="submit" class="btn-submit">Update Balance</button>
-            </form>
+      </div>
+      <div class="grid g-4" style="margin-bottom:16px">
+        <div class="stat"><div class="k">Customers</div><div class="v" id="ovCustomers">0</div><div class="d">Active deposit accounts</div></div>
+        <div class="stat"><div class="k">Deposits held</div><div class="v" id="ovDeposits">₦0.00</div><div class="d">Aggregate customer balance</div></div>
+        <div class="stat"><div class="k">Transactions</div><div class="v" id="ovTx">0</div><div class="d">Posted to the ledger</div></div>
+        <div class="stat"><div class="k">Pending approvals</div><div class="v" id="ovPending">0</div><div class="d">Awaiting a second officer</div></div>
+      </div>
+      <div class="grid g-3" style="margin-bottom:16px">
+        <div class="stat"><div class="k">Trading capital</div><div class="v" id="ovCapital">$0.00</div><div class="d">Main trading balance</div></div>
+        <div class="stat"><div class="k">Protected profit</div><div class="v" id="ovProfit">$0.00</div><div class="d">Never returns to capital</div></div>
+        <div class="stat"><div class="k">Mining balance</div><div class="v" id="ovMining">$0.00</div><div class="d">Accrued, convertible</div></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Latest postings</h3><span class="badge badge-blue">General ledger</span></div>
+          <div class="table-wrap"><table class="data"><thead><tr><th>Time</th><th>Reference</th><th>Debit</th><th>Credit</th><th class="ta-r">Amount</th></tr></thead><tbody id="ovLedger"></tbody></table></div>
         </div>
-    </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Recent activity</h3><span class="badge badge-gold">Audit</span></div>
+          <div class="timeline" id="ovAudit"></div>
+        </div>
+      </div>
+    </section>
 
-    <script src="backend.js"></script>
-    <script src="admin.js"></script>
+    <!-- CUSTOMERS -->
+    <section class="tab-panel" id="view-customers">
+      <div class="page-head">
+        <div><h2>Customer register</h2><p>Every deposit account, its tier, KYC state and available balance.</p></div>
+        <div class="page-actions">
+          <input class="input" id="cusSearch" type="search" placeholder="Search name, account, email…" style="min-width:240px">
+          <button class="btn btn-ghost btn-sm" id="cusExport" type="button">Export CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>Customer</th><th>Account</th><th>Phone</th><th>Tier</th><th>KYC</th><th>Status</th><th class="ta-r">Balance</th><th>Action</th></tr></thead>
+          <tbody id="cusBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- MONEY MOVEMENT -->
+    <section class="tab-panel" id="view-money">
+      <div class="page-head">
+        <div><h2>Manual debit &amp; credit</h2><p>Officer-initiated adjustments. Every entry requires a reason, posts to the double-entry ledger and is written to the audit trail.</p></div>
+        <div class="page-actions"><span class="badge badge-gold">Dual control</span></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Post an adjustment</h3><span class="pill info">Maker</span></div>
+          <form id="moneyForm" class="form-grid">
+            <div class="field span-2"><label for="mvAccount">Customer account (10 digits)</label>
+              <input id="mvAccount" type="text" inputmode="numeric" maxlength="10" placeholder="1000000002" required>
+              <div class="hint" id="mvHint">Name enquiry runs automatically.</div></div>
+            <div class="field"><label for="mvType">Direction</label>
+              <select id="mvType"><option value="credit">Credit customer</option><option value="debit">Debit customer</option></select></div>
+            <div class="field"><label for="mvAmount">Amount (NGN)</label>
+              <input id="mvAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+            <div class="field span-2"><label for="mvReason">Reason / narration</label>
+              <input id="mvReason" type="text" placeholder="Chargeback reversal, manual settlement, correction…" required></div>
+            <div class="field"><label for="mvRef">External reference</label>
+              <input id="mvRef" type="text" placeholder="Optional settlement reference"></div>
+            <div class="field"><label for="mvPin">Your transaction PIN</label>
+              <input id="mvPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></div>
+            <div class="span-2"><button class="btn btn-gold" type="submit" style="width:100%">Submit for checker approval</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Recent manual adjustments</h3><span class="badge badge-blue">Audit linked</span></div>
+          <div class="table-wrap"><table class="data"><thead><tr><th>Time</th><th>Account</th><th>Type</th><th class="ta-r">Amount</th><th>Status</th></tr></thead><tbody id="mvRecent"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ACCOUNT -->
+    <section class="tab-panel" id="view-newacct">
+      <div class="page-head">
+        <div><h2>Open a customer account</h2><p>Creates a customer with a unique ten-digit account number, a multi-currency wallet and full KYC record.</p></div>
+        <div class="page-actions"><span class="badge badge-green">Instant issuance</span></div>
+      </div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Customer details</h3><span class="pill info">KYC</span></div>
+          <form id="newAcctForm" class="form-grid">
+            <div class="field span-2"><label for="naName">Full name</label>
+              <input id="naName" type="text" placeholder="As on the identity document" required></div>
+            <div class="field"><label for="naPhone">Phone number</label>
+              <input id="naPhone" type="text" inputmode="numeric" placeholder="09030000000" required></div>
+            <div class="field"><label for="naEmail">Email</label>
+              <input id="naEmail" type="email" placeholder="customer@example.com" required></div>
+            <div class="field"><label for="naBvn">BVN</label>
+              <input id="naBvn" type="text" inputmode="numeric" maxlength="11" placeholder="11 digits"></div>
+            <div class="field"><label for="naTier">KYC tier</label>
+              <select id="naTier"><option>Tier 1</option><option selected>Tier 2</option><option>Tier 3</option></select></div>
+            <div class="field"><label for="naCurrency">Primary currency</label>
+              <select id="naCurrency"></select></div>
+            <div class="field"><label for="naOpening">Opening balance</label>
+              <input id="naOpening" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            <div class="field"><label for="naPassword">Temporary password</label>
+              <input id="naPassword" type="text" placeholder="Set on first login"></div>
+            <div class="field"><label for="naPin">Transaction PIN</label>
+              <input id="naPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+            <div class="span-2"><button class="btn btn-gold" type="submit" style="width:100%">Create account</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Issued account</h3></div>
+          <div id="naResult" class="muted small">The new account number, bank details and wallet will appear here.</div>
+          <div class="form-note" style="margin-top:14px">Account numbers are generated in the 10-digit Global Pilgrim range and checked for
+            collision before issuance. The customer receives the number, bank name and code, and can sign in immediately.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLETS & FX -->
+    <section class="tab-panel" id="view-wallets">
+      <div class="page-head">
+        <div><h2>Wallets &amp; currencies</h2><p>Every currency the group carries. Move wallet funds to the main balance, send to any account, or sweep mining balance.</p></div>
+        <div class="page-actions"><span class="badge badge-gold" id="walletCount">0 currencies</span></div>
+      </div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Account holder wallet</h3><span class="badge badge-blue" id="walletOwner">—</span></div>
+          <div class="table-wrap"><table class="data" style="min-width:0">
+            <thead><tr><th>Currency</th><th class="ta-r">Wallet</th><th class="ta-r">Main balance</th></tr></thead>
+            <tbody id="walletBody"></tbody>
+          </table></div>
+          <div class="form-note">Wallet funds are held per currency. The main balance is the settlement account used for transfers and withdrawals.</div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Move funds</h3></div>
+            <div class="field"><label for="wfFrom">From</label>
+              <select id="wfFrom"><option value="wallet">Currency wallet</option><option value="mining">Mining balance</option><option value="trading">Trading profit</option></select></div>
+            <div class="field"><label for="wfCurrency">Currency</label><select id="wfCurrency"></select></div>
+            <div class="field"><label for="wfAmount">Amount</label>
+              <input id="wfAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+            <div class="field"><label for="wfDest">Destination</label>
+              <select id="wfDest"><option value="main">Main balance (NGN)</option><option value="send">Send to another account</option></select></div>
+            <div class="field" id="wfSendField" style="display:none"><label for="wfSendAcct">Receiver account (10 digits)</label>
+              <input id="wfSendAcct" class="mono" inputmode="numeric" maxlength="10" placeholder="10-digit account number">
+              <div class="hint" id="wfSendHint">Name enquiry runs automatically.</div></div>
+            <button class="btn btn-gold btn-block" id="wfSubmit" type="button">Move funds</button>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Currency directory</h3><span class="badge badge-blue" id="fxCount">0</span></div>
+            <div class="table-wrap" style="max-height:260px;overflow:auto"><table class="data" style="min-width:0">
+              <thead><tr><th>Code</th><th>Name</th><th>Country / region</th></tr></thead>
+              <tbody id="fxBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section class="tab-panel" id="view-approvals">
+      <div class="page-head">
+        <div><h2>Maker–checker approvals</h2><p>No manual movement reaches the ledger until a second officer authorises it.</p></div>
+        <div class="page-actions"><span class="badge badge-gold" id="apprPill">0 pending</span></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>Raised</th><th>Maker</th><th>Account</th><th>Type</th><th class="ta-r">Amount</th><th>Reason</th><th>Action</th></tr></thead>
+          <tbody id="apprBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section class="tab-panel" id="view-transactions">
+      <div class="page-head">
+        <div><h2>Transaction monitoring</h2><p>Every credit, debit, transfer and conversion across the group.</p></div>
+        <div class="page-actions">
+          <select class="input" id="txFilter" style="min-width:170px">
+            <option value="">All types</option><option>transfer</option><option>deposit</option><option>withdrawal</option><option>conversion</option><option>adjustment</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="txExport" type="button">Export CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>From</th><th>To</th><th>Channel</th><th class="ta-r">Amount</th><th>Status</th></tr></thead>
+          <tbody id="txBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="tab-panel" id="view-ledger">
+      <div class="page-head">
+        <div><h2>General ledger</h2><p>Double-entry postings. Debits equal credits for every reference.</p></div>
+        <div class="page-actions"><span class="badge badge-blue" id="ledgerBal">Balanced</span></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>Posted</th><th>Reference</th><th>Debit account</th><th>Credit account</th><th class="ta-r">Amount</th><th>Narration</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- KYC -->
+    <section class="tab-panel" id="view-kyc">
+      <div class="page-head">
+        <div><h2>KYC &amp; tier limits</h2><p>Approve identity upgrades and enforce CBN-style tier ceilings.</p></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Pending verification</h3><span class="badge badge-gold" id="kycCount">0</span></div>
+          <div class="table-wrap"><table class="data"><thead><tr><th>Customer</th><th>Account</th><th>Tier</th><th>Action</th></tr></thead><tbody id="kycBody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Tier framework</h3><span class="badge badge-blue">Reference</span></div>
+          <div class="table-wrap"><table class="data"><thead><tr><th>Tier</th><th>Single limit</th><th>Daily limit</th><th>Requirement</th></tr></thead>
+            <tbody>
+              <tr><td>Tier 1</td><td>₦50,000</td><td>₦300,000</td><td>Name, phone, date of birth</td></tr>
+              <tr><td>Tier 2</td><td>₦200,000</td><td>₦1,000,000</td><td>BVN or NIN validation</td></tr>
+              <tr><td>Tier 3</td><td>₦5,000,000</td><td>₦50,000,000</td><td>Full KYC, address and liveness</td></tr>
+            </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT -->
+    <section class="tab-panel" id="view-vault">
+      <div class="page-head">
+        <div><h2>API &amp; secret vault</h2><p>Add any number of providers, keys, secrets, contract codes and wallet accounts. Secrets are masked until revealed.</p></div>
+        <div class="page-actions">
+          <span class="badge badge-gold" id="vaultCount">0 credentials</span>
+          <button class="btn btn-ghost btn-sm" id="vaultExport" type="button">Export (masked)</button>
+        </div>
+      </div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Add a provider</h3><span class="pill info">Unlimited</span></div>
+          <form id="vaultForm" class="form-grid">
+            <div class="field"><label for="vProvider">Provider</label><input id="vProvider" type="text" placeholder="Monnify, Paystack, Flutterwave, NIBSS…" required></div>
+            <div class="field"><label for="vEnv">Environment</label><select id="vEnv"><option>sandbox</option><option>production</option><option>staging</option></select></div>
+            <div class="field span-2"><label for="vLabel">Label</label><input id="vLabel" type="text" placeholder="Collections &amp; transfers — primary" required></div>
+            <div class="field"><label for="vKey">Public / API key</label><input id="vKey" type="text" placeholder="MK_TEST_…" required></div>
+            <div class="field"><label for="vSecret">Secret key</label><input id="vSecret" type="text" placeholder="••••••••••••" required></div>
+            <div class="field"><label for="vEndpoint">Endpoint / base URL</label><input id="vEndpoint" type="url" placeholder="https://sandbox.monnify.com"></div>
+            <div class="field"><label for="vContract">Contract / merchant code</label><input id="vContract" type="text" placeholder="6931063816"></div>
+            <div class="field"><label for="vWallet">Wallet / settlement account</label><input id="vWallet" type="text" placeholder="3855158987"></div>
+            <div class="field"><label for="vMethods">Payment methods</label><input id="vMethods" type="text" placeholder="CARD, USSD, ACCOUNT TRANSFER"></div>
+            <div class="span-2"><button class="btn btn-gold" type="submit" style="width:100%">Store credential</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Stored credentials</h3><span class="badge badge-blue">Encrypted at rest in this browser</span></div>
+          <div id="vaultList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBHOOKS -->
+    <section class="tab-panel" id="view-webhooks">
+      <div class="page-head">
+        <div><h2>Webhook gateway</h2><p>Signed event delivery for payment providers and internal GPB events.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="whExport" type="button">Export endpoints</button></div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3 class="card-title">Registered endpoints</h3><span class="badge badge-blue" id="whCount">0</span></div>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Path</th><th>Purpose</th><th>Status</th><th>Action</th></tr></thead><tbody id="whBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Event envelope</h3><span class="pill info">Reference</span></div>
+        <pre class="code" style="padding:16px;overflow:auto">{
+  "event": "transfer.completed",
+  "reference": "GPB-M8XK2-419",
+  "sessionId": "SES-20261207-8842",
+  "data": {
+    "from": { "name": "ADEBAYO OKONKWO", "account": "1000000002", "bankCode": "999" },
+    "to":   { "name": "IBRAHIM IBRAHIM", "account": "0123456789", "bankCode": "057" },
+    "amount": 250000.00,
+    "currency": "NGN",
+    "channel": "NIP",
+    "status": "Successful"
+  },
+  "signature": "sha512=…"
+}</pre>
+      </div>
+    </section>
+
+    <!-- MINING RIGHTS -->
+    <section class="tab-panel" id="view-mining">
+      <div class="page-head">
+        <div><h2>Mining rights</h2><p>Only identities granted here may accrue Pilgrim Coin. Rights are revoked in real time.</p></div>
+        <div class="page-actions"><span class="badge badge-gold" id="mrCount">0 granted</span></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data"><thead><tr><th>Customer</th><th>Account</th><th>Role</th><th>Rights</th><th>Granted by</th><th>Action</th></tr></thead><tbody id="mrBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="tab-panel" id="view-security">
+      <div class="page-head">
+        <div><h2>Security centre</h2><p>Login telemetry, device fingerprinting and global session map.</p></div>
+        <div class="page-actions">
+          <label class="switch"><input type="checkbox" id="admVoice"><span></span> Voice alerts</label>
+          <button class="btn btn-ghost btn-sm" id="voiceTest" type="button">Test voice</button>
+        </div>
+      </div>
+      <div class="grid g-2" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Global sign-in map</h3><span class="badge badge-blue">Live</span></div>
+          <div class="map-box" id="mapBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Recent sign-ins</h3><span class="badge badge-gold" id="loginCount">0</span></div>
+          <div class="table-wrap"><table class="data"><thead><tr><th>Time</th><th>Identity</th><th>IP</th><th>Device</th><th>Status</th></tr></thead><tbody id="loginBody"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="tab-panel" id="view-audit">
+      <div class="page-head">
+        <div><h2>Audit trail</h2><p>Immutable record of every privileged action.</p></div>
+        <div class="page-actions"><button class="btn btn-ghost btn-sm" id="auditExport" type="button">Export CSV</button></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="data"><thead><tr><th>Time</th><th>Action</th><th>Actor</th><th>Reference</th><th>Details</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab-panel" id="view-settings">
+      <div class="page-head">
+        <div><h2>Platform settings</h2><p>Institution identity, fees, USSD code and channel configuration.</p></div>
+        <div class="page-actions"><span class="badge badge-gold">Applies group-wide</span></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Institution</h3></div>
+          <form id="settingsForm" class="form-grid">
+            <div class="field span-2"><label for="stBank">Bank name</label><input id="stBank" type="text"></div>
+            <div class="field"><label for="stUssd">USSD string</label><input id="stUssd" type="text"></div>
+            <div class="field"><label for="stFee">Transfer fee (NGN)</label><input id="stFee" type="number" min="0" step="1"></div>
+            <div class="field"><label for="stMin">Minimum deposit (NGN)</label><input id="stMin" type="number" min="0" step="1"></div>
+            <div class="field"><label for="stEmail">Support email</label><input id="stEmail" type="email"></div>
+            <div class="field span-2"><label for="stPhone">Support phone</label><input id="stPhone" type="text"></div>
+            <div class="field span-2"><label for="stApi">API base URL</label><input id="stApi" type="url"></div>
+            <div class="span-2"><button class="btn btn-gold" type="submit" style="width:100%">Save settings</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Administrator credentials</h3></div>
+          <form id="credForm" class="form-grid">
+            <div class="field span-2"><label for="crOld">Current password</label><input id="crOld" type="password" required></div>
+            <div class="field"><label for="crNew">New password</label><input id="crNew" type="password" required></div>
+            <div class="field"><label for="crPin">New 4-digit PIN</label><input id="crPin" type="password" inputmode="numeric" maxlength="4"></div>
+            <div class="span-2"><button class="btn btn-gold" type="submit" style="width:100%">Update credentials</button></div>
+          </form>
+          <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+          <div class="card-head"><h3 class="card-title">Danger zone</h3></div>
+          <p class="muted small">Resetting clears every customer, ledger entry, credential and audit record stored in this browser. This cannot be undone.</p>
+          <button class="btn btn-ghost" id="resetAll" type="button" style="border-color:#7a2b2b;color:#e28b8b">Reset platform data</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/support.js"></script>
 </body>
 </html>
